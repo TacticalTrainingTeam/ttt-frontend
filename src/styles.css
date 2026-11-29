@@ -183,8 +183,19 @@
     }
 }
 
-.ttt-header-menubar.p-menubar-mobile .p-menubar-button {
+.ttt-header-menubar .p-menubar-button {
     order: 1;
+}
+
+/* Mobile layout before hydration, matches Optimus menubar breakpoint */
+@media (max-width: 960px) {
+    .ttt-header-menubar:not(.p-menubar-mobile) .p-menubar-button {
+        display: flex;
+    }
+
+    .ttt-header-menubar:not(.p-menubar-mobile) .p-menubar-root-list {
+        display: none;
+    }
 }
 
 /* PrimeNG timeline: single column on small screens */

@@ -35,14 +35,14 @@ export const routes: Routes = [
         title: 'Chronik – Unsere Geschichte seit 2013 | Tactical Training Team',
         data: {
             description:
-                'Die Geschichte des Tactical Training Teams: vom Projekt GT-Kommando bis zu den Kampagnen und Operationen von heute.',
+                'Die Geschichte des Tactical Training Teams: von der Gründung 2013 bis zu den Kampagnen und Operationen von heute.',
         },
     },
     {
         path: 'mitmachen',
         loadComponent: () => import('./components/main/mitmachen/mitmachen.component').then((m) => m.MitmachenComponent),
         title: 'Mitmachen – Arma Events | Tactical Training Team',
-        data: { description: 'So wirst du Teil des TTT: als Rekrut oder Gast, mit Arma3Sync-Setup und deinem ersten Event bei uns.' },
+        data: { description: 'So wirst du Teil des TTT: als Rekrut oder Gast, vom Discord-Beitritt bis zu deinem ersten Event bei uns.' },
     },
     {
         path: 'medien',

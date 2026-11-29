@@ -54,6 +54,15 @@ describe('DiscordWidgetComponent', () => {
         expect(compiled.querySelectorAll('li').length).toBe(widgetData.members.length);
     });
 
+    it('should request avatars in display size instead of full resolution', () => {
+        httpMock.expectOne((req) => req.url.endsWith('/widget.json')).flush(widgetData);
+        fixture.detectChanges();
+
+        const avatar = (fixture.nativeElement as HTMLElement).querySelector('li img');
+        expect(avatar?.getAttribute('src')).toBe(`${widgetData.members[0].avatar_url}?size=32`);
+        expect(avatar?.getAttribute('srcset')).toBe(`${widgetData.members[0].avatar_url}?size=64 2x`);
+    });
+
     it('should always render the invite link', () => {
         httpMock.expectOne((req) => req.url.endsWith('/widget.json')).flush(widgetData);
         fixture.detectChanges();
