@@ -5,9 +5,7 @@
 @theme {
     /* Fonts */
     --font-sans: Ubuntu, ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "Ubuntu Mono", ui-monospace, monospace;
     --font-heading: Rubik, ui-sans-serif, system-ui, sans-serif;
-    --font-logo: Raleway, ui-sans-serif, system-ui, sans-serif;
 
     /* Colors */
     --color-tttWhite: #f5f3f2;
