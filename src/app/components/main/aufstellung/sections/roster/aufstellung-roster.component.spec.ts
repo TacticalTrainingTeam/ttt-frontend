@@ -132,6 +132,20 @@ describe('AufstellungRosterComponent', () => {
         expect(component.ribbonItems().map((item) => item.id)).toEqual(['m1', 'c2', 'c1']);
     });
 
+    it('should describe merits by their description and campaigns by their period in the side list', () => {
+        const member = createMember({
+            medals: [{ id: 'm1', name: 'Ehrenmedaille', description: 'Für besondere Verdienste', image: '' }],
+            campaignRibbons: [{ id: 'c1', name: 'Paradiso Kampagne', image: '', campaign: 'Paradiso', quarter: 'Q4', year: '2013' }],
+        });
+
+        component.openMemberDetails(member);
+
+        expect(component.ribbonItems().map(({ caption, detail }) => [caption, detail])).toEqual([
+            ['Ehrenmedaille', 'Für besondere Verdienste'],
+            ['Paradiso', 'Q4 2013'],
+        ]);
+    });
+
     it('should keep hanging medals out of the ribbon bar but in the side list', () => {
         const member = createMember({
             medals: [

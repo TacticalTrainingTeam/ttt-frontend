@@ -103,48 +103,55 @@
 
             <div class="space-y-6">
                 @if (!hasListedDetails(member)) {
-                    <p class="text-tttGray-200 text-sm">Noch keine Ribbons oder Abteilungen.</p>
-                }
-
-                @if (ribbonItems().length > 0) {
-                    <div>
-                        <h5 class="text-tttWhite mb-2 text-sm font-semibold">Abzeichen</h5>
-                        <!-- one shared image height so medals and campaign ribbons line up in the same grid -->
-                        <div class="grid grid-cols-4 gap-3">
-                            @for (item of ribbonItems(); track item.id) {
-                                <div
-                                    class="bg-tttGray-800/50 border-tttGray-600/30 flex flex-col items-center gap-1.5 rounded-lg border p-2 text-center"
-                                    [pTooltip]="item.label"
-                                    tooltipPosition="top"
-                                >
-                                    <img
-                                        [src]="item.image"
-                                        [alt]="item.caption"
-                                        [title]="item.caption"
-                                        class="h-16 w-full object-contain"
-                                    />
-                                    <p class="text-tttWhite text-xs leading-tight font-medium break-words">{{ item.caption }}</p>
-                                </div>
-                            }
-                        </div>
-                    </div>
+                    <p class="text-tttGray-200 text-sm">Noch keine Abteilungen oder Auszeichnungen.</p>
                 }
 
                 @if (member.abteilungen.length > 0) {
                     <div>
                         <h5 class="text-tttWhite mb-2 text-sm font-semibold">Abteilungen</h5>
-                        <div class="grid grid-cols-4 gap-3">
-                            @for (abt of member.abteilungen; track abt.id) {
-                                <div
-                                    class="bg-tttGray-800/50 border-tttGray-600/30 flex flex-col items-center gap-1.5 rounded-lg border p-2 text-center"
-                                    [pTooltip]="abt.description"
-                                    tooltipPosition="top"
-                                >
-                                    <img [src]="abt.icon" [alt]="abt.name" [title]="abt.name" class="h-11 w-full object-contain" />
-                                    <p class="text-tttWhite text-xs leading-tight font-medium break-words">{{ abt.name }}</p>
-                                </div>
+                        <ul class="space-y-2">
+                            @for (abteilung of member.abteilungen; track abteilung.id) {
+                                <ng-container
+                                    *ngTemplateOutlet="
+                                        detailEntry;
+                                        context: { image: abteilung.icon, title: abteilung.name, detail: abteilung.description }
+                                    "
+                                />
                             }
-                        </div>
+                        </ul>
+                    </div>
+                }
+
+                @if (meritItems().length > 0) {
+                    <div>
+                        <h5 class="text-tttWhite mb-2 text-sm font-semibold">Auszeichnungen</h5>
+                        <ul class="space-y-2">
+                            @for (item of meritItems(); track item.id) {
+                                <ng-container
+                                    *ngTemplateOutlet="
+                                        detailEntry;
+                                        context: { image: item.image, title: item.caption, detail: item.detail }
+                                    "
+                                />
+                            }
+                        </ul>
+                    </div>
+                }
+
+                @if (campaignItems().length > 0) {
+                    <div>
+                        <h5 class="text-tttWhite mb-2 text-sm font-semibold">Kampagnen</h5>
+                        <!-- two columns: the period is short, so long campaign careers stay beside the uniform -->
+                        <ul class="grid gap-2 sm:grid-cols-2">
+                            @for (item of campaignItems(); track item.id) {
+                                <ng-container
+                                    *ngTemplateOutlet="
+                                        detailEntry;
+                                        context: { image: item.image, title: item.caption, detail: item.detail }
+                                    "
+                                />
+                            }
+                        </ul>
                     </div>
                 }
             </div>
@@ -161,4 +168,17 @@
             <i class="pi pi-user"></i>
         </span>
     }
+</ng-template>
+
+<!-- One row of the lists beside the uniform; plaques and ribbons share one image box so the names line up -->
+<ng-template #detailEntry let-image="image" let-title="title" let-detail="detail">
+    <li class="bg-tttGray-800/50 border-tttGray-600/30 flex items-center gap-3 rounded-lg border p-2.5">
+        <img [src]="image" alt="" class="h-10 w-16 shrink-0 object-contain" loading="lazy" />
+        <div class="min-w-0">
+            <p class="text-tttWhite text-sm font-semibold break-words">{{ title }}</p>
+            @if (detail) {
+                <p class="text-tttGray-200 text-sm break-words">{{ detail }}</p>
+            }
+        </div>
+    </li>
 </ng-template>

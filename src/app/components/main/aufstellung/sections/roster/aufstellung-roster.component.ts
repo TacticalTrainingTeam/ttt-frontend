@@ -9,8 +9,10 @@ import { AufstellungDienstanzugComponent, UniformBadge } from '../dienstanzug/au
 
 /** Merit ribbon or campaign ribbon prepared for display, in both the ribbon bar and the side list */
 interface RibbonItem extends UniformBadge {
-    /** Short caption shown under the tile in the side list */
+    /** Name shown in the side list */
     caption: string;
+    /** Second line in the side list: the medal description or the campaign period */
+    detail: string;
     /** Worn on the ribbon bar; hanging medals (isRibbon: false) are listed but not racked */
     isRacked: boolean;
 }
@@ -46,34 +48,35 @@ export class AufstellungRosterComponent {
         return `${count} ${count === 1 ? 'Mitglied' : 'Mitglieder'}`;
     }
 
-    /**
-     * Medals and campaign ribbons of the selected member, merits first and campaigns sorted by date.
-     * Single source for both the ribbon bar on the uniform and the side list next to it.
-     */
-    readonly ribbonItems = computed<RibbonItem[]>(() => {
-        const member = this.selectedMember();
-        if (!member) {
-            return [];
-        }
-
-        const merits = member.medals.map((medal) => ({
+    /** Medals and merit ribbons of the selected member, listed under "Auszeichnungen" */
+    readonly meritItems = computed<RibbonItem[]>(() =>
+        (this.selectedMember()?.medals ?? []).map((medal) => ({
             id: medal.id,
             image: medal.image,
             caption: medal.name,
+            detail: medal.description,
             label: medal.description || medal.name,
             isRacked: medal.isRibbon !== false,
-        }));
+        }))
+    );
 
-        const campaigns = this.getSortedCampaignRibbons(member.campaignRibbons).map((ribbon) => ({
-            id: ribbon.id,
-            image: ribbon.image,
-            caption: ribbon.campaign,
-            label: `${ribbon.campaign} · ${[ribbon.quarter, ribbon.year].filter(Boolean).join(' ')}`,
-            isRacked: true,
-        }));
+    /** Campaign ribbons of the selected member, most recent first */
+    readonly campaignItems = computed<RibbonItem[]>(() =>
+        this.getSortedCampaignRibbons(this.selectedMember()?.campaignRibbons ?? []).map((ribbon) => {
+            const period = [ribbon.quarter, ribbon.year].filter(Boolean).join(' ');
+            return {
+                id: ribbon.id,
+                image: ribbon.image,
+                caption: ribbon.campaign,
+                detail: period,
+                label: `${ribbon.campaign} · ${period}`,
+                isRacked: true,
+            };
+        })
+    );
 
-        return [...merits, ...campaigns];
-    });
+    /** Merits before campaigns: the order of the ribbon bar on the uniform */
+    readonly ribbonItems = computed<RibbonItem[]>(() => [...this.meritItems(), ...this.campaignItems()]);
 
     readonly rackRibbons = computed<UniformBadge[]>(() =>
         this.ribbonItems()
