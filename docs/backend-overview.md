@@ -1,25 +1,13 @@
 # Backend integration
 
-All requests go through `ApiService` (`src/app/core/services/api.service.ts`). The base URL is `environment.apiBaseUrl` (`/api/v1`); the dev server proxies it to `localhost:8080` via `proxy.conf.json`.
+Requests go through `ApiService` to `/api/v1`; the dev server proxies it to `localhost:8080` (`proxy.conf.json`). The API is only called in the browser, so prerendered pages show their loading state.
 
-Pages are prerendered at build time. `ApiService` does not call the API on the server, so prerendered pages show loading or placeholder states and the browser loads live data.
+| Service        | Endpoint                      | Type                                      |
+| -------------- | ----------------------------- | ----------------------------------------- |
+| MemberService  | `GET /members`                | `MemberResponse`                          |
+| MemberService  | `GET /members/stats`          | `MemberStatsResponse`                     |
+| EventsService  | `GET /events/upcoming?limit=` | `{ events: SlotbotEvent[] }`              |
+| MedienService  | `GET /twitch/streams`         | `TwitchStream[]` (not in the backend yet) |
+| DiscordService | Discord widget API            | `DiscordWidgetData`                       |
 
-## Endpoints
-
-| Service        | Endpoint                      | Response                                                      |
-| -------------- | ----------------------------- | ------------------------------------------------------------- |
-| MemberService  | `GET /members`                | `MemberResponse`                                              |
-| MemberService  | `GET /members/stats`          | `MemberStatsResponse` (`totalMembers` for Home and Mitmachen) |
-| EventsService  | `GET /events/upcoming?limit=` | `{ events: SlotbotEvent[] }`                                  |
-| MedienService  | `GET /twitch/streams`         | `TwitchStream[]`                                              |
-| DiscordService | Discord widget API (external) | `DiscordWidgetData`                                           |
-
-Types live in `src/app/shared/types/`.
-
-## Error handling
-
-Events, Twitch and Discord fall back to an empty state on errors. The member count on Home and Mitmachen shows `–` while it loads or when the backend is unreachable. `MemberService.getAllMembers()` propagates errors, and the Aufstellung page shows its error state with a retry button.
-
-## Status
-
-The Aufstellung page, the member count on Home and Mitmachen and the events sidebar read live data from the backend; there is no dummy data. The livestreams stay commented out until the Twitch API exists.
+Types are in `src/app/shared/types/`. On errors the Aufstellung page shows a retry button; everything else falls back to an empty state.
