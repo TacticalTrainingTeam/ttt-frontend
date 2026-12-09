@@ -1,6 +1,6 @@
 import type { Mocked } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { AufstellungComponent } from './aufstellung.component';
 import { MemberService } from '../../../core/services/member.service';
@@ -147,6 +147,20 @@ describe('AufstellungComponent', () => {
         fixture.componentRef.setInput('mitglied', 'unbekannt');
 
         expect(component.deepLinkedMember()).toBeNull();
+    });
+
+    it('should sync ?mitglied= without scrolling when a card is opened or closed', () => {
+        const navigateSpy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+
+        component.onMemberOpened(mockMembers[1]);
+        component.onMemberOpened(null);
+
+        expect(navigateSpy).toHaveBeenNthCalledWith(
+            1,
+            [],
+            expect.objectContaining({ queryParams: { mitglied: 'member-2' }, replaceUrl: true, scroll: 'manual' })
+        );
+        expect(navigateSpy).toHaveBeenNthCalledWith(2, [], expect.objectContaining({ queryParams: { mitglied: null }, scroll: 'manual' }));
     });
 
     it('should handle loading errors', () => {

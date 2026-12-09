@@ -208,6 +208,7 @@ export class AufstellungComponent implements OnInit {
             queryParams: { mitglied: member?.id ?? null },
             queryParamsHandling: 'merge',
             replaceUrl: true,
+            scroll: 'manual',
         });
     }
 
