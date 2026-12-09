@@ -19,6 +19,8 @@ import { AufstellungRosterComponent } from './sections/roster/aufstellung-roster
 const AUFSTELLUNG_CONFIG = {
     PAGE_TITLE: 'Aufstellung',
     PAGE_SUBTITLE: 'Mitglieder und Struktur des Tactical Training Teams',
+    /** ?mitglied= carries the last characters of the member UUID, which stay random in UUID v4 and v7 */
+    MEMBER_LINK_ID_LENGTH: 8,
     SECTIONS: {
         ROSTER: {
             TITLE: 'Personalaufstellung',
@@ -121,13 +123,17 @@ export class AufstellungComponent implements OnInit {
 
     readonly members = signal<Member[]>([]);
 
-    /** Member matching the ?mitglied= query param, once loaded; drives the roster's deep-linked dialog */
+    /**
+     * Member matching the ?mitglied= query param, once loaded; drives the roster's deep-linked dialog.
+     * Full UUIDs from older links still match; an ambiguous short id opens nobody.
+     */
     readonly deepLinkedMember = computed<Member | null>(() => {
-        const query = this.mitglied();
-        if (!query) {
+        const query = this.mitglied()?.toLowerCase();
+        if (!query || query.length < AUFSTELLUNG_CONFIG.MEMBER_LINK_ID_LENGTH) {
             return null;
         }
-        return this.members().find((member) => member.id === query) ?? null;
+        const matches = this.members().filter((member) => member.id.endsWith(query));
+        return matches.length === 1 ? matches[0] : null;
     });
 
     /** Selected Abteilung id; null shows all members */
@@ -181,9 +187,9 @@ export class AufstellungComponent implements OnInit {
 
     /** Keeps ?mitglied= in sync so the open (or closed) card stays shareable/bookmarkable */
     onMemberOpened(member: Member | null): void {
-        this.router.navigate([], {
+        void this.router.navigate([], {
             relativeTo: this.activatedRoute,
-            queryParams: { mitglied: member?.id ?? null },
+            queryParams: { mitglied: member?.id.slice(-AUFSTELLUNG_CONFIG.MEMBER_LINK_ID_LENGTH) ?? null },
             queryParamsHandling: 'merge',
             replaceUrl: true,
             scroll: 'manual',

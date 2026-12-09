@@ -123,11 +123,38 @@ describe('AufstellungComponent', () => {
         expect(component.membersByRank().offizier).toHaveLength(1);
     });
 
-    it('should resolve the deep-linked member from the ?mitglied= query param by id', () => {
-        component.ngOnInit();
-        fixture.componentRef.setInput('mitglied', 'member-2');
+    const withId = (member: Member, id: string): Member => ({ ...member, id });
+    const bravoId = '4a230642-dc14-4d73-80ca-4df2b04c3256';
+
+    it('should resolve the deep-linked member from the last 8 characters of its id', () => {
+        component.members.set([withId(mockMembers[0], '6f1c1d1e-0000-4000-8000-0000000000a1'), withId(mockMembers[1], bravoId)]);
+        fixture.componentRef.setInput('mitglied', 'b04c3256');
 
         expect(component.deepLinkedMember()?.name).toBe('Bravo');
+    });
+
+    it('should still resolve older links with the full id', () => {
+        component.members.set([withId(mockMembers[1], bravoId)]);
+        fixture.componentRef.setInput('mitglied', bravoId);
+
+        expect(component.deepLinkedMember()?.name).toBe('Bravo');
+    });
+
+    it('should open nobody when the short id matches more than one member', () => {
+        component.members.set([
+            withId(mockMembers[0], 'aaaaaaaa-0000-4000-8000-00001234abcd'),
+            withId(mockMembers[1], 'bbbbbbbb-0000-4000-8000-00001234abcd'),
+        ]);
+        fixture.componentRef.setInput('mitglied', '1234abcd');
+
+        expect(component.deepLinkedMember()).toBeNull();
+    });
+
+    it('should ignore query params shorter than the short id', () => {
+        component.members.set([withId(mockMembers[1], bravoId)]);
+        fixture.componentRef.setInput('mitglied', '3256');
+
+        expect(component.deepLinkedMember()).toBeNull();
     });
 
     it('should have no deep-linked member without a matching query param', () => {
@@ -137,16 +164,16 @@ describe('AufstellungComponent', () => {
         expect(component.deepLinkedMember()).toBeNull();
     });
 
-    it('should sync ?mitglied= without scrolling when a card is opened or closed', () => {
+    it('should sync ?mitglied= with the short id and without scrolling when a card is opened or closed', () => {
         const navigateSpy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
 
-        component.onMemberOpened(mockMembers[1]);
+        component.onMemberOpened(withId(mockMembers[1], bravoId));
         component.onMemberOpened(null);
 
         expect(navigateSpy).toHaveBeenNthCalledWith(
             1,
             [],
-            expect.objectContaining({ queryParams: { mitglied: 'member-2' }, replaceUrl: true, scroll: 'manual' })
+            expect.objectContaining({ queryParams: { mitglied: 'b04c3256' }, replaceUrl: true, scroll: 'manual' })
         );
         expect(navigateSpy).toHaveBeenNthCalledWith(2, [], expect.objectContaining({ queryParams: { mitglied: null }, scroll: 'manual' }));
     });
