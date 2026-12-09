@@ -25,7 +25,7 @@ describe('LeftSidebarComponent', () => {
     }
 
     function flushEvents(events: SlotbotEvent[]): void {
-        httpMock.expectOne('/api/v1/events/upcoming?limit=3').flush({ events });
+        httpMock.expectOne('/api/v1/events/upcoming?limit=4').flush({ events });
         fixture.detectChanges();
     }
 

@@ -15,5 +15,5 @@ import { SectionHeaderComponent } from '../../../shared/components/section-heade
 })
 export class LeftSidebarComponent {
     private readonly eventsService = inject(EventsService);
-    readonly events$: Observable<SlotbotEvent[]> = this.eventsService.getUpcomingEvents(3);
+    readonly events$: Observable<SlotbotEvent[]> = this.eventsService.getUpcomingEvents();
 }
