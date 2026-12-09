@@ -63,7 +63,7 @@ describe('AufstellungComponent', () => {
         expect(component).toBeTruthy();
     });
 
-    it('should load dummy members', () => {
+    it('should load members', () => {
         component.ngOnInit();
         expect(memberServiceSpy.getAllMembers).toHaveBeenCalled();
         expect(component.members()).toHaveLength(3);

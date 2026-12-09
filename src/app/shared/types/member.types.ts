@@ -27,7 +27,7 @@ export interface CampaignRibbon {
     name: string;
     image: string;
     campaign: string;
-    /** Q1–Q4; not part of the backend contract yet */
+    /** Q1–Q4 */
     quarter?: string;
     year: string;
 }

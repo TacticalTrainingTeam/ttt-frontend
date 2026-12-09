@@ -20,4 +20,4 @@ Events, Twitch and Discord fall back to an empty state on errors. `MemberService
 
 ## Status
 
-Until the member, events and Twitch APIs are live, the Aufstellung page, the events sidebar and the livestreams are commented out. Only the Discord widget is active.
+The Aufstellung page reads its members from the backend; there is no dummy data. The events sidebar stays commented out until the backend has a Slotbot API key, the livestreams until the Twitch API exists. The Discord widget is active.
