@@ -6,5 +6,4 @@ export const TTT_COMMUNITY_STATS = {
     eventsPerWeek: '2+',
 } as const;
 
-/** Shown while a live value is loading or unavailable */
 export const TTT_STAT_PLACEHOLDER = '–';
