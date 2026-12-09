@@ -47,4 +47,18 @@ describe('HomeComponent', () => {
 
         expect(stats[0]).toEqual({ value: '–', label: 'Mitglieder' });
     });
+
+    it('should name the live member count in the community slide', () => {
+        const slides = createComponent().componentInstance.bannerSlides();
+
+        expect(slides[2].subtitle).toMatch(/^42 aktive Community-Mitglieder, /);
+    });
+
+    it('should leave the number out of the community slide while the count is unavailable', () => {
+        memberServiceMock.getTotalMembers.mockReturnValue(of(null));
+
+        const slides = createComponent().componentInstance.bannerSlides();
+
+        expect(slides[2].subtitle).toMatch(/^Aktive Community-Mitglieder, /);
+    });
 });

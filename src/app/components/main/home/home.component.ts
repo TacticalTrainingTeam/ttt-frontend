@@ -20,7 +20,7 @@ import { TTT_COMMUNITY_STATS, TTT_STAT_PLACEHOLDER } from '../../../shared/const
 export class HomeComponent {
     private readonly totalMembers = toSignal(inject(MemberService).getTotalMembers(), { initialValue: null });
 
-    readonly bannerSlides: HomeBannerSlide[] = [
+    readonly bannerSlides = computed<HomeBannerSlide[]>(() => [
         {
             image: '/img/banner/banner-img1.webp',
             title: 'TACTICAL TRAINING',
@@ -39,10 +39,9 @@ export class HomeComponent {
             image: '/img/banner/banner-img3.webp',
             title: 'STARKE',
             titleAccent: 'COMMUNITY',
-            subtitle:
-                'Über 80 aktive Community-Mitglieder, regelmäßige Missionen und eine europaweite vernetzte MilSim-Community erwarten dich.',
+            subtitle: `${this.activeMembersPhrase()}, regelmäßige Missionen und eine europaweite vernetzte MilSim-Community erwarten dich.`,
         },
-    ];
+    ]);
     readonly galleryImages: HomeGalleryImage[] = [
         {
             itemImageSrc: '/img/gallery/gallery-img1.webp',
@@ -110,6 +109,11 @@ export class HomeComponent {
             description: 'Logistik und Sanitätsdienst.',
         },
     ];
+
+    private activeMembersPhrase(): string {
+        const members = this.totalMembers();
+        return members === null ? 'Aktive Community-Mitglieder' : `${members} aktive Community-Mitglieder`;
+    }
 
     readonly communityStats = computed<HomeCommunityStat[]>(() => [
         { value: this.totalMembers()?.toString() ?? TTT_STAT_PLACEHOLDER, label: 'Mitglieder' },
