@@ -141,7 +141,7 @@
                 @if (campaignItems().length > 0) {
                     <div>
                         <h5 class="text-tttWhite mb-2 text-sm font-semibold">Kampagnen</h5>
-                        <!-- two columns: the period is short, so long campaign careers stay beside the uniform -->
+                        <!-- entries are short, so two columns fit -->
                         <ul class="grid gap-2 sm:grid-cols-2">
                             @for (item of campaignItems(); track item.id) {
                                 <ng-container

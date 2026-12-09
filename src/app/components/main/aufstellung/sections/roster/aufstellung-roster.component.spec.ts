@@ -129,7 +129,7 @@ describe('AufstellungRosterComponent', () => {
 
         component.openMemberDetails(member);
 
-        expect(component.ribbonItems().map((item) => item.id)).toEqual(['m1', 'c2', 'c1']);
+        expect(component.rackRibbons().map((item) => item.id)).toEqual(['m1', 'c2', 'c1']);
     });
 
     it('should describe merits by their description and campaigns by their period in the side list', () => {
@@ -140,7 +140,7 @@ describe('AufstellungRosterComponent', () => {
 
         component.openMemberDetails(member);
 
-        expect(component.ribbonItems().map(({ caption, detail }) => [caption, detail])).toEqual([
+        expect([...component.meritItems(), ...component.campaignItems()].map(({ caption, detail }) => [caption, detail])).toEqual([
             ['Ehrenmedaille', 'Für besondere Verdienste'],
             ['Paradiso', 'Q4 2013'],
         ]);
@@ -156,7 +156,7 @@ describe('AufstellungRosterComponent', () => {
 
         component.openMemberDetails(member);
 
-        expect(component.ribbonItems().map((item) => item.id)).toEqual(['hanging', 'racked']);
+        expect(component.meritItems().map((item) => item.id)).toEqual(['hanging', 'racked']);
         expect(component.rackRibbons().map((item) => item.id)).toEqual(['racked']);
         expect(component.uniformMedal()?.id).toBe('hanging');
     });

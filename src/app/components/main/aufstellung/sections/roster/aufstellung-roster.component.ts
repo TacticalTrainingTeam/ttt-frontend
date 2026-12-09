@@ -48,7 +48,7 @@ export class AufstellungRosterComponent {
         return `${count} ${count === 1 ? 'Mitglied' : 'Mitglieder'}`;
     }
 
-    /** Medals and merit ribbons of the selected member, listed under "Auszeichnungen" */
+    /** Medals and merit ribbons of the selected member */
     readonly meritItems = computed<RibbonItem[]>(() =>
         (this.selectedMember()?.medals ?? []).map((medal) => ({
             id: medal.id,
@@ -75,11 +75,9 @@ export class AufstellungRosterComponent {
         })
     );
 
-    /** Merits before campaigns: the order of the ribbon bar on the uniform */
-    readonly ribbonItems = computed<RibbonItem[]>(() => [...this.meritItems(), ...this.campaignItems()]);
-
+    /** Ribbon bar on the uniform: merits before campaigns */
     readonly rackRibbons = computed<UniformBadge[]>(() =>
-        this.ribbonItems()
+        [...this.meritItems(), ...this.campaignItems()]
             .filter((item) => item.isRacked)
             .map(({ id, image, label }) => ({ id, image, label }))
     );

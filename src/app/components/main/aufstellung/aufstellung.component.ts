@@ -128,7 +128,7 @@ export class AufstellungComponent implements OnInit {
      * Full UUIDs from older links still match; an ambiguous short id opens nobody.
      */
     readonly deepLinkedMember = computed<Member | null>(() => {
-        const query = this.mitglied()?.toLowerCase();
+        const query = this.mitglied();
         if (!query || query.length < AUFSTELLUNG_CONFIG.MEMBER_LINK_ID_LENGTH) {
             return null;
         }
