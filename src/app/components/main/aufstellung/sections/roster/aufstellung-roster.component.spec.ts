@@ -44,6 +44,11 @@ describe('AufstellungRosterComponent', () => {
         expect(component).toBeTruthy();
     });
 
+    it('should use the singular for a single member', () => {
+        expect(component.memberCountLabel(1)).toBe('1 Mitglied');
+        expect(component.memberCountLabel(2)).toBe('2 Mitglieder');
+    });
+
     it('should open the details dialog for a member with awards', () => {
         const member = createMember({ medals: [{ id: 'm1', name: 'Medal', description: '', image: '' }] });
 

@@ -10,11 +10,9 @@ import {
     AufstellungSections,
     Member,
     MembersByRank,
-    MemberStats,
     RankInfoMap,
 } from '../../../shared/types/aufstellung.types';
 import { AufstellungLoadingStateComponent } from './sections/loading-state/aufstellung-loading-state.component';
-import { AufstellungOverviewComponent } from './sections/overview/aufstellung-overview.component';
 import { AufstellungRosterComponent } from './sections/roster/aufstellung-roster.component';
 
 // Configuration constants
@@ -22,10 +20,6 @@ const AUFSTELLUNG_CONFIG = {
     PAGE_TITLE: 'Aufstellung',
     PAGE_SUBTITLE: 'Mitglieder und Struktur des Tactical Training Teams',
     SECTIONS: {
-        OVERVIEW: {
-            TITLE: 'Mitgliederübersicht',
-            SUBTITLE: 'Aktuelle Personalstärke nach Rängen',
-        },
         ROSTER: {
             TITLE: 'Personalaufstellung',
             SUBTITLE: 'Unsere Mitglieder',
@@ -53,14 +47,7 @@ const AUFSTELLUNG_CONFIG = {
 @Component({
     selector: 'ttt-aufstellung',
     standalone: true,
-    imports: [
-        FormsModule,
-        Select,
-        PageLayoutComponent,
-        AufstellungLoadingStateComponent,
-        AufstellungOverviewComponent,
-        AufstellungRosterComponent,
-    ],
+    imports: [FormsModule, Select, PageLayoutComponent, AufstellungLoadingStateComponent, AufstellungRosterComponent],
     templateUrl: './aufstellung.component.html',
     styleUrl: './aufstellung.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -176,15 +163,6 @@ export class AufstellungComponent implements OnInit {
             byRank[rank].sort((a, b) => a.name.localeCompare(b.name));
         }
         return byRank;
-    });
-
-    /** Overview stats always show the full roster, independent of the filter */
-    readonly memberStats = computed<MemberStats>(() => {
-        const stats = this.createEmptyRankRecord<number>(() => 0);
-        for (const member of this.members()) {
-            stats[member.rank]++;
-        }
-        return stats;
     });
 
     private createEmptyRankRecord<T>(factory: () => T): Record<RankType, T> {

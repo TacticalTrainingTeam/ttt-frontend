@@ -9,14 +9,6 @@
 
     @if (!isLoading() && !loadingError()) {
         <div>
-            <ttt-aufstellung-overview
-                [rankOrder]="rankOrder"
-                [rankInfo]="rankInfo"
-                [memberStats]="memberStats()"
-                [title]="sections.OVERVIEW.TITLE"
-                [subtitle]="sections.OVERVIEW.SUBTITLE"
-            ></ttt-aufstellung-overview>
-
             <ttt-aufstellung-roster
                 [membersByRank]="membersByRank()"
                 [rankOrder]="rankOrder"

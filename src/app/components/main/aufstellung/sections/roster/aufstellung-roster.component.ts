@@ -43,6 +43,10 @@ export class AufstellungRosterComponent {
         effect(() => this.selectedMember.set(this.deepLinkedMember()));
     }
 
+    memberCountLabel(count: number): string {
+        return `${count} ${count === 1 ? 'Mitglied' : 'Mitglieder'}`;
+    }
+
     /**
      * Medals and campaign ribbons of the selected member, merits first and campaigns sorted by date.
      * Single source for both the ribbon bar on the uniform and the side list next to it.

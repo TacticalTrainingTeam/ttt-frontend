@@ -81,20 +81,9 @@ describe('AufstellungComponent', () => {
         expect(membersByRank.gast).toHaveLength(0);
     });
 
-    it('should calculate member stats correctly', () => {
-        component.ngOnInit();
-        const stats = component.memberStats();
-        const totalFromStats = Object.values(stats).reduce((sum, count) => sum + count, 0);
-
-        expect(stats.offizier).toBe(1);
-        expect(stats.soldat).toBe(2);
-        expect(totalFromStats).toBe(component.members().length);
-    });
-
     it('should provide expected static configuration', () => {
         expect(component.pageTitle).toBe('Aufstellung');
         expect(component.pageSubtitle).toContain('Mitglieder');
-        expect(component.sections.OVERVIEW.TITLE).toBeTruthy();
         expect(component.sections.ROSTER.TITLE).toBeTruthy();
         expect(component.loadingMessages.LOADING).toBeTruthy();
     });
@@ -113,7 +102,7 @@ describe('AufstellungComponent', () => {
         expect(component.abteilungOptions()[0].name).toBe('Missionsbau');
     });
 
-    it('should filter the roster by abteilung while keeping overview stats global', () => {
+    it('should filter the roster by abteilung without dropping loaded members', () => {
         component.ngOnInit();
 
         component.selectedAbteilungId.set('missionsbau');
@@ -121,7 +110,6 @@ describe('AufstellungComponent', () => {
         expect(component.membersByRank().soldat).toHaveLength(1);
         expect(component.membersByRank().soldat[0].name).toBe('Bravo');
         expect(component.membersByRank().offizier).toHaveLength(0);
-        expect(component.memberStats().soldat).toBe(2);
         expect(component.members()).toHaveLength(3);
     });
 
