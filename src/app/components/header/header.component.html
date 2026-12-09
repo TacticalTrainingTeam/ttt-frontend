@@ -2,12 +2,19 @@
     <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12">
         <p-menubar [model]="items" styleClass="ttt-header-menubar px-0 py-3 border-none bg-black">
             <ng-template #start>
-                <a routerLink="/" class="mr-8">
-                    <img [src]="logoSrc()" class="max-h-6" alt="Tactical Training Team Logo" title="Tactical Training Team" />
+                <a routerLink="/" class="mr-4 sm:mr-8">
+                    <img [src]="logoSrc()" class="max-h-5 sm:max-h-6" alt="Tactical Training Team Logo" title="Tactical Training Team" />
                 </a>
             </ng-template>
             <ng-template #end>
-                <a routerLink="/mitmachen" pButton size="large" class="ttt-btn-primary font-heading font-bold"> Mitmachen </a>
+                <a
+                    routerLink="/mitmachen"
+                    pButton
+                    size="large"
+                    class="ttt-btn-primary font-heading font-bold whitespace-nowrap max-sm:px-3"
+                >
+                    Mitmachen
+                </a>
             </ng-template>
         </p-menubar>
     </div>
