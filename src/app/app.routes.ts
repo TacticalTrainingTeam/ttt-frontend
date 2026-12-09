@@ -54,6 +54,7 @@ export const routes: Routes = [
         path: 'aufstellung',
         loadComponent: () => import('./components/main/aufstellung/aufstellung.component').then((m) => m.AufstellungComponent),
         title: 'Aufstellung & Mitglieder | Tactical Training Team',
+        data: { description: 'Die Aufstellung des Tactical Training Teams: alle Mitglieder.' },
     },
     // Wildcard route - redirect unknown routes to home
     {
