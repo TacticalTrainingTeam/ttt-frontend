@@ -5,7 +5,7 @@ export interface SlotbotEvent {
     title: string;
     date: string; // ISO date
     startTime: string; // e.g. '19:00'
-    durationHours: number; // duration expressed in hours
-    type: string;
-    eventUrl?: string; // Optional: URL to event page
+    durationHours: number | null; // duration expressed in hours
+    type: string | null;
+    eventUrl: string;
 }

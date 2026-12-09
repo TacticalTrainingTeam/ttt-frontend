@@ -1,5 +1,6 @@
 import type { Mocked } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { AufstellungComponent } from './aufstellung.component';
 import { MemberService } from '../../../core/services/member.service';
@@ -51,7 +52,7 @@ describe('AufstellungComponent', () => {
 
         await TestBed.configureTestingModule({
             imports: [AufstellungComponent],
-            providers: [{ provide: MemberService, useValue: memberServiceSpy }],
+            providers: [{ provide: MemberService, useValue: memberServiceSpy }, provideRouter([])],
         }).compileComponents();
 
         fixture = TestBed.createComponent(AufstellungComponent);
@@ -62,11 +63,10 @@ describe('AufstellungComponent', () => {
         expect(component).toBeTruthy();
     });
 
-    it('should load dummy members', () => {
+    it('should load members', () => {
         component.ngOnInit();
         expect(memberServiceSpy.getAllMembers).toHaveBeenCalled();
         expect(component.members()).toHaveLength(3);
-        expect(component.totalMembers()).toBe(3);
     });
 
     it('should group members by rank correctly', () => {
@@ -81,20 +81,9 @@ describe('AufstellungComponent', () => {
         expect(membersByRank.gast).toHaveLength(0);
     });
 
-    it('should calculate member stats correctly', () => {
-        component.ngOnInit();
-        const stats = component.memberStats();
-        const totalFromStats = Object.values(stats).reduce((sum, count) => sum + count, 0);
-
-        expect(stats.offizier).toBe(1);
-        expect(stats.soldat).toBe(2);
-        expect(totalFromStats).toBe(component.totalMembers());
-    });
-
     it('should provide expected static configuration', () => {
         expect(component.pageTitle).toBe('Aufstellung');
         expect(component.pageSubtitle).toContain('Mitglieder');
-        expect(component.sections.OVERVIEW.TITLE).toBeTruthy();
         expect(component.sections.ROSTER.TITLE).toBeTruthy();
         expect(component.loadingMessages.LOADING).toBeTruthy();
     });
@@ -113,7 +102,7 @@ describe('AufstellungComponent', () => {
         expect(component.abteilungOptions()[0].name).toBe('Missionsbau');
     });
 
-    it('should filter the roster by abteilung while keeping overview stats global', () => {
+    it('should filter the roster by abteilung without dropping loaded members', () => {
         component.ngOnInit();
 
         component.selectedAbteilungId.set('missionsbau');
@@ -121,8 +110,7 @@ describe('AufstellungComponent', () => {
         expect(component.membersByRank().soldat).toHaveLength(1);
         expect(component.membersByRank().soldat[0].name).toBe('Bravo');
         expect(component.membersByRank().offizier).toHaveLength(0);
-        expect(component.memberStats().soldat).toBe(2);
-        expect(component.totalMembers()).toBe(3);
+        expect(component.members()).toHaveLength(3);
     });
 
     it('should show all members again when the filter is cleared', () => {
@@ -133,6 +121,61 @@ describe('AufstellungComponent', () => {
 
         expect(component.membersByRank().soldat).toHaveLength(2);
         expect(component.membersByRank().offizier).toHaveLength(1);
+    });
+
+    const withId = (member: Member, id: string): Member => ({ ...member, id });
+    const bravoId = '6f1c1d1e-0000-4000-8000-0000abcd1234';
+
+    it('should resolve the deep-linked member from the last 8 characters of its id', () => {
+        component.members.set([withId(mockMembers[0], '6f1c1d1e-0000-4000-8000-0000000000a1'), withId(mockMembers[1], bravoId)]);
+        fixture.componentRef.setInput('mitglied', 'abcd1234');
+
+        expect(component.deepLinkedMember()?.name).toBe('Bravo');
+    });
+
+    it('should still resolve older links with the full id', () => {
+        component.members.set([withId(mockMembers[1], bravoId)]);
+        fixture.componentRef.setInput('mitglied', bravoId);
+
+        expect(component.deepLinkedMember()?.name).toBe('Bravo');
+    });
+
+    it('should open nobody when the short id matches more than one member', () => {
+        component.members.set([
+            withId(mockMembers[0], 'aaaaaaaa-0000-4000-8000-00001234abcd'),
+            withId(mockMembers[1], 'bbbbbbbb-0000-4000-8000-00001234abcd'),
+        ]);
+        fixture.componentRef.setInput('mitglied', '1234abcd');
+
+        expect(component.deepLinkedMember()).toBeNull();
+    });
+
+    it('should ignore query params shorter than the short id', () => {
+        component.members.set([withId(mockMembers[1], bravoId)]);
+        fixture.componentRef.setInput('mitglied', '3256');
+
+        expect(component.deepLinkedMember()).toBeNull();
+    });
+
+    it('should have no deep-linked member without a matching query param', () => {
+        component.ngOnInit();
+        fixture.componentRef.setInput('mitglied', 'unbekannt');
+
+        expect(component.deepLinkedMember()).toBeNull();
+    });
+
+    it('should sync ?mitglied= with the short id and without scrolling when a card is opened or closed', () => {
+        const navigateSpy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+
+        component.onMemberOpened(withId(mockMembers[1], bravoId));
+        component.onMemberOpened(null);
+
+        expect(navigateSpy).toHaveBeenNthCalledWith(
+            1,
+            [],
+            expect.objectContaining({ queryParams: { mitglied: 'abcd1234' }, replaceUrl: true, scroll: 'manual' })
+        );
+        expect(navigateSpy).toHaveBeenNthCalledWith(2, [], expect.objectContaining({ queryParams: { mitglied: null }, scroll: 'manual' }));
     });
 
     it('should handle loading errors', () => {

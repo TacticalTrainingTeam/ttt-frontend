@@ -9,10 +9,6 @@ export interface RankInfo {
 }
 
 export interface AufstellungSections {
-    OVERVIEW: {
-        TITLE: string;
-        SUBTITLE: string;
-    };
     ROSTER: {
         TITLE: string;
         SUBTITLE: string;
@@ -36,16 +32,6 @@ export interface MembersByRank {
     soldat: Member[];
     rekrut: Member[];
     gast: Member[];
-}
-
-export interface MemberStats {
-    [key: string]: number;
-    offizier: number;
-    unteroffizier: number;
-    veteran: number;
-    soldat: number;
-    rekrut: number;
-    gast: number;
 }
 
 export type RankInfoMap = Record<RankType, RankInfo>;

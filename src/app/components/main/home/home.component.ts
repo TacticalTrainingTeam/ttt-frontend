@@ -1,14 +1,13 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-// Temporaer deaktiviert bis die Member-API live ist
-// import { OnInit, inject } from '@angular/core';
-// import { MemberService } from '../../../core/services/member.service';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MemberService } from '../../../core/services/member.service';
 import { HomeFeaturesJoinComponent } from './sections/features-join/home-features-join.component';
 import { HomeHeroSliderComponent } from './sections/hero-slider/home-hero-slider.component';
 import { HomeBranchesComponent } from './sections/branches/home-branches.component';
 import { HomeGalleryComponent } from './sections/gallery/home-gallery.component';
 import { HomeOrbatComponent } from './sections/orbat/home-orbat.component';
 import { HomeBannerSlide, HomeBranch, HomeCommunityStat, HomeGalleryImage } from '../../../shared/types/home.types';
-import { TTT_COMMUNITY_STATS } from '../../../shared/constants/community-stats';
+import { TTT_COMMUNITY_STATS, TTT_STAT_PLACEHOLDER } from '../../../shared/constants/community-stats';
 
 @Component({
     selector: 'ttt-home',
@@ -19,10 +18,9 @@ import { TTT_COMMUNITY_STATS } from '../../../shared/constants/community-stats';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
-    // Temporaer deaktiviert bis die Member-API live ist
-    // private readonly memberService = inject(MemberService);
+    private readonly totalMembers = toSignal(inject(MemberService).getTotalMembers(), { initialValue: null });
 
-    readonly bannerSlides: HomeBannerSlide[] = [
+    readonly bannerSlides = computed<HomeBannerSlide[]>(() => [
         {
             image: '/img/banner/banner-img1.webp',
             title: 'TACTICAL TRAINING',
@@ -41,10 +39,9 @@ export class HomeComponent {
             image: '/img/banner/banner-img3.webp',
             title: 'STARKE',
             titleAccent: 'COMMUNITY',
-            subtitle:
-                'Über 80 aktive Community-Mitglieder, regelmäßige Missionen und eine europaweite vernetzte MilSim-Community erwarten dich.',
+            subtitle: `${this.activeMembersPhrase()}, regelmäßige Missionen und eine europaweite vernetzte MilSim-Community erwarten dich.`,
         },
-    ];
+    ]);
     readonly galleryImages: HomeGalleryImage[] = [
         {
             itemImageSrc: '/img/gallery/gallery-img1.webp',
@@ -113,19 +110,14 @@ export class HomeComponent {
         },
     ];
 
-    readonly communityStats = signal<HomeCommunityStat[]>([
-        { value: TTT_COMMUNITY_STATS.members, label: 'Mitglieder' },
+    private activeMembersPhrase(): string {
+        const members = this.totalMembers();
+        return members === null ? 'Aktive Community-Mitglieder' : `${members} aktive Community-Mitglieder`;
+    }
+
+    readonly communityStats = computed<HomeCommunityStat[]>(() => [
+        { value: this.totalMembers()?.toString() ?? TTT_STAT_PLACEHOLDER, label: 'Mitglieder' },
         { value: TTT_COMMUNITY_STATS.founded, label: 'Gegründet' },
         { value: TTT_COMMUNITY_STATS.eventsPerWeek, label: 'Events/Woche' },
     ]);
-    // Temporaer deaktiviert bis die Member-API live ist - zeigt solange die statischen Kennzahlen
-    // ngOnInit(): void {
-    //     this.memberService.getMemberStats().subscribe({
-    //         next: (stats) => {
-    //             const total = Object.values(stats).reduce((sum, n) => sum + n, 0);
-    //             this.communityStats.update((current) => [{ ...current[0], value: total.toString() }, ...current.slice(1)]);
-    //         },
-    //         error: () => undefined,
-    //     });
-    // }
 }

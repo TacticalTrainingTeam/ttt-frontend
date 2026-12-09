@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Select } from '@openng/optimus-ui/select';
 import { PageLayoutComponent } from '../../../shared/components/page-layout/page-layout.component';
 import { Abteilung, Member as BackendMember, RankType } from '../../../shared/types/member.types';
@@ -9,22 +10,18 @@ import {
     AufstellungSections,
     Member,
     MembersByRank,
-    MemberStats,
     RankInfoMap,
 } from '../../../shared/types/aufstellung.types';
 import { AufstellungLoadingStateComponent } from './sections/loading-state/aufstellung-loading-state.component';
-import { AufstellungOverviewComponent } from './sections/overview/aufstellung-overview.component';
 import { AufstellungRosterComponent } from './sections/roster/aufstellung-roster.component';
 
 // Configuration constants
 const AUFSTELLUNG_CONFIG = {
     PAGE_TITLE: 'Aufstellung',
     PAGE_SUBTITLE: 'Mitglieder und Struktur des Tactical Training Teams',
+    /** ?mitglied= carries the last characters of the member UUID, which stay random in UUID v4 and v7 */
+    MEMBER_LINK_ID_LENGTH: 8,
     SECTIONS: {
-        OVERVIEW: {
-            TITLE: 'Mitgliederübersicht',
-            SUBTITLE: 'Aktuelle Personalstärke nach Rängen',
-        },
         ROSTER: {
             TITLE: 'Personalaufstellung',
             SUBTITLE: 'Unsere Mitglieder',
@@ -52,20 +49,17 @@ const AUFSTELLUNG_CONFIG = {
 @Component({
     selector: 'ttt-aufstellung',
     standalone: true,
-    imports: [
-        FormsModule,
-        Select,
-        PageLayoutComponent,
-        AufstellungLoadingStateComponent,
-        AufstellungOverviewComponent,
-        AufstellungRosterComponent,
-    ],
+    imports: [FormsModule, Select, PageLayoutComponent, AufstellungLoadingStateComponent, AufstellungRosterComponent],
     templateUrl: './aufstellung.component.html',
     styleUrl: './aufstellung.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AufstellungComponent implements OnInit {
     private readonly memberService = inject(MemberService);
+    private readonly router = inject(Router);
+    private readonly activatedRoute = inject(ActivatedRoute);
+
+    readonly mitglied = input<string | null>(null);
 
     readonly pageTitle = AUFSTELLUNG_CONFIG.PAGE_TITLE;
     readonly heroImage = '/img/banner/banner-img4.webp';
@@ -129,6 +123,19 @@ export class AufstellungComponent implements OnInit {
 
     readonly members = signal<Member[]>([]);
 
+    /**
+     * Member matching the ?mitglied= query param, once loaded; drives the roster's deep-linked dialog.
+     * Full UUIDs from older links still match; an ambiguous short id opens nobody.
+     */
+    readonly deepLinkedMember = computed<Member | null>(() => {
+        const query = this.mitglied();
+        if (!query || query.length < AUFSTELLUNG_CONFIG.MEMBER_LINK_ID_LENGTH) {
+            return null;
+        }
+        const matches = this.members().filter((member) => member.id.endsWith(query));
+        return matches.length === 1 ? matches[0] : null;
+    });
+
     /** Selected Abteilung id; null shows all members */
     readonly selectedAbteilungId = signal<string | null>(null);
 
@@ -164,17 +171,6 @@ export class AufstellungComponent implements OnInit {
         return byRank;
     });
 
-    /** Overview stats always show the full roster, independent of the filter */
-    readonly memberStats = computed<MemberStats>(() => {
-        const stats = this.createEmptyRankRecord<number>(() => 0);
-        for (const member of this.members()) {
-            stats[member.rank]++;
-        }
-        return stats;
-    });
-
-    readonly totalMembers = computed(() => this.members().length);
-
     private createEmptyRankRecord<T>(factory: () => T): Record<RankType, T> {
         return this.rankOrder.reduce(
             (acc, rank) => {
@@ -187,6 +183,17 @@ export class AufstellungComponent implements OnInit {
 
     retryLoading(): void {
         this.loadMembers();
+    }
+
+    /** Keeps ?mitglied= in sync so the open (or closed) card stays shareable/bookmarkable */
+    onMemberOpened(member: Member | null): void {
+        void this.router.navigate([], {
+            relativeTo: this.activatedRoute,
+            queryParams: { mitglied: member?.id.slice(-AUFSTELLUNG_CONFIG.MEMBER_LINK_ID_LENGTH) ?? null },
+            queryParamsHandling: 'merge',
+            replaceUrl: true,
+            scroll: 'manual',
+        });
     }
 
     private loadMembers(): void {

@@ -40,11 +40,65 @@ describe('AufstellungRosterComponent', () => {
         fixture.detectChanges();
     });
 
+    const renderSoldiers = (...soldiers: Member[]): HTMLElement => {
+        fixture.componentRef.setInput('rankOrder', ['soldat']);
+        fixture.componentRef.setInput('membersByRank', {
+            offizier: [],
+            unteroffizier: [],
+            veteran: [],
+            soldat: soldiers,
+            rekrut: [],
+            gast: [],
+        });
+        fixture.detectChanges();
+        return fixture.nativeElement;
+    };
+
     it('should create', () => {
         expect(component).toBeTruthy();
     });
 
-    it('should open the details dialog for a member with expandable content', () => {
+    it('should list each member by full name with department plaques and without a rank label', () => {
+        const entry = renderSoldiers(
+            createMember({
+                name: 'Hans-Peter Müller-Lüdenscheidt',
+                abteilungen: [{ id: 'a1', name: 'Missionsbau', icon: '/img/departments/missionsbau.svg', description: '' }],
+            })
+        ).querySelector<HTMLButtonElement>('li button');
+
+        expect(entry?.textContent?.trim()).toBe('Hans-Peter Müller-Lüdenscheidt');
+        expect(entry?.querySelector('img[alt="Missionsbau"]')).not.toBeNull();
+    });
+
+    it('should show the avatar as a decorative image so the name alone labels the entry', () => {
+        const entry = renderSoldiers(createMember({ avatar: 'https://auth.example.org/avatar.png' })).querySelector('li button');
+
+        const avatar = entry?.querySelector('img');
+
+        expect(avatar?.getAttribute('src')).toBe('https://auth.example.org/avatar.png');
+        expect(avatar?.getAttribute('alt')).toBe('');
+    });
+
+    it('should label each rank list with its heading', () => {
+        const list = renderSoldiers(createMember()).querySelector('ul');
+
+        expect(fixture.nativeElement.querySelector(`#${list?.getAttribute('aria-labelledby')}`)?.textContent?.trim()).toBe('Soldat');
+    });
+
+    it('should open the details dialog when a member entry is clicked', () => {
+        const member = createMember();
+
+        renderSoldiers(member).querySelector<HTMLButtonElement>('li button')?.click();
+
+        expect(component.selectedMember()).toBe(member);
+    });
+
+    it('should use the singular for a single member', () => {
+        expect(component.memberCountLabel(1)).toBe('1 Mitglied');
+        expect(component.memberCountLabel(2)).toBe('2 Mitglieder');
+    });
+
+    it('should open the details dialog for a member with awards', () => {
         const member = createMember({ medals: [{ id: 'm1', name: 'Medal', description: '', image: '' }] });
 
         component.openMemberDetails(member);
@@ -52,12 +106,59 @@ describe('AufstellungRosterComponent', () => {
         expect(component.selectedMember()).toBe(member);
     });
 
-    it('should not open the details dialog for a member without expandable content', () => {
+    it('should open the details dialog for a member without any awards', () => {
         const member = createMember();
 
         component.openMemberDetails(member);
 
-        expect(component.selectedMember()).toBeNull();
+        expect(component.selectedMember()).toBe(member);
+    });
+
+    it('should report that a member without awards has nothing to list', () => {
+        expect(component.hasListedDetails(createMember())).toBe(false);
+    });
+
+    it('should list merits before campaign ribbons sorted by most recent first', () => {
+        const member = createMember({
+            medals: [{ id: 'm1', name: 'Medien Gold', description: '', image: '' }],
+            campaignRibbons: [
+                { id: 'c1', name: 'Alte Kampagne', image: '', campaign: 'Alt', quarter: 'Q1', year: '2014' },
+                { id: 'c2', name: 'Neue Kampagne', image: '', campaign: 'Neu', quarter: 'Q2', year: '2023' },
+            ],
+        });
+
+        component.openMemberDetails(member);
+
+        expect(component.rackRibbons().map((item) => item.id)).toEqual(['m1', 'c2', 'c1']);
+    });
+
+    it('should describe merits by their description and campaigns by their period in the side list', () => {
+        const member = createMember({
+            medals: [{ id: 'm1', name: 'Ehrenmedaille', description: 'Für besondere Verdienste', image: '' }],
+            campaignRibbons: [{ id: 'c1', name: 'Paradiso Kampagne', image: '', campaign: 'Paradiso', quarter: 'Q4', year: '2013' }],
+        });
+
+        component.openMemberDetails(member);
+
+        expect([...component.meritItems(), ...component.campaignItems()].map(({ caption, detail }) => [caption, detail])).toEqual([
+            ['Ehrenmedaille', 'Für besondere Verdienste'],
+            ['Paradiso', 'Q4 2013'],
+        ]);
+    });
+
+    it('should keep hanging medals out of the ribbon bar but in the side list', () => {
+        const member = createMember({
+            medals: [
+                { id: 'hanging', name: 'Medal of Honor', description: '', image: '', isRibbon: false },
+                { id: 'racked', name: 'Medien Gold', description: '', image: '' },
+            ],
+        });
+
+        component.openMemberDetails(member);
+
+        expect(component.meritItems().map((item) => item.id)).toEqual(['hanging', 'racked']);
+        expect(component.rackRibbons().map((item) => item.id)).toEqual(['racked']);
+        expect(component.uniformMedal()?.id).toBe('hanging');
     });
 
     it('should clear the selected member when the dialog is closed', () => {
@@ -67,5 +168,26 @@ describe('AufstellungRosterComponent', () => {
         component.onDetailsVisibleChange(false);
 
         expect(component.selectedMember()).toBeNull();
+    });
+
+    it('should emit the opened member so the parent can sync the URL', () => {
+        const member = createMember();
+        const opened = vi.fn();
+        component.memberOpened.subscribe(opened);
+
+        component.openMemberDetails(member);
+        component.onDetailsVisibleChange(false);
+
+        expect(opened).toHaveBeenNthCalledWith(1, member);
+        expect(opened).toHaveBeenNthCalledWith(2, null);
+    });
+
+    it('should open the deep-linked member once it is set', () => {
+        const member = createMember({ name: 'Deeplinked' });
+
+        fixture.componentRef.setInput('deepLinkedMember', member);
+        fixture.detectChanges();
+
+        expect(component.selectedMember()).toBe(member);
     });
 });
