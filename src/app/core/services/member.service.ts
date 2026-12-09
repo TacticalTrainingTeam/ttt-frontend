@@ -1,8 +1,8 @@
-import { Member, RankType, MemberResponse, MemberStatsResponse } from '../../shared/types/member.types';
+import { Member, MemberResponse, MemberStatsResponse } from '../../shared/types/member.types';
 
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
-import { map, timeout, retry } from 'rxjs/operators';
+import { Observable, of } from 'rxjs';
+import { catchError, map, timeout, retry } from 'rxjs/operators';
 import { ApiService } from './api.service';
 import { environment } from '../../../environments/environment';
 
@@ -38,12 +38,12 @@ export class MemberService {
     }
 
     /**
-     * Get member statistics by rank with retry strategy
+     * Get the total member count; null when the backend is unreachable
      */
-    getMemberStats(): Observable<Record<RankType, number>> {
-        return this.handleApiCall<MemberStatsResponse, Record<RankType, number>>(
+    getTotalMembers(): Observable<number | null> {
+        return this.handleApiCall<MemberStatsResponse, number | null>(
             `${this.baseUrl}/members/stats`,
-            (response) => response.stats
-        );
+            (response) => response.totalMembers
+        ).pipe(catchError(() => of(null)));
     }
 }

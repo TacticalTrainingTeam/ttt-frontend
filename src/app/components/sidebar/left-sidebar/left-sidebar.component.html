@@ -1,5 +1,4 @@
 <nav class="bg-tttGray-900 border-tttGray-800 relative z-10 border-r lg:w-64">
-    <!-- Temporaer deaktiviert bis die Events-API live ist
     <div class="p-6">
         <div class="hidden md:block">
             <ttt-section-header
@@ -10,45 +9,54 @@
         </div>
         <div class="space-y-3">
             <div class="flex flex-row gap-2 overflow-x-auto md:flex-col md:gap-0 md:overflow-visible">
-                @for (ev of events$ | async; track ev.id) {
-                    <div class="max-w-[14rem] min-w-[12rem] shrink-0 md:mb-2 md:max-w-none md:min-w-0 md:shrink">
-                        <a
-                            [href]="ev.eventUrl"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="ttt-content-card ttt-card-interactive group relative block p-3 focus-within:z-10 hover:z-10 focus:outline-none"
-                            [attr.aria-describedby]="'evt-' + ev.id"
-                        >
-                            <div class="truncate">
-                                <div class="text-tttWhite truncate text-base font-bold" [attr.title]="ev.title">
-                                    {{ ev.title }}
-                                </div>
-                                <div class="text-tttGray-200 text-sm">
-                                    {{ ev.date | date: "dd.MM.yyyy" }} • {{ ev.startTime }} • {{ ev.durationHours }} h
-                                </div>
-                            </div>
-                            <div
-                                role="tooltip"
-                                [id]="'evt-' + ev.id"
-                                class="ttt-content-card border-tttRed/50 text-tttWhite absolute top-full left-0 z-50 mt-2 hidden w-[min(20rem,90vw)] max-w-xs rounded-xl border p-4 whitespace-normal shadow-xl group-hover:block group-focus:block focus-within:block"
+                @if (events$ | async; as events) {
+                    @for (ev of events; track ev.id) {
+                        <div class="max-w-[14rem] min-w-[12rem] shrink-0 md:mb-2 md:max-w-none md:min-w-0 md:shrink">
+                            <a
+                                [href]="ev.eventUrl"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="ttt-content-card ttt-card-interactive group relative block p-3 focus-within:z-10 hover:z-10 focus:outline-none"
+                                [attr.aria-describedby]="'evt-' + ev.id"
                             >
-                                <div class="text-tttWhite text-base font-bold">{{ ev.title }}</div>
-                                <div class="text-tttRed-200 mt-1 text-sm font-semibold">
-                                    {{ ev.date | date: "dd.MM.yyyy" }} • {{ ev.startTime }} • {{ ev.durationHours }} h
+                                <div class="truncate">
+                                    <div class="text-tttWhite truncate text-base font-bold" [attr.title]="ev.title">
+                                        {{ ev.title }}
+                                    </div>
+                                    <div class="text-tttGray-200 text-sm">
+                                        {{ ev.date | date: "dd.MM.yyyy" }} • {{ ev.startTime }}
+                                        @if (ev.durationHours) {
+                                            • {{ ev.durationHours }} h
+                                        }
+                                    </div>
                                 </div>
-                                <div class="mt-2">
-                                    <span class="bg-tttRed text-tttWhite inline-block rounded px-2 py-1 text-xs font-bold">{{
-                                        ev.type
-                                    }}</span>
+                                <div
+                                    role="tooltip"
+                                    [id]="'evt-' + ev.id"
+                                    class="ttt-content-card border-tttRed/50 text-tttWhite absolute top-full left-0 z-50 mt-2 hidden w-[min(20rem,90vw)] max-w-xs rounded-xl border p-4 whitespace-normal shadow-xl group-hover:block group-focus:block focus-within:block"
+                                >
+                                    <div class="text-tttWhite text-base font-bold">{{ ev.title }}</div>
+                                    <div class="text-tttRed-200 mt-1 text-sm font-semibold">
+                                        {{ ev.date | date: "dd.MM.yyyy" }} • {{ ev.startTime }}
+                                        @if (ev.durationHours) {
+                                            • {{ ev.durationHours }} h
+                                        }
+                                    </div>
+                                    @if (ev.type) {
+                                        <div class="mt-2">
+                                            <span class="bg-tttRed text-tttWhite inline-block rounded px-2 py-1 text-xs font-bold">{{
+                                                ev.type
+                                            }}</span>
+                                        </div>
+                                    }
                                 </div>
-                            </div>
-                        </a>
-                    </div>
-                } @empty {
-                    <div class="text-tttGray-200 text-sm">Keine anstehenden Events</div>
+                            </a>
+                        </div>
+                    } @empty {
+                        <div class="text-tttGray-200 text-sm">Keine anstehenden Events</div>
+                    }
                 }
             </div>
         </div>
     </div>
-    -->
 </nav>

@@ -1,8 +1,10 @@
 /**
- * Community facts shown on multiple pages. Static until the Member-API is live.
+ * Static community facts shown on multiple pages
  */
 export const TTT_COMMUNITY_STATS = {
-    members: '80+',
     founded: '2013',
     eventsPerWeek: '2+',
 } as const;
+
+/** Shown while a live value is loading or unavailable */
+export const TTT_STAT_PLACEHOLDER = '–';
