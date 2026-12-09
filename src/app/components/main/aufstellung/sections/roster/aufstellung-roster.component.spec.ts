@@ -40,8 +40,57 @@ describe('AufstellungRosterComponent', () => {
         fixture.detectChanges();
     });
 
+    const renderSoldiers = (...soldiers: Member[]): HTMLElement => {
+        fixture.componentRef.setInput('rankOrder', ['soldat']);
+        fixture.componentRef.setInput('membersByRank', {
+            offizier: [],
+            unteroffizier: [],
+            veteran: [],
+            soldat: soldiers,
+            rekrut: [],
+            gast: [],
+        });
+        fixture.detectChanges();
+        return fixture.nativeElement;
+    };
+
     it('should create', () => {
         expect(component).toBeTruthy();
+    });
+
+    it('should list each member by full name with department plaques and without a rank label', () => {
+        const entry = renderSoldiers(
+            createMember({
+                name: 'Hans-Peter Müller-Lüdenscheidt',
+                abteilungen: [{ id: 'a1', name: 'Missionsbau', icon: '/img/departments/missionsbau.svg', description: '' }],
+            })
+        ).querySelector<HTMLButtonElement>('li button');
+
+        expect(entry?.textContent?.trim()).toBe('Hans-Peter Müller-Lüdenscheidt');
+        expect(entry?.querySelector('img[alt="Missionsbau"]')).not.toBeNull();
+    });
+
+    it('should show the avatar as a decorative image so the name alone labels the entry', () => {
+        const entry = renderSoldiers(createMember({ avatar: 'https://auth.example.org/avatar.png' })).querySelector('li button');
+
+        const avatar = entry?.querySelector('img');
+
+        expect(avatar?.getAttribute('src')).toBe('https://auth.example.org/avatar.png');
+        expect(avatar?.getAttribute('alt')).toBe('');
+    });
+
+    it('should label each rank list with its heading', () => {
+        const list = renderSoldiers(createMember()).querySelector('ul');
+
+        expect(fixture.nativeElement.querySelector(`#${list?.getAttribute('aria-labelledby')}`)?.textContent?.trim()).toBe('Soldat');
+    });
+
+    it('should open the details dialog when a member entry is clicked', () => {
+        const member = createMember();
+
+        renderSoldiers(member).querySelector<HTMLButtonElement>('li button')?.click();
+
+        expect(component.selectedMember()).toBe(member);
     });
 
     it('should use the singular for a single member', () => {

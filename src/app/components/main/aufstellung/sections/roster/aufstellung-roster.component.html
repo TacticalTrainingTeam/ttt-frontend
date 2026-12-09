@@ -9,103 +9,51 @@
         <div class="space-y-8">
             @for (rank of rankOrder(); track rank) {
                 <div [class.hidden]="membersByRank()[rank].length === 0">
-                    <div class="mb-6 flex items-center gap-4">
-                        <img
-                            [src]="getRankInfo(rank).icon"
-                            [alt]="getRankInfo(rank).name + ' Abzeichen'"
-                            [title]="getRankInfo(rank).name"
-                            [pTooltip]="getRankInfo(rank).name"
-                            tooltipPosition="top"
-                            class="h-6 w-6 shrink-0 object-contain"
-                            loading="lazy"
-                        />
-                        <h3 class="text-tttWhite text-xl font-bold">{{ getRankInfo(rank).name }}</h3>
+                    <div class="mb-3 flex items-center gap-3 sm:gap-4">
+                        <img [src]="getRankInfo(rank).icon" alt="" class="h-6 w-6 shrink-0 object-contain" loading="lazy" />
+                        <h3 [id]="'rang-' + rank" class="text-tttWhite text-xl font-bold whitespace-nowrap">
+                            {{ getRankInfo(rank).name }}
+                        </h3>
                         <div class="bg-tttRed/30 h-px flex-1"></div>
-                        <span class="text-tttWhite/70 text-base font-medium">{{ memberCountLabel(membersByRank()[rank].length) }}</span>
+                        <span class="text-tttWhite/70 text-base font-medium whitespace-nowrap">{{
+                            memberCountLabel(membersByRank()[rank].length)
+                        }}</span>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+                    <!-- 14rem fits the usual display names on one line beside the avatar -->
+                    <ul class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-2" [attr.aria-labelledby]="'rang-' + rank">
                         @for (member of membersByRank()[rank]; track member.id) {
-                            <div
-                                class="ttt-content-card ttt-card-interactive flex cursor-pointer flex-col justify-between p-2.5 text-center"
-                                [ngClass]="{ 'border-tttRed/50': selectedMember() === member }"
-                                [tttActivable]="true"
-                                [activableRole]="'button'"
-                                [activableAriaLabel]="'Details für ' + member.name + ' anzeigen'"
-                                (activableActivate)="openMemberDetails(member)"
-                                aria-haspopup="dialog"
-                            >
-                                <div>
-                                    @if (member.rank === "offizier") {
-                                        <div class="relative mx-auto mb-2 flex justify-center">
-                                            @if (member.avatar && member.avatar !== "") {
-                                                <div class="border-tttRed/50 h-12 w-12 overflow-hidden rounded-full border-2">
+                            <li>
+                                <button
+                                    type="button"
+                                    class="ttt-content-tile ttt-card-interactive focus-visible:outline-tttRed-300 flex h-full w-full cursor-pointer items-center gap-3 px-2.5 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
+                                    aria-haspopup="dialog"
+                                    (click)="openMemberDetails(member)"
+                                >
+                                    <span class="h-8 w-8 shrink-0 text-sm">
+                                        <ng-container *ngTemplateOutlet="avatar; context: { $implicit: member }" />
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="text-tttWhite block text-sm font-semibold break-words">{{ member.name }}</span>
+                                        @if (member.abteilungen.length > 0) {
+                                            <span class="mt-1 flex gap-1">
+                                                @for (abteilung of member.abteilungen; track abteilung.id) {
                                                     <img
-                                                        [src]="member.avatar"
-                                                        [alt]="member.name + ' Avatar'"
-                                                        [title]="member.name"
-                                                        [pTooltip]="member.name"
+                                                        [src]="abteilung.icon"
+                                                        [alt]="abteilung.name"
+                                                        [pTooltip]="abteilung.name"
                                                         tooltipPosition="top"
-                                                        class="h-full w-full object-cover"
+                                                        class="h-5 w-5 object-contain"
                                                         loading="lazy"
                                                     />
-                                                </div>
-                                            } @else {
-                                                <div
-                                                    class="border-tttRed/50 bg-tttRed/10 flex h-12 w-12 items-center justify-center rounded-full border-2"
-                                                >
-                                                    <i class="pi pi-user text-tttRed-300 text-lg" aria-hidden="true"></i>
-                                                </div>
-                                            }
-                                        </div>
-                                    }
-
-                                    <h4
-                                        class="text-tttWhite mb-1 text-base font-bold break-words"
-                                        [class.mt-2]="member.rank !== 'offizier'"
-                                    >
-                                        {{ member.name }}
-                                    </h4>
-                                    <span
-                                        class="mb-1 block rounded px-1.5 py-0.5 text-xs font-medium"
-                                        [ngClass]="getRankInfo(member.rank).color"
-                                    >
-                                        {{ getRankInfo(member.rank).name }}
+                                                }
+                                            </span>
+                                        }
                                     </span>
-                                </div>
-
-                                <div class="mb-1 flex justify-center gap-1 text-xs">
-                                    @if (member.medals.length > 0) {
-                                        <span
-                                            class="flex h-5 w-5 items-center justify-center"
-                                            [pTooltip]="member.medals.length + ' Medaille(n)'"
-                                            tooltipPosition="top"
-                                        >
-                                            <i class="pi pi-star-fill text-tttGray-200 text-xs" aria-hidden="true"></i>
-                                        </span>
-                                    }
-                                    @if (member.campaignRibbons.length > 0) {
-                                        <span
-                                            class="flex h-5 w-5 items-center justify-center"
-                                            [pTooltip]="member.campaignRibbons.length + ' Kampagne(n)'"
-                                            tooltipPosition="top"
-                                        >
-                                            <i class="pi pi-flag text-tttGray-200 text-xs" aria-hidden="true"></i>
-                                        </span>
-                                    }
-                                    @if (member.abteilungen.length > 0) {
-                                        <span
-                                            class="flex h-5 w-5 items-center justify-center"
-                                            [pTooltip]="member.abteilungen.length + ' Abteilung(en)'"
-                                            tooltipPosition="top"
-                                        >
-                                            <i class="pi pi-briefcase text-tttGray-200 text-xs" aria-hidden="true"></i>
-                                        </span>
-                                    }
-                                </div>
-                            </div>
+                                </button>
+                            </li>
                         }
-                    </div>
+                    </ul>
                 </div>
             }
         </div>
@@ -125,16 +73,9 @@
     @if (selectedMember(); as member) {
         <ng-template #header>
             <div class="flex items-center gap-4">
-                <div
-                    class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-current bg-current/10"
-                    [ngClass]="getRankInfo(member.rank).color"
-                >
-                    @if (member.avatar && member.avatar !== "") {
-                        <img [src]="member.avatar" [alt]="member.name" [title]="member.name" class="h-full w-full object-cover" />
-                    } @else {
-                        <i class="pi pi-user text-xl" aria-hidden="true"></i>
-                    }
-                </div>
+                <span class="h-14 w-14 shrink-0 text-xl">
+                    <ng-container *ngTemplateOutlet="avatar; context: { $implicit: member }" />
+                </span>
 
                 <div class="min-w-0">
                     <h4 class="text-tttWhite text-xl font-bold">{{ member.name }}</h4>
@@ -210,3 +151,14 @@
         </div>
     }
 </p-dialog>
+
+<!-- Avatar for the roster tile and the dialog header; the wrapper sets its size -->
+<ng-template #avatar let-member>
+    @if (member.avatar) {
+        <img [src]="member.avatar" alt="" class="h-full w-full rounded-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
+    } @else {
+        <span class="bg-tttGray-700 text-tttGray-300 flex h-full w-full items-center justify-center rounded-full" aria-hidden="true">
+            <i class="pi pi-user"></i>
+        </span>
+    }
+</ng-template>

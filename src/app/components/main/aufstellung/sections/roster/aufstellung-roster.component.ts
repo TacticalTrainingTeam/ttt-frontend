@@ -1,8 +1,7 @@
-import { NgClass } from '@angular/common';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
 import { Dialog } from '@openng/optimus-ui/dialog';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
-import { ActivableDirective } from '../../../../../shared/directives/activable.directive';
 import { CampaignRibbon, RankType } from '../../../../../shared/types/member.types';
 import { Member, MembersByRank, RankInfoMap } from '../../../../../shared/types/aufstellung.types';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
@@ -19,7 +18,7 @@ interface RibbonItem extends UniformBadge {
 @Component({
     selector: 'ttt-aufstellung-roster',
     standalone: true,
-    imports: [NgClass, Dialog, Tooltip, ActivableDirective, SectionHeaderComponent, AufstellungDienstanzugComponent],
+    imports: [NgClass, NgTemplateOutlet, Dialog, Tooltip, SectionHeaderComponent, AufstellungDienstanzugComponent],
     templateUrl: './aufstellung-roster.component.html',
     styleUrl: './aufstellung-roster.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,
