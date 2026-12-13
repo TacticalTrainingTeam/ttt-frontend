@@ -8,29 +8,27 @@
     ></ttt-aufstellung-loading-state>
 
     @if (!isLoading() && !loadingError()) {
-        <div>
-            <ttt-aufstellung-roster
-                [membersByRank]="membersByRank()"
-                [rankOrder]="rankOrder"
-                [rankInfo]="rankInfo"
-                [title]="sections.ROSTER.TITLE"
-                [subtitle]="sections.ROSTER.SUBTITLE"
-                [deepLinkedMember]="deepLinkedMember()"
-                (memberOpened)="onMemberOpened($event)"
-            >
-                <p-select
-                    rosterFilter
-                    [options]="abteilungOptions()"
-                    optionLabel="name"
-                    optionValue="id"
-                    [ngModel]="selectedAbteilungId()"
-                    (ngModelChange)="selectedAbteilungId.set($event)"
-                    [showClear]="true"
-                    placeholder="Nach Abteilung filtern"
-                    ariaLabel="Roster nach Abteilung filtern"
-                    styleClass="w-64"
-                />
-            </ttt-aufstellung-roster>
-        </div>
+        <ttt-aufstellung-roster
+            [membersByRank]="membersByRank()"
+            [rankOrder]="rankOrder"
+            [rankInfo]="rankInfo"
+            [title]="sections.ROSTER.TITLE"
+            [subtitle]="sections.ROSTER.SUBTITLE"
+            [deepLinkedMember]="deepLinkedMember()"
+            (memberOpened)="onMemberOpened($event)"
+        >
+            <p-select
+                rosterFilter
+                [options]="abteilungOptions()"
+                optionLabel="name"
+                optionValue="id"
+                [ngModel]="selectedAbteilungId()"
+                (ngModelChange)="selectedAbteilungId.set($event)"
+                [showClear]="true"
+                placeholder="Nach Abteilung filtern"
+                ariaLabel="Roster nach Abteilung filtern"
+                styleClass="w-64"
+            />
+        </ttt-aufstellung-roster>
     }
 </ttt-page-layout>

@@ -1,64 +1,62 @@
-<section class="bg-tttGray-900 py-8">
-    <div class="ttt-page-container">
-        <ttt-section-header [title]="title()" [subtitle]="subtitle()"></ttt-section-header>
+<div>
+    <ttt-section-header [title]="title()" [subtitle]="subtitle()"></ttt-section-header>
 
-        <div class="mb-6 flex justify-end">
-            <ng-content select="[rosterFilter]"></ng-content>
-        </div>
-
-        <div class="space-y-8">
-            @for (rank of rankOrder(); track rank) {
-                <div [class.hidden]="membersByRank()[rank].length === 0">
-                    <div class="mb-3 flex items-center gap-3 sm:gap-4">
-                        <img [src]="getRankInfo(rank).icon" alt="" class="h-6 w-6 shrink-0 object-contain" loading="lazy" />
-                        <h3 [id]="'rang-' + rank" class="text-tttWhite text-xl font-bold whitespace-nowrap">
-                            {{ getRankInfo(rank).name }}
-                        </h3>
-                        <div class="bg-tttRed/30 h-px flex-1"></div>
-                        <span class="text-tttWhite/70 text-base font-medium whitespace-nowrap">{{
-                            memberCountLabel(membersByRank()[rank].length)
-                        }}</span>
-                    </div>
-
-                    <!-- 14rem fits the usual display names on one line beside the avatar -->
-                    <ul class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-2" [attr.aria-labelledby]="'rang-' + rank">
-                        @for (member of membersByRank()[rank]; track member.id) {
-                            <li>
-                                <button
-                                    type="button"
-                                    class="ttt-content-tile ttt-card-interactive focus-visible:outline-tttRed-300 flex h-full w-full cursor-pointer items-center gap-3 px-2.5 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
-                                    aria-haspopup="dialog"
-                                    (click)="openMemberDetails(member)"
-                                >
-                                    <span class="h-8 w-8 shrink-0 text-sm">
-                                        <ng-container *ngTemplateOutlet="avatar; context: { $implicit: member }" />
-                                    </span>
-                                    <span class="min-w-0">
-                                        <span class="text-tttWhite block text-sm font-semibold break-words">{{ member.name }}</span>
-                                        @if (member.abteilungen.length > 0) {
-                                            <span class="mt-1 flex gap-1">
-                                                @for (abteilung of member.abteilungen; track abteilung.id) {
-                                                    <img
-                                                        [src]="abteilung.icon"
-                                                        [alt]="abteilung.name"
-                                                        [pTooltip]="abteilung.name"
-                                                        tooltipPosition="top"
-                                                        class="h-5 w-5 object-contain"
-                                                        loading="lazy"
-                                                    />
-                                                }
-                                            </span>
-                                        }
-                                    </span>
-                                </button>
-                            </li>
-                        }
-                    </ul>
-                </div>
-            }
-        </div>
+    <div class="mb-6 flex justify-end">
+        <ng-content select="[rosterFilter]"></ng-content>
     </div>
-</section>
+
+    <div class="space-y-8">
+        @for (rank of rankOrder(); track rank) {
+            <div [class.hidden]="membersByRank()[rank].length === 0">
+                <div class="mb-3 flex items-center gap-3 sm:gap-4">
+                    <img [src]="getRankInfo(rank).icon" alt="" class="h-6 w-6 shrink-0 object-contain" loading="lazy" />
+                    <h3 [id]="'rang-' + rank" class="text-tttWhite text-xl font-bold whitespace-nowrap">
+                        {{ getRankInfo(rank).name }}
+                    </h3>
+                    <div class="bg-tttRed/30 h-px flex-1"></div>
+                    <span class="text-tttWhite/70 text-base font-medium whitespace-nowrap">{{
+                        memberCountLabel(membersByRank()[rank].length)
+                    }}</span>
+                </div>
+
+                <!-- 14rem fits the usual display names on one line beside the avatar -->
+                <ul class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-2" [attr.aria-labelledby]="'rang-' + rank">
+                    @for (member of membersByRank()[rank]; track member.id) {
+                        <li>
+                            <button
+                                type="button"
+                                class="ttt-content-tile ttt-card-interactive focus-visible:outline-tttRed-300 flex h-full w-full cursor-pointer items-center gap-3 px-2.5 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
+                                aria-haspopup="dialog"
+                                (click)="openMemberDetails(member)"
+                            >
+                                <span class="h-8 w-8 shrink-0 text-sm">
+                                    <ng-container *ngTemplateOutlet="avatar; context: { $implicit: member }" />
+                                </span>
+                                <span class="min-w-0">
+                                    <span class="text-tttWhite block text-sm font-semibold break-words">{{ member.name }}</span>
+                                    @if (member.abteilungen.length > 0) {
+                                        <span class="mt-1 flex gap-1">
+                                            @for (abteilung of member.abteilungen; track abteilung.id) {
+                                                <img
+                                                    [src]="abteilung.icon"
+                                                    [alt]="abteilung.name"
+                                                    [pTooltip]="abteilung.name"
+                                                    tooltipPosition="top"
+                                                    class="h-5 w-5 object-contain"
+                                                    loading="lazy"
+                                                />
+                                            }
+                                        </span>
+                                    }
+                                </span>
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+</div>
 
 <!-- Member details dialog -->
 <p-dialog
