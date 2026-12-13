@@ -95,7 +95,7 @@ export class HeaderComponent {
                 },
                 {
                     label: 'Unit Profile',
-                    icon: 'pi pi-book',
+                    icon: 'pi pi-file',
                     styleClass: 'font-heading',
                     url: TTT_LINKS.unitProfile,
                     target: '_blank',

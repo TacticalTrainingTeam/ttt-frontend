@@ -16,7 +16,7 @@
                                 [href]="ev.eventUrl"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="ttt-content-card ttt-card-interactive group relative block px-3 py-2 focus-within:z-10 hover:z-10 focus:outline-none md:p-3"
+                                class="ttt-content-card ttt-card-interactive group relative block px-3 py-2 hover:z-10 focus:outline-none focus-visible:z-10 md:p-3"
                                 [attr.aria-describedby]="'evt-' + ev.id"
                             >
                                 <div class="truncate">
@@ -33,7 +33,7 @@
                                 <div
                                     role="tooltip"
                                     [id]="'evt-' + ev.id"
-                                    class="ttt-content-card border-tttRed/50 text-tttWhite absolute top-full left-0 z-50 mt-2 hidden w-[min(20rem,90vw)] max-w-xs rounded-xl border p-4 whitespace-normal shadow-xl group-hover:block group-focus:block focus-within:block"
+                                    class="ttt-content-card border-tttRed/50 text-tttWhite absolute top-full left-0 z-50 mt-2 hidden w-[min(20rem,90vw)] max-w-xs rounded-xl border p-4 whitespace-normal shadow-xl group-hover:block group-focus-visible:block"
                                 >
                                     <div class="text-tttWhite text-base font-bold">{{ ev.title }}</div>
                                     <div class="text-tttRed-200 mt-1 text-sm font-semibold">
