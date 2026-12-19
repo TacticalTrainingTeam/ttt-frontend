@@ -13,8 +13,6 @@ import { AufstellungRosterComponent } from './sections/roster/aufstellung-roster
 const AUFSTELLUNG_CONFIG = {
     PAGE_TITLE: 'Aufstellung',
     PAGE_SUBTITLE: 'Mitglieder und Struktur des Tactical Training Teams',
-    /** ?mitglied= carries the last characters of the user UUID, which stay random in UUID v4 and v7 */
-    USER_LINK_ID_LENGTH: 8,
     SECTIONS: {
         ROSTER: {
             TITLE: 'Personalaufstellung',
@@ -117,15 +115,8 @@ export class AufstellungComponent implements OnInit {
 
     readonly users = signal<User[]>([]);
 
-    /** User matching the ?mitglied= short id, once loaded; drives the roster's deep-linked dialog. An ambiguous short id opens nobody. */
-    readonly deepLinkedUser = computed<User | null>(() => {
-        const query = this.mitglied();
-        if (query?.length !== AUFSTELLUNG_CONFIG.USER_LINK_ID_LENGTH) {
-            return null;
-        }
-        const matches = this.users().filter((user) => user.id.endsWith(query));
-        return matches.length === 1 ? matches[0] : null;
-    });
+    /** User matching the ?mitglied= id, once loaded; drives the roster's deep-linked dialog */
+    readonly deepLinkedUser = computed<User | null>(() => this.users().find((user) => user.id === this.mitglied()) ?? null);
 
     /** Selected Abteilung id; null shows all users */
     readonly selectedAbteilungId = signal<string | null>(null);
@@ -180,7 +171,7 @@ export class AufstellungComponent implements OnInit {
     onUserOpened(user: User | null): void {
         void this.router.navigate([], {
             relativeTo: this.activatedRoute,
-            queryParams: { mitglied: user?.id.slice(-AUFSTELLUNG_CONFIG.USER_LINK_ID_LENGTH) ?? null },
+            queryParams: { mitglied: user?.id ?? null },
             queryParamsHandling: 'merge',
             replaceUrl: true,
             scroll: 'manual',

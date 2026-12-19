@@ -126,26 +126,16 @@ describe('AufstellungComponent', () => {
     const withId = (user: User, id: string): User => ({ ...user, id });
     const bravoId = '6f1c1d1e-0000-4000-8000-0000abcd1234';
 
-    it('should resolve the deep-linked user from the last 8 characters of its id', () => {
+    it('should resolve the deep-linked user from its id', () => {
         component.users.set([withId(mockUsers[0], '6f1c1d1e-0000-4000-8000-0000000000a1'), withId(mockUsers[1], bravoId)]);
-        fixture.componentRef.setInput('mitglied', 'abcd1234');
+        fixture.componentRef.setInput('mitglied', bravoId);
 
         expect(component.deepLinkedUser()?.name).toBe('Bravo');
     });
 
-    it('should open nobody when the short id matches more than one user', () => {
-        component.users.set([
-            withId(mockUsers[0], 'aaaaaaaa-0000-4000-8000-00001234abcd'),
-            withId(mockUsers[1], 'bbbbbbbb-0000-4000-8000-00001234abcd'),
-        ]);
-        fixture.componentRef.setInput('mitglied', '1234abcd');
-
-        expect(component.deepLinkedUser()).toBeNull();
-    });
-
-    it.each(['3256', bravoId])('should ignore %s, which is not the short id', (mitglied) => {
+    it('should not resolve a part of the id', () => {
         component.users.set([withId(mockUsers[1], bravoId)]);
-        fixture.componentRef.setInput('mitglied', mitglied);
+        fixture.componentRef.setInput('mitglied', 'abcd1234');
 
         expect(component.deepLinkedUser()).toBeNull();
     });
@@ -157,7 +147,7 @@ describe('AufstellungComponent', () => {
         expect(component.deepLinkedUser()).toBeNull();
     });
 
-    it('should sync ?mitglied= with the short id and without scrolling when a card is opened or closed', () => {
+    it('should sync ?mitglied= with the id and without scrolling when a card is opened or closed', () => {
         const navigateSpy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
 
         component.onUserOpened(withId(mockUsers[1], bravoId));
@@ -166,7 +156,7 @@ describe('AufstellungComponent', () => {
         expect(navigateSpy).toHaveBeenNthCalledWith(
             1,
             [],
-            expect.objectContaining({ queryParams: { mitglied: 'abcd1234' }, replaceUrl: true, scroll: 'manual' })
+            expect.objectContaining({ queryParams: { mitglied: bravoId }, replaceUrl: true, scroll: 'manual' })
         );
         expect(navigateSpy).toHaveBeenNthCalledWith(2, [], expect.objectContaining({ queryParams: { mitglied: null }, scroll: 'manual' }));
     });
