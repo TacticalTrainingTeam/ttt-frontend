@@ -80,7 +80,7 @@ function toUser(user: ApiUser): User | null {
 }
 
 function toAward(badge: ApiBadge): Award {
-    return { id: badge.id, name: badge.name, image: badge.imageReference ?? '', description: badge.description ?? '' };
+    return { id: badge.id, name: badge.name, image: badge.imageReference, description: badge.description ?? '' };
 }
 
 function toAbteilung(role: ApiRole): Abteilung {

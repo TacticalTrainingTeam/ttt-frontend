@@ -17,7 +17,7 @@ export interface User {
     abteilungen: Abteilung[];
 }
 
-/** Badge as shown on the roster; image is empty while none is set */
+/** Badge as shown on the roster */
 export interface Award {
     id: string;
     name: string;

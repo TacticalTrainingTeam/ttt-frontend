@@ -13,20 +13,20 @@ const apiUsers = [
         rank: { id: 'r1', code: 'OFFIZIER', type: 'RANK', name: 'Offizier' },
         roles: [
             { id: 'r1', code: 'OFFIZIER', type: 'RANK', name: 'Offizier' },
-            {
-                id: 'd1',
-                code: 'ABTEILUNG_TECHNIK',
-                type: 'DEPARTMENT',
-                name: 'Abteilung Technik',
-                description: 'Technik',
-                imageReference: '/technik.svg',
-            },
-            { id: 'f1', code: 'TRAINER', type: 'FUNCTION', name: 'Trainer', description: null, imageReference: null },
+            { id: 'd1', code: 'ABTEILUNG_TECHNIK', type: 'DEPARTMENT', name: 'Abteilung Technik', description: 'Technik' },
+            { id: 'f1', code: 'TRAINER', type: 'FUNCTION', name: 'Trainer', description: null },
         ],
         badges: [
-            { id: 'b1', type: 'ACHIEVEMENT', name: 'Training Gold', weight: 40, imageReference: '/gold.svg' },
-            { id: 'b2', type: 'MEDAL', name: 'Medal of Honor', weight: 1 },
-            { id: 'b3', type: 'CAMPAIGN', name: 'Paradiso', weight: 101, description: 'Q4 2013' },
+            { id: 'b1', type: 'ACHIEVEMENT', name: 'Training Gold', weight: 40, imageReference: '/badges/training-gold.svg' },
+            { id: 'b2', type: 'MEDAL', name: 'Medal of Honor', weight: 1, imageReference: '/badges/medal-of-honor.svg' },
+            {
+                id: 'b3',
+                type: 'CAMPAIGN',
+                name: 'Paradiso',
+                weight: 101,
+                description: 'Q4 2013',
+                imageReference: '/badges/kampagne-paradiso.png',
+            },
         ],
         avatarUrl: null,
         memberSince: null,
@@ -69,7 +69,7 @@ describe('UserService', () => {
         });
     });
 
-    it('should take the department plaque from the frontend by role code, not from the backend', async () => {
+    it('should take the department plaque by role code', async () => {
         const [alpha] = await loadUsers();
 
         expect(alpha.abteilungen[0].icon).toBe('/img/departments/ttt-abt-technik-plakette.svg');
@@ -82,7 +82,9 @@ describe('UserService', () => {
             ['b2', false],
             ['b1', true],
         ]);
-        expect(alpha.campaignRibbons).toEqual([{ id: 'b3', name: 'Paradiso', image: '', description: 'Q4 2013' }]);
+        expect(alpha.campaignRibbons).toEqual([
+            { id: 'b3', name: 'Paradiso', image: '/badges/kampagne-paradiso.png', description: 'Q4 2013' },
+        ]);
     });
 
     it('should count the roster users', async () => {
