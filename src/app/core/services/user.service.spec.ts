@@ -10,11 +10,18 @@ const apiUsers = [
     {
         id: 'u1',
         name: 'Alpha',
-        rank: { id: 'r1', type: 'RANK', name: 'Offizier' },
+        rank: { id: 'r1', code: 'OFFIZIER', type: 'RANK', name: 'Offizier' },
         roles: [
-            { id: 'r1', type: 'RANK', name: 'Offizier' },
-            { id: 'd1', type: 'DEPARTMENT', name: 'Abteilung Technik', description: 'Technik', imageReference: '/technik.svg' },
-            { id: 'f1', type: 'FUNCTION', name: 'Trainer', description: null, imageReference: null },
+            { id: 'r1', code: 'OFFIZIER', type: 'RANK', name: 'Offizier' },
+            {
+                id: 'd1',
+                code: 'ABTEILUNG_TECHNIK',
+                type: 'DEPARTMENT',
+                name: 'Abteilung Technik',
+                description: 'Technik',
+                imageReference: '/technik.svg',
+            },
+            { id: 'f1', code: 'TRAINER', type: 'FUNCTION', name: 'Trainer', description: null, imageReference: null },
         ],
         badges: [
             { id: 'b1', type: 'ACHIEVEMENT', name: 'Training Gold', weight: 40, imageReference: '/gold.svg' },
@@ -24,8 +31,8 @@ const apiUsers = [
         avatarUrl: null,
         memberSince: null,
     },
-    { id: 'u2', name: 'Partner', rank: { id: 'r2', type: 'RANK', name: 'Partner' }, roles: [], badges: [] },
-    { id: 'u3', name: 'Nur Funktion', rank: null, roles: [{ id: 'f1', type: 'FUNCTION', name: 'Trainer' }], badges: [] },
+    { id: 'u2', name: 'Partner', rank: { id: 'r2', code: 'PARTNER', type: 'RANK', name: 'Partner' }, roles: [], badges: [] },
+    { id: 'u3', name: 'Nur Funktion', rank: null, roles: [{ id: 'f1', code: 'TRAINER', type: 'FUNCTION', name: 'Trainer' }], badges: [] },
 ];
 
 describe('UserService', () => {

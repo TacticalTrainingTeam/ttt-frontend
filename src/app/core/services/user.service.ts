@@ -39,8 +39,7 @@ export class UserService {
 
 /** Users without a roster rank, e.g. partners or users with functions only, are left out */
 function toUser(user: ApiUser): User | null {
-    // The API has no role code yet, so the rank is recognised by its Authentik group name
-    const rank = RANK_ORDER.find((candidate) => candidate === user.rank?.name.toLowerCase());
+    const rank = RANK_ORDER.find((candidate) => candidate.toUpperCase() === user.rank?.code);
     // The contract requires none of the user fields
     if (!rank || !user.id || !user.name) {
         return null;
