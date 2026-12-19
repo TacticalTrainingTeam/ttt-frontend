@@ -133,13 +133,6 @@ describe('AufstellungComponent', () => {
         expect(component.deepLinkedUser()?.name).toBe('Bravo');
     });
 
-    it('should still resolve older links with the full id', () => {
-        component.users.set([withId(mockUsers[1], bravoId)]);
-        fixture.componentRef.setInput('mitglied', bravoId);
-
-        expect(component.deepLinkedUser()?.name).toBe('Bravo');
-    });
-
     it('should open nobody when the short id matches more than one user', () => {
         component.users.set([
             withId(mockUsers[0], 'aaaaaaaa-0000-4000-8000-00001234abcd'),
@@ -150,9 +143,9 @@ describe('AufstellungComponent', () => {
         expect(component.deepLinkedUser()).toBeNull();
     });
 
-    it('should ignore query params shorter than the short id', () => {
+    it.each(['3256', bravoId])('should ignore %s, which is not the short id', (mitglied) => {
         component.users.set([withId(mockUsers[1], bravoId)]);
-        fixture.componentRef.setInput('mitglied', '3256');
+        fixture.componentRef.setInput('mitglied', mitglied);
 
         expect(component.deepLinkedUser()).toBeNull();
     });

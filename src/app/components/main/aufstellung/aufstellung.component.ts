@@ -117,13 +117,10 @@ export class AufstellungComponent implements OnInit {
 
     readonly users = signal<User[]>([]);
 
-    /**
-     * User matching the ?mitglied= query param, once loaded; drives the roster's deep-linked dialog.
-     * Full UUIDs from older links still match; an ambiguous short id opens nobody.
-     */
+    /** User matching the ?mitglied= short id, once loaded; drives the roster's deep-linked dialog. An ambiguous short id opens nobody. */
     readonly deepLinkedUser = computed<User | null>(() => {
         const query = this.mitglied();
-        if (!query || query.length < AUFSTELLUNG_CONFIG.USER_LINK_ID_LENGTH) {
+        if (query?.length !== AUFSTELLUNG_CONFIG.USER_LINK_ID_LENGTH) {
             return null;
         }
         const matches = this.users().filter((user) => user.id.endsWith(query));
