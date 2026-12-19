@@ -7,7 +7,7 @@
 
     <div class="space-y-8">
         @for (rank of rankOrder(); track rank) {
-            <div [class.hidden]="membersByRank()[rank].length === 0">
+            <div [class.hidden]="usersByRank()[rank].length === 0">
                 <div class="mb-3 flex items-center gap-3 sm:gap-4">
                     <img [src]="getRankInfo(rank).icon" alt="" class="h-6 w-6 shrink-0 object-contain" loading="lazy" />
                     <h3 [id]="'rang-' + rank" class="text-tttWhite text-xl font-bold whitespace-nowrap">
@@ -15,28 +15,28 @@
                     </h3>
                     <div class="bg-tttRed/30 h-px flex-1"></div>
                     <span class="text-tttWhite/70 text-base font-medium whitespace-nowrap">{{
-                        memberCountLabel(membersByRank()[rank].length)
+                        userCountLabel(usersByRank()[rank].length)
                     }}</span>
                 </div>
 
                 <!-- 14rem fits the usual display names on one line beside the avatar -->
                 <ul class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-2" [attr.aria-labelledby]="'rang-' + rank">
-                    @for (member of membersByRank()[rank]; track member.id) {
+                    @for (user of usersByRank()[rank]; track user.id) {
                         <li>
                             <button
                                 type="button"
                                 class="ttt-content-tile ttt-card-interactive focus-visible:outline-tttRed-300 flex h-full w-full cursor-pointer items-center gap-3 px-2.5 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
                                 aria-haspopup="dialog"
-                                (click)="openMemberDetails(member)"
+                                (click)="openUserDetails(user)"
                             >
                                 <span class="h-8 w-8 shrink-0 text-sm">
-                                    <ng-container *ngTemplateOutlet="avatar; context: { $implicit: member }" />
+                                    <ng-container *ngTemplateOutlet="avatar; context: { $implicit: user }" />
                                 </span>
                                 <span class="min-w-0">
-                                    <span class="text-tttWhite block text-sm font-semibold break-words">{{ member.name }}</span>
-                                    @if (member.abteilungen.length > 0) {
+                                    <span class="text-tttWhite block text-sm font-semibold break-words">{{ user.name }}</span>
+                                    @if (user.abteilungen.length > 0) {
                                         <span class="mt-1 flex gap-1 empty:hidden">
-                                            @for (abteilung of member.abteilungen; track abteilung.id) {
+                                            @for (abteilung of user.abteilungen; track abteilung.id) {
                                                 @if (abteilung.icon) {
                                                     <img
                                                         [src]="abteilung.icon"
@@ -60,9 +60,9 @@
     </div>
 </div>
 
-<!-- Member details dialog -->
+<!-- User details dialog -->
 <p-dialog
-    [visible]="selectedMember() !== null"
+    [visible]="selectedUser() !== null"
     (visibleChange)="onDetailsVisibleChange($event)"
     [modal]="true"
     [dismissableMask]="true"
@@ -70,21 +70,21 @@
     [resizable]="false"
     [style]="{ width: '84rem', 'max-width': '94vw' }"
 >
-    @if (selectedMember(); as member) {
+    @if (selectedUser(); as user) {
         <ng-template #header>
             <div class="flex items-center gap-4">
                 <span class="h-14 w-14 shrink-0 text-xl">
-                    <ng-container *ngTemplateOutlet="avatar; context: { $implicit: member }" />
+                    <ng-container *ngTemplateOutlet="avatar; context: { $implicit: user }" />
                 </span>
 
                 <div class="min-w-0">
-                    <h4 class="text-tttWhite text-xl font-bold">{{ member.name }}</h4>
+                    <h4 class="text-tttWhite text-xl font-bold">{{ user.name }}</h4>
 
                     <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
-                        <span class="font-medium" [ngClass]="getRankInfo(member.rank).color">{{ getRankInfo(member.rank).name }}</span>
-                        @if (member.memberSince) {
+                        <span class="font-medium" [ngClass]="getRankInfo(user.rank).color">{{ getRankInfo(user.rank).name }}</span>
+                        @if (user.memberSince) {
                             <span class="text-tttGray-400" aria-hidden="true">&middot;</span>
-                            <span class="text-tttGray-200">Erster Beitritt am {{ getFormattedMemberSince(member.memberSince) }}</span>
+                            <span class="text-tttGray-200">Erster Beitritt am {{ getFormattedMemberSince(user.memberSince) }}</span>
                         }
                     </div>
                 </div>
@@ -98,21 +98,21 @@
                     [ribbons]="rackRibbons()"
                     [departments]="uniformDepartments()"
                     [medal]="uniformMedal()"
-                    [rank]="member.rank"
-                    [rankLabel]="getRankInfo(member.rank).name"
+                    [rank]="user.rank"
+                    [rankLabel]="getRankInfo(user.rank).name"
                 />
             </div>
 
             <div class="space-y-6">
-                @if (!hasListedDetails(member)) {
+                @if (!hasListedDetails(user)) {
                     <p class="text-tttGray-200 text-sm">Noch keine Abteilungen oder Auszeichnungen.</p>
                 }
 
-                @if (member.abteilungen.length > 0) {
+                @if (user.abteilungen.length > 0) {
                     <div>
                         <h5 class="text-tttWhite mb-2 text-sm font-semibold">Abteilungen</h5>
                         <ul class="space-y-2">
-                            @for (abteilung of member.abteilungen; track abteilung.id) {
+                            @for (abteilung of user.abteilungen; track abteilung.id) {
                                 <ng-container
                                     *ngTemplateOutlet="
                                         detailEntry;
@@ -156,9 +156,9 @@
 </p-dialog>
 
 <!-- Avatar for the roster tile and the dialog header; the wrapper sets its size -->
-<ng-template #avatar let-member>
-    @if (member.avatar) {
-        <img [src]="member.avatar" alt="" class="h-full w-full rounded-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
+<ng-template #avatar let-user>
+    @if (user.avatar) {
+        <img [src]="user.avatar" alt="" class="h-full w-full rounded-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
     } @else {
         <span class="bg-tttGray-700 text-tttGray-300 flex h-full w-full items-center justify-center rounded-full" aria-hidden="true">
             <i class="pi pi-user"></i>

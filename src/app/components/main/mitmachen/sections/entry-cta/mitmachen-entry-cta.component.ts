@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ButtonDirective } from '@openng/optimus-ui/button';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
-import { MemberService } from '../../../../../core/services/member.service';
+import { UserService } from '../../../../../core/services/user.service';
 import { TTT_COMMUNITY_STATS, TTT_STAT_PLACEHOLDER } from '../../../../../shared/constants/community-stats';
 
 @Component({
@@ -20,5 +20,5 @@ export class MitmachenEntryCtaComponent {
     readonly entrySteps = ['Discord beitreten', 'Setup einrichten', 'Einsteiger-Event', "Los geht's"];
     readonly communityStats = TTT_COMMUNITY_STATS;
     readonly statPlaceholder = TTT_STAT_PLACEHOLDER;
-    readonly totalMembers = toSignal(inject(MemberService).getTotalMembers(), { initialValue: null });
+    readonly userCount = toSignal(inject(UserService).getUserCount(), { initialValue: null });
 }

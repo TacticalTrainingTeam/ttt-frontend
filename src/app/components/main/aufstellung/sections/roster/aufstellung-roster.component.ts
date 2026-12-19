@@ -2,8 +2,8 @@ import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
 import { Dialog } from '@openng/optimus-ui/dialog';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
-import { Award, RankType } from '../../../../../shared/types/member.types';
-import { Member, MembersByRank, RankInfoMap } from '../../../../../shared/types/aufstellung.types';
+import { Award, RankType, User } from '../../../../../shared/types/user.types';
+import { RankInfoMap, UsersByRank } from '../../../../../shared/types/aufstellung.types';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
 import { AufstellungDienstanzugComponent, UniformBadge } from '../dienstanzug/aufstellung-dienstanzug.component';
 
@@ -34,35 +34,35 @@ function toRibbonItem(award: Award, isRacked: boolean): RibbonItem {
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AufstellungRosterComponent {
-    membersByRank = input.required<MembersByRank>();
+    usersByRank = input.required<UsersByRank>();
     rankOrder = input.required<readonly RankType[]>();
     rankInfo = input.required<RankInfoMap>();
     title = input.required<string>();
     subtitle = input.required<string>();
-    /** Member to open on load, e.g. from a ?mitglied= deep link */
-    deepLinkedMember = input<Member | null>(null);
+    /** User to open on load, e.g. from a ?mitglied= deep link */
+    deepLinkedUser = input<User | null>(null);
 
-    /** Emits the member whose dialog is now open, or null once it closes; lets the parent sync the URL */
-    readonly memberOpened = output<Member | null>();
+    /** Emits the user whose dialog is now open, or null once it closes; lets the parent sync the URL */
+    readonly userOpened = output<User | null>();
 
-    /** Member shown in the details dialog; null while the dialog is closed */
-    readonly selectedMember = signal<Member | null>(null);
+    /** User shown in the details dialog; null while the dialog is closed */
+    readonly selectedUser = signal<User | null>(null);
 
     constructor() {
-        effect(() => this.selectedMember.set(this.deepLinkedMember()));
+        effect(() => this.selectedUser.set(this.deepLinkedUser()));
     }
 
-    memberCountLabel(count: number): string {
+    userCountLabel(count: number): string {
         return `${count} ${count === 1 ? 'Mitglied' : 'Mitglieder'}`;
     }
 
-    /** Medals and merit ribbons of the selected member */
+    /** Medals and merit ribbons of the selected user */
     readonly meritItems = computed<RibbonItem[]>(() =>
-        (this.selectedMember()?.medals ?? []).map((medal) => toRibbonItem(medal, medal.isRibbon !== false))
+        (this.selectedUser()?.medals ?? []).map((medal) => toRibbonItem(medal, medal.isRibbon !== false))
     );
 
     readonly campaignItems = computed<RibbonItem[]>(() =>
-        (this.selectedMember()?.campaignRibbons ?? []).map((ribbon) => toRibbonItem(ribbon, true))
+        (this.selectedUser()?.campaignRibbons ?? []).map((ribbon) => toRibbonItem(ribbon, true))
     );
 
     /** Ribbon bar on the uniform: merits before campaigns; badges without an image are only listed */
@@ -74,26 +74,26 @@ export class AufstellungRosterComponent {
 
     /** Departments hang on the left pocket button; the uniform shows the first three */
     readonly uniformDepartments = computed<UniformBadge[]>(() =>
-        (this.selectedMember()?.abteilungen ?? [])
+        (this.selectedUser()?.abteilungen ?? [])
             .filter((abteilung) => abteilung.icon)
             .map((abteilung) => ({ id: abteilung.id, image: abteilung.icon, label: abteilung.name }))
     );
 
     /** Hanging medals are worn on the pocket flap instead of the ribbon bar */
     readonly uniformMedal = computed<UniformBadge | null>(() => {
-        const medal = this.selectedMember()?.medals.find((candidate) => candidate.isRibbon === false && candidate.image);
+        const medal = this.selectedUser()?.medals.find((candidate) => candidate.isRibbon === false && candidate.image);
         return medal ? { id: medal.id, image: medal.image, label: medal.name } : null;
     });
 
-    openMemberDetails(member: Member): void {
-        this.selectedMember.set(member);
-        this.memberOpened.emit(member);
+    openUserDetails(user: User): void {
+        this.selectedUser.set(user);
+        this.userOpened.emit(user);
     }
 
     onDetailsVisibleChange(visible: boolean): void {
         if (!visible) {
-            this.selectedMember.set(null);
-            this.memberOpened.emit(null);
+            this.selectedUser.set(null);
+            this.userOpened.emit(null);
         }
     }
 
@@ -111,7 +111,7 @@ export class AufstellungRosterComponent {
     }
 
     /** The uniform is always shown; this only decides whether the list beside it has anything to list */
-    hasListedDetails(member: Member): boolean {
-        return member.medals.length > 0 || member.campaignRibbons.length > 0 || member.abteilungen.length > 0;
+    hasListedDetails(user: User): boolean {
+        return user.medals.length > 0 || user.campaignRibbons.length > 0 || user.abteilungen.length > 0;
     }
 }

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, HostListener, inject, input, signal } from '@angular/core';
 import { ActivableDirective } from '../../../../../shared/directives/activable.directive';
-import { RankType } from '../../../../../shared/types/member.types';
+import { RankType } from '../../../../../shared/types/user.types';
 
 export interface UniformBadge {
     id: string;

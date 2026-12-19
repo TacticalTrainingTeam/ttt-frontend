@@ -3,15 +3,9 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Select } from '@openng/optimus-ui/select';
 import { PageLayoutComponent } from '../../../shared/components/page-layout/page-layout.component';
-import { Abteilung, Member as BackendMember, RANK_ORDER, RankType } from '../../../shared/types/member.types';
-import { MemberService } from '../../../core/services/member.service';
-import {
-    AufstellungLoadingMessages,
-    AufstellungSections,
-    Member,
-    MembersByRank,
-    RankInfoMap,
-} from '../../../shared/types/aufstellung.types';
+import { Abteilung, RANK_ORDER, RankType, User } from '../../../shared/types/user.types';
+import { UserService } from '../../../core/services/user.service';
+import { AufstellungLoadingMessages, AufstellungSections, RankInfoMap, UsersByRank } from '../../../shared/types/aufstellung.types';
 import { AufstellungLoadingStateComponent } from './sections/loading-state/aufstellung-loading-state.component';
 import { AufstellungRosterComponent } from './sections/roster/aufstellung-roster.component';
 
@@ -19,8 +13,8 @@ import { AufstellungRosterComponent } from './sections/roster/aufstellung-roster
 const AUFSTELLUNG_CONFIG = {
     PAGE_TITLE: 'Aufstellung',
     PAGE_SUBTITLE: 'Mitglieder und Struktur des Tactical Training Teams',
-    /** ?mitglied= carries the last characters of the member UUID, which stay random in UUID v4 and v7 */
-    MEMBER_LINK_ID_LENGTH: 8,
+    /** ?mitglied= carries the last characters of the user UUID, which stay random in UUID v4 and v7 */
+    USER_LINK_ID_LENGTH: 8,
     SECTIONS: {
         ROSTER: {
             TITLE: 'Personalaufstellung',
@@ -55,7 +49,7 @@ const AUFSTELLUNG_CONFIG = {
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AufstellungComponent implements OnInit {
-    private readonly memberService = inject(MemberService);
+    private readonly userService = inject(UserService);
     private readonly router = inject(Router);
     private readonly activatedRoute = inject(ActivatedRoute);
 
@@ -71,7 +65,7 @@ export class AufstellungComponent implements OnInit {
     readonly loadingError = signal<string | null>(null);
 
     ngOnInit(): void {
-        this.loadMembers();
+        this.loadUsers();
     }
 
     readonly rankInfo: RankInfoMap = {
@@ -121,49 +115,49 @@ export class AufstellungComponent implements OnInit {
 
     readonly rankOrder = RANK_ORDER;
 
-    readonly members = signal<Member[]>([]);
+    readonly users = signal<User[]>([]);
 
     /**
-     * Member matching the ?mitglied= query param, once loaded; drives the roster's deep-linked dialog.
+     * User matching the ?mitglied= query param, once loaded; drives the roster's deep-linked dialog.
      * Full UUIDs from older links still match; an ambiguous short id opens nobody.
      */
-    readonly deepLinkedMember = computed<Member | null>(() => {
+    readonly deepLinkedUser = computed<User | null>(() => {
         const query = this.mitglied();
-        if (!query || query.length < AUFSTELLUNG_CONFIG.MEMBER_LINK_ID_LENGTH) {
+        if (!query || query.length < AUFSTELLUNG_CONFIG.USER_LINK_ID_LENGTH) {
             return null;
         }
-        const matches = this.members().filter((member) => member.id.endsWith(query));
+        const matches = this.users().filter((user) => user.id.endsWith(query));
         return matches.length === 1 ? matches[0] : null;
     });
 
-    /** Selected Abteilung id; null shows all members */
+    /** Selected Abteilung id; null shows all users */
     readonly selectedAbteilungId = signal<string | null>(null);
 
-    /** Unique Abteilungen derived from the loaded members */
+    /** Unique Abteilungen derived from the loaded users */
     readonly abteilungOptions = computed<Abteilung[]>(() => {
         const unique = new Map<string, Abteilung>();
-        for (const member of this.members()) {
-            for (const abteilung of member.abteilungen) {
+        for (const user of this.users()) {
+            for (const abteilung of user.abteilungen) {
                 unique.set(abteilung.id, abteilung);
             }
         }
         return [...unique.values()].sort((a, b) => a.name.localeCompare(b.name));
     });
 
-    private readonly filteredMembers = computed<Member[]>(() => {
+    private readonly filteredUsers = computed<User[]>(() => {
         const abteilungId = this.selectedAbteilungId();
-        const members = this.members();
+        const users = this.users();
         if (!abteilungId) {
-            return members;
+            return users;
         }
-        return members.filter((member) => member.abteilungen.some((abteilung) => abteilung.id === abteilungId));
+        return users.filter((user) => user.abteilungen.some((abteilung) => abteilung.id === abteilungId));
     });
 
     /** Roster grouping honors the Abteilung filter */
-    readonly membersByRank = computed<MembersByRank>(() => {
-        const byRank = this.createEmptyRankRecord<Member[]>(() => []);
-        for (const member of this.filteredMembers()) {
-            byRank[member.rank].push(member);
+    readonly usersByRank = computed<UsersByRank>(() => {
+        const byRank = this.createEmptyRankRecord<User[]>(() => []);
+        for (const user of this.filteredUsers()) {
+            byRank[user.rank].push(user);
         }
         for (const rank of this.rankOrder) {
             byRank[rank].sort((a, b) => a.name.localeCompare(b.name));
@@ -182,26 +176,26 @@ export class AufstellungComponent implements OnInit {
     }
 
     retryLoading(): void {
-        this.loadMembers();
+        this.loadUsers();
     }
 
     /** Keeps ?mitglied= in sync so the open (or closed) card stays shareable/bookmarkable */
-    onMemberOpened(member: Member | null): void {
+    onUserOpened(user: User | null): void {
         void this.router.navigate([], {
             relativeTo: this.activatedRoute,
-            queryParams: { mitglied: member?.id.slice(-AUFSTELLUNG_CONFIG.MEMBER_LINK_ID_LENGTH) ?? null },
+            queryParams: { mitglied: user?.id.slice(-AUFSTELLUNG_CONFIG.USER_LINK_ID_LENGTH) ?? null },
             queryParamsHandling: 'merge',
             replaceUrl: true,
             scroll: 'manual',
         });
     }
 
-    private loadMembers(): void {
+    private loadUsers(): void {
         this.isLoading.set(true);
         this.loadingError.set(null);
-        this.memberService.getAllMembers().subscribe({
-            next: (members: BackendMember[]) => {
-                this.members.set(members);
+        this.userService.getUsers().subscribe({
+            next: (users) => {
+                this.users.set(users);
                 this.isLoading.set(false);
             },
             error: () => {

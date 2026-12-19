@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, of, throwError } from 'rxjs';
 import { ApiService } from './api.service';
-import { MemberService } from './member.service';
-import { ApiUser } from '../../shared/types/member.types';
+import { UserService } from './user.service';
+import { ApiUser } from '../../shared/types/user.types';
 
-const users: ApiUser[] = [
+const apiUsers: ApiUser[] = [
     {
         id: 'u1',
         name: 'Alpha',
@@ -26,26 +26,26 @@ const users: ApiUser[] = [
     { id: 'u3', name: 'Nur Funktion', rank: null, roles: [{ id: 'f1', type: 'FUNCTION', name: 'Trainer' }], badges: [] },
 ];
 
-describe('MemberService', () => {
+describe('UserService', () => {
     const get = vi.fn();
-    let service: MemberService;
+    let service: UserService;
 
     beforeEach(() => {
         get.mockReset();
         TestBed.configureTestingModule({ providers: [{ provide: ApiService, useValue: { get } }] });
-        service = TestBed.inject(MemberService);
+        service = TestBed.inject(UserService);
     });
 
     afterEach(() => vi.useRealTimers());
 
     it('should map users with a roster rank and leave out all others', async () => {
-        get.mockReturnValue(of(users));
+        get.mockReturnValue(of(apiUsers));
 
-        const members = await firstValueFrom(service.getAllMembers());
+        const users = await firstValueFrom(service.getUsers());
 
         expect(get).toHaveBeenCalledWith('/api/v1/users');
-        expect(members).toHaveLength(1);
-        expect(members[0]).toMatchObject({
+        expect(users).toHaveLength(1);
+        expect(users[0]).toMatchObject({
             id: 'u1',
             rank: 'offizier',
             avatar: '',
@@ -55,9 +55,9 @@ describe('MemberService', () => {
     });
 
     it('should split badges into medals and campaign ribbons, highest weight first', async () => {
-        get.mockReturnValue(of(users));
+        get.mockReturnValue(of(apiUsers));
 
-        const [alpha] = await firstValueFrom(service.getAllMembers());
+        const [alpha] = await firstValueFrom(service.getUsers());
 
         expect(alpha.medals.map((medal) => [medal.id, medal.isRibbon])).toEqual([
             ['b2', false],
@@ -66,17 +66,17 @@ describe('MemberService', () => {
         expect(alpha.campaignRibbons).toEqual([{ id: 'b3', name: 'Paradiso', image: '', description: 'Q4 2013' }]);
     });
 
-    it('should count the roster members', async () => {
-        get.mockReturnValue(of(users));
+    it('should count the roster users', async () => {
+        get.mockReturnValue(of(apiUsers));
 
-        expect(await firstValueFrom(service.getTotalMembers())).toBe(1);
+        expect(await firstValueFrom(service.getUserCount())).toBe(1);
     });
 
-    it('should report no member count when the backend is unreachable', async () => {
+    it('should report no user count when the backend is unreachable', async () => {
         vi.useFakeTimers();
         get.mockReturnValue(throwError(() => new Error('down')));
 
-        const count = firstValueFrom(service.getTotalMembers());
+        const count = firstValueFrom(service.getUserCount());
         await vi.advanceTimersByTimeAsync(2000);
 
         expect(await count).toBeNull();

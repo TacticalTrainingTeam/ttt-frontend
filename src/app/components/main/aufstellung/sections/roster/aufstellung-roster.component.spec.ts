@@ -1,10 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AufstellungRosterComponent } from './aufstellung-roster.component';
-import { Member } from '../../../../../shared/types/aufstellung.types';
+import { User } from '../../../../../shared/types/user.types';
 
-const createMember = (overrides: Partial<Member> = {}): Member => ({
+const createUser = (overrides: Partial<User> = {}): User => ({
     id: '1',
-    name: 'Testmember',
+    name: 'Testuser',
     rank: 'soldat',
     avatar: '',
     memberSince: '2020-01-01',
@@ -34,15 +34,15 @@ describe('AufstellungRosterComponent', () => {
             rekrut: { name: 'Rekrut', shortName: 'Rekr.', icon: '', color: 'text-blue-300', priority: 5 },
             gast: { name: 'Gast', shortName: 'Gast', icon: '', color: 'text-gray-300', priority: 6 },
         });
-        fixture.componentRef.setInput('membersByRank', { offizier: [], unteroffizier: [], veteran: [], soldat: [], rekrut: [], gast: [] });
+        fixture.componentRef.setInput('usersByRank', { offizier: [], unteroffizier: [], veteran: [], soldat: [], rekrut: [], gast: [] });
         fixture.componentRef.setInput('title', 'Personalaufstellung');
         fixture.componentRef.setInput('subtitle', 'Unsere Mitglieder');
         fixture.detectChanges();
     });
 
-    const renderSoldiers = (...soldiers: Member[]): HTMLElement => {
+    const renderSoldiers = (...soldiers: User[]): HTMLElement => {
         fixture.componentRef.setInput('rankOrder', ['soldat']);
-        fixture.componentRef.setInput('membersByRank', {
+        fixture.componentRef.setInput('usersByRank', {
             offizier: [],
             unteroffizier: [],
             veteran: [],
@@ -58,9 +58,9 @@ describe('AufstellungRosterComponent', () => {
         expect(component).toBeTruthy();
     });
 
-    it('should list each member by full name with department plaques and without a rank label', () => {
+    it('should list each user by full name with department plaques and without a rank label', () => {
         const entry = renderSoldiers(
-            createMember({
+            createUser({
                 name: 'Hans-Peter Müller-Lüdenscheidt',
                 abteilungen: [{ id: 'a1', name: 'Missionsbau', icon: '/img/departments/missionsbau.svg', description: '' }],
             })
@@ -71,7 +71,7 @@ describe('AufstellungRosterComponent', () => {
     });
 
     it('should show the avatar as a decorative image so the name alone labels the entry', () => {
-        const entry = renderSoldiers(createMember({ avatar: 'https://auth.example.org/avatar.png' })).querySelector('li button');
+        const entry = renderSoldiers(createUser({ avatar: 'https://auth.example.org/avatar.png' })).querySelector('li button');
 
         const avatar = entry?.querySelector('img');
 
@@ -80,46 +80,46 @@ describe('AufstellungRosterComponent', () => {
     });
 
     it('should label each rank list with its heading', () => {
-        const list = renderSoldiers(createMember()).querySelector('ul');
+        const list = renderSoldiers(createUser()).querySelector('ul');
 
         expect(fixture.nativeElement.querySelector(`#${list?.getAttribute('aria-labelledby')}`)?.textContent?.trim()).toBe('Soldat');
     });
 
-    it('should open the details dialog when a member entry is clicked', () => {
-        const member = createMember();
+    it('should open the details dialog when a user entry is clicked', () => {
+        const user = createUser();
 
-        renderSoldiers(member).querySelector<HTMLButtonElement>('li button')?.click();
+        renderSoldiers(user).querySelector<HTMLButtonElement>('li button')?.click();
 
-        expect(component.selectedMember()).toBe(member);
+        expect(component.selectedUser()).toBe(user);
     });
 
-    it('should use the singular for a single member', () => {
-        expect(component.memberCountLabel(1)).toBe('1 Mitglied');
-        expect(component.memberCountLabel(2)).toBe('2 Mitglieder');
+    it('should use the singular for a single user', () => {
+        expect(component.userCountLabel(1)).toBe('1 Mitglied');
+        expect(component.userCountLabel(2)).toBe('2 Mitglieder');
     });
 
-    it('should open the details dialog for a member with awards', () => {
-        const member = createMember({ medals: [{ id: 'm1', name: 'Medal', description: '', image: '' }] });
+    it('should open the details dialog for a user with awards', () => {
+        const user = createUser({ medals: [{ id: 'm1', name: 'Medal', description: '', image: '' }] });
 
-        component.openMemberDetails(member);
+        component.openUserDetails(user);
 
-        expect(component.selectedMember()).toBe(member);
+        expect(component.selectedUser()).toBe(user);
     });
 
-    it('should open the details dialog for a member without any awards', () => {
-        const member = createMember();
+    it('should open the details dialog for a user without any awards', () => {
+        const user = createUser();
 
-        component.openMemberDetails(member);
+        component.openUserDetails(user);
 
-        expect(component.selectedMember()).toBe(member);
+        expect(component.selectedUser()).toBe(user);
     });
 
-    it('should report that a member without awards has nothing to list', () => {
-        expect(component.hasListedDetails(createMember())).toBe(false);
+    it('should report that a user without awards has nothing to list', () => {
+        expect(component.hasListedDetails(createUser())).toBe(false);
     });
 
     it('should rack merits before campaign ribbons and leave badges without an image off the uniform', () => {
-        const member = createMember({
+        const user = createUser({
             medals: [{ id: 'm1', name: 'Medien Gold', description: '', image: '/gold.svg' }],
             campaignRibbons: [
                 { id: 'c1', name: 'Paradiso', description: '', image: '/paradiso.png' },
@@ -127,19 +127,19 @@ describe('AufstellungRosterComponent', () => {
             ],
         });
 
-        component.openMemberDetails(member);
+        component.openUserDetails(user);
 
         expect(component.rackRibbons().map((item) => item.id)).toEqual(['m1', 'c1']);
         expect(component.campaignItems().map((item) => item.id)).toEqual(['c1', 'c2']);
     });
 
     it('should describe merits and campaigns by their description in the side list', () => {
-        const member = createMember({
+        const user = createUser({
             medals: [{ id: 'm1', name: 'Ehrenmedaille', description: 'Für besondere Verdienste', image: '' }],
             campaignRibbons: [{ id: 'c1', name: 'Paradiso', description: 'Q4 2013', image: '' }],
         });
 
-        component.openMemberDetails(member);
+        component.openUserDetails(user);
 
         expect([...component.meritItems(), ...component.campaignItems()].map(({ label, detail }) => [label, detail])).toEqual([
             ['Ehrenmedaille', 'Für besondere Verdienste'],
@@ -148,47 +148,47 @@ describe('AufstellungRosterComponent', () => {
     });
 
     it('should keep hanging medals out of the ribbon bar but in the side list', () => {
-        const member = createMember({
+        const user = createUser({
             medals: [
                 { id: 'hanging', name: 'Medal of Honor', description: '', image: '/medal-of-honor.svg', isRibbon: false },
                 { id: 'racked', name: 'Medien Gold', description: '', image: '/gold.svg' },
             ],
         });
 
-        component.openMemberDetails(member);
+        component.openUserDetails(user);
 
         expect(component.meritItems().map((item) => item.id)).toEqual(['hanging', 'racked']);
         expect(component.rackRibbons().map((item) => item.id)).toEqual(['racked']);
         expect(component.uniformMedal()?.id).toBe('hanging');
     });
 
-    it('should clear the selected member when the dialog is closed', () => {
-        const member = createMember({ medals: [{ id: 'm1', name: 'Medal', description: '', image: '' }] });
-        component.openMemberDetails(member);
+    it('should clear the selected user when the dialog is closed', () => {
+        const user = createUser({ medals: [{ id: 'm1', name: 'Medal', description: '', image: '' }] });
+        component.openUserDetails(user);
 
         component.onDetailsVisibleChange(false);
 
-        expect(component.selectedMember()).toBeNull();
+        expect(component.selectedUser()).toBeNull();
     });
 
-    it('should emit the opened member so the parent can sync the URL', () => {
-        const member = createMember();
+    it('should emit the opened user so the parent can sync the URL', () => {
+        const user = createUser();
         const opened = vi.fn();
-        component.memberOpened.subscribe(opened);
+        component.userOpened.subscribe(opened);
 
-        component.openMemberDetails(member);
+        component.openUserDetails(user);
         component.onDetailsVisibleChange(false);
 
-        expect(opened).toHaveBeenNthCalledWith(1, member);
+        expect(opened).toHaveBeenNthCalledWith(1, user);
         expect(opened).toHaveBeenNthCalledWith(2, null);
     });
 
-    it('should open the deep-linked member once it is set', () => {
-        const member = createMember({ name: 'Deeplinked' });
+    it('should open the deep-linked user once it is set', () => {
+        const user = createUser({ name: 'Deeplinked' });
 
-        fixture.componentRef.setInput('deepLinkedMember', member);
+        fixture.componentRef.setInput('deepLinkedUser', user);
         fixture.detectChanges();
 
-        expect(component.selectedMember()).toBe(member);
+        expect(component.selectedUser()).toBe(user);
     });
 });

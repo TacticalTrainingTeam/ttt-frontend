@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { MemberService } from '../../../core/services/member.service';
+import { UserService } from '../../../core/services/user.service';
 import { HomeFeaturesJoinComponent } from './sections/features-join/home-features-join.component';
 import { HomeHeroSliderComponent } from './sections/hero-slider/home-hero-slider.component';
 import { HomeBranchesComponent } from './sections/branches/home-branches.component';
@@ -18,7 +18,7 @@ import { TTT_COMMUNITY_STATS, TTT_STAT_PLACEHOLDER } from '../../../shared/const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
-    private readonly totalMembers = toSignal(inject(MemberService).getTotalMembers(), { initialValue: null });
+    private readonly userCount = toSignal(inject(UserService).getUserCount(), { initialValue: null });
 
     readonly bannerSlides = computed<HomeBannerSlide[]>(() => [
         {
@@ -39,7 +39,7 @@ export class HomeComponent {
             image: '/img/banner/banner-img3.webp',
             title: 'STARKE',
             titleAccent: 'COMMUNITY',
-            subtitle: `${this.activeMembersPhrase()}, regelmäßige Missionen und eine europaweite vernetzte MilSim-Community erwarten dich.`,
+            subtitle: `${this.activeUsersPhrase()}, regelmäßige Missionen und eine europaweite vernetzte MilSim-Community erwarten dich.`,
         },
     ]);
     readonly galleryImages: HomeGalleryImage[] = [
@@ -110,13 +110,13 @@ export class HomeComponent {
         },
     ];
 
-    private activeMembersPhrase(): string {
-        const members = this.totalMembers();
-        return members === null ? 'Aktive Community-Mitglieder' : `${members} aktive Community-Mitglieder`;
+    private activeUsersPhrase(): string {
+        const count = this.userCount();
+        return count === null ? 'Aktive Community-Mitglieder' : `${count} aktive Community-Mitglieder`;
     }
 
     readonly communityStats = computed<HomeCommunityStat[]>(() => [
-        { value: this.totalMembers()?.toString() ?? TTT_STAT_PLACEHOLDER, label: 'Mitglieder' },
+        { value: this.userCount()?.toString() ?? TTT_STAT_PLACEHOLDER, label: 'Mitglieder' },
         { value: TTT_COMMUNITY_STATS.founded, label: 'Gegründet' },
         { value: TTT_COMMUNITY_STATS.eventsPerWeek, label: 'Events/Woche' },
     ]);

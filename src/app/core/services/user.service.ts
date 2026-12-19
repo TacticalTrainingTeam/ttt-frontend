@@ -1,4 +1,4 @@
-import { Abteilung, ApiBadge, ApiRole, ApiUser, Award, Member, RANK_ORDER } from '../../shared/types/member.types';
+import { Abteilung, ApiBadge, ApiRole, ApiUser, Award, RANK_ORDER, User } from '../../shared/types/user.types';
 
 import { Injectable, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
@@ -7,39 +7,39 @@ import { ApiService } from './api.service';
 import { environment } from '../../../environments/environment';
 
 /**
- * Service for managing TTT member data
+ * Service for managing TTT user data
  */
 @Injectable({
     providedIn: 'root',
 })
-export class MemberService {
+export class UserService {
     private readonly baseUrl = environment.apiBaseUrl;
     private readonly api = inject(ApiService);
 
     /**
-     * Members from Gast to Offizier; errors propagate so the page can show its error state
+     * Users from Gast to Offizier; errors propagate so the page can show its error state
      */
-    getAllMembers(): Observable<Member[]> {
+    getUsers(): Observable<User[]> {
         return this.api.get<ApiUser[]>(`${this.baseUrl}/users`).pipe(
             timeout(5000),
             retry({ count: 2, delay: 1000 }),
-            map((users) => users.map(toMember).filter((member): member is Member => member !== null))
+            map((users) => users.map(toUser).filter((user): user is User => user !== null))
         );
     }
 
     /**
-     * Get the total member count; null when the backend is unreachable
+     * Get the total user count; null when the backend is unreachable
      */
-    getTotalMembers(): Observable<number | null> {
-        return this.getAllMembers().pipe(
-            map((members) => members.length),
+    getUserCount(): Observable<number | null> {
+        return this.getUsers().pipe(
+            map((users) => users.length),
             catchError(() => of(null))
         );
     }
 }
 
 /** Users without a roster rank, e.g. partners or users with functions only, are left out */
-function toMember(user: ApiUser): Member | null {
+function toUser(user: ApiUser): User | null {
     // The API has no role code yet, so the rank is recognised by its Authentik group name
     const rank = RANK_ORDER.find((candidate) => candidate === user.rank?.name.toLowerCase());
     if (!rank) {

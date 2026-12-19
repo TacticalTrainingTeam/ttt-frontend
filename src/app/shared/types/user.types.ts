@@ -5,8 +5,8 @@ export type RankType = 'offizier' | 'unteroffizier' | 'veteran' | 'soldat' | 're
 /** Ranks shown on the roster, highest first */
 export const RANK_ORDER: readonly RankType[] = ['offizier', 'unteroffizier', 'veteran', 'soldat', 'rekrut', 'gast'];
 
-/** Roster member as the pages use it; MemberService maps it from the backend's user */
-export interface Member {
+/** User from Gast to Offizier as the pages use it; UserService maps it from ApiUser */
+export interface User {
     id: string;
     name: string;
     rank: RankType;

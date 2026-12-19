@@ -5,10 +5,10 @@ import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import type { Mocked } from 'vitest';
 import { HomeComponent } from './home.component';
-import { MemberService } from '../../../core/services/member.service';
+import { UserService } from '../../../core/services/user.service';
 
 describe('HomeComponent', () => {
-    let memberServiceMock: Mocked<Pick<MemberService, 'getTotalMembers'>>;
+    let userServiceMock: Mocked<Pick<UserService, 'getUserCount'>>;
 
     function createComponent(): ComponentFixture<HomeComponent> {
         const fixture = TestBed.createComponent(HomeComponent);
@@ -17,12 +17,12 @@ describe('HomeComponent', () => {
     }
 
     beforeEach(async () => {
-        memberServiceMock = { getTotalMembers: vi.fn().mockReturnValue(of(42)) };
+        userServiceMock = { getUserCount: vi.fn().mockReturnValue(of(42)) };
 
         await TestBed.configureTestingModule({
             imports: [HomeComponent],
             providers: [
-                { provide: MemberService, useValue: memberServiceMock },
+                { provide: UserService, useValue: userServiceMock },
                 provideRouter([]),
                 provideHttpClient(),
                 provideHttpClientTesting(),
@@ -34,28 +34,28 @@ describe('HomeComponent', () => {
         expect(createComponent().componentInstance).toBeTruthy();
     });
 
-    it('should show the live member count from the backend', () => {
+    it('should show the live user count from the backend', () => {
         const stats = createComponent().componentInstance.communityStats();
 
         expect(stats[0]).toEqual({ value: '42', label: 'Mitglieder' });
     });
 
-    it('should show a placeholder while the member count is unavailable', () => {
-        memberServiceMock.getTotalMembers.mockReturnValue(of(null));
+    it('should show a placeholder while the user count is unavailable', () => {
+        userServiceMock.getUserCount.mockReturnValue(of(null));
 
         const stats = createComponent().componentInstance.communityStats();
 
         expect(stats[0]).toEqual({ value: '–', label: 'Mitglieder' });
     });
 
-    it('should name the live member count in the community slide', () => {
+    it('should name the live user count in the community slide', () => {
         const slides = createComponent().componentInstance.bannerSlides();
 
         expect(slides[2].subtitle).toMatch(/^42 aktive Community-Mitglieder, /);
     });
 
     it('should leave the number out of the community slide while the count is unavailable', () => {
-        memberServiceMock.getTotalMembers.mockReturnValue(of(null));
+        userServiceMock.getUserCount.mockReturnValue(of(null));
 
         const slides = createComponent().componentInstance.bannerSlides();
 

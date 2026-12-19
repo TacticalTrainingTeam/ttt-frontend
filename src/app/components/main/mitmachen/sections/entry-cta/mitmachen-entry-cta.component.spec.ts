@@ -3,10 +3,10 @@ import { of } from 'rxjs';
 import type { Mocked } from 'vitest';
 
 import { MitmachenEntryCtaComponent } from './mitmachen-entry-cta.component';
-import { MemberService } from '../../../../../core/services/member.service';
+import { UserService } from '../../../../../core/services/user.service';
 
 describe('MitmachenEntryCtaComponent', () => {
-    let memberServiceMock: Mocked<Pick<MemberService, 'getTotalMembers'>>;
+    let userServiceMock: Mocked<Pick<UserService, 'getUserCount'>>;
 
     function createComponent(): ComponentFixture<MitmachenEntryCtaComponent> {
         const fixture = TestBed.createComponent(MitmachenEntryCtaComponent);
@@ -16,7 +16,7 @@ describe('MitmachenEntryCtaComponent', () => {
         return fixture;
     }
 
-    function memberStatText(fixture: ComponentFixture<MitmachenEntryCtaComponent>): string | undefined {
+    function userStatText(fixture: ComponentFixture<MitmachenEntryCtaComponent>): string | undefined {
         const compiled = fixture.nativeElement as HTMLElement;
         return [...compiled.querySelectorAll('.ttt-text-center')]
             .find((stat) => stat.textContent?.includes('Aktive Mitglieder'))
@@ -25,11 +25,11 @@ describe('MitmachenEntryCtaComponent', () => {
     }
 
     beforeEach(async () => {
-        memberServiceMock = { getTotalMembers: vi.fn().mockReturnValue(of(42)) };
+        userServiceMock = { getUserCount: vi.fn().mockReturnValue(of(42)) };
 
         await TestBed.configureTestingModule({
             imports: [MitmachenEntryCtaComponent],
-            providers: [{ provide: MemberService, useValue: memberServiceMock }],
+            providers: [{ provide: UserService, useValue: userServiceMock }],
         }).compileComponents();
     });
 
@@ -37,13 +37,13 @@ describe('MitmachenEntryCtaComponent', () => {
         expect(createComponent().componentInstance).toBeTruthy();
     });
 
-    it('should show the live member count from the backend', () => {
-        expect(memberStatText(createComponent())).toBe('42');
+    it('should show the live user count from the backend', () => {
+        expect(userStatText(createComponent())).toBe('42');
     });
 
-    it('should show a placeholder while the member count is unavailable', () => {
-        memberServiceMock.getTotalMembers.mockReturnValue(of(null));
+    it('should show a placeholder while the user count is unavailable', () => {
+        userServiceMock.getUserCount.mockReturnValue(of(null));
 
-        expect(memberStatText(createComponent())).toBe('–');
+        expect(userStatText(createComponent())).toBe('–');
     });
 });
