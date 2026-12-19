@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom, of, throwError } from 'rxjs';
-import { ApiService } from './api.service';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { firstValueFrom } from 'rxjs';
 import { UserService } from './user.service';
-import { ApiUser } from '../../shared/types/user.types';
+import { User } from '../../shared/types/user.types';
 
-const apiUsers: ApiUser[] = [
+// Untyped on purpose: the backend sends null for unset fields, which the contract does not declare
+const apiUsers = [
     {
         id: 'u1',
         name: 'Alpha',
@@ -12,7 +14,7 @@ const apiUsers: ApiUser[] = [
         roles: [
             { id: 'r1', type: 'RANK', name: 'Offizier' },
             { id: 'd1', type: 'DEPARTMENT', name: 'Abteilung Technik', description: 'Technik', imageReference: '/technik.svg' },
-            { id: 'f1', type: 'FUNCTION', name: 'Trainer' },
+            { id: 'f1', type: 'FUNCTION', name: 'Trainer', description: null, imageReference: null },
         ],
         badges: [
             { id: 'b1', type: 'ACHIEVEMENT', name: 'Training Gold', weight: 1, imageReference: '/gold.svg' },
@@ -27,23 +29,29 @@ const apiUsers: ApiUser[] = [
 ];
 
 describe('UserService', () => {
-    const get = vi.fn();
     let service: UserService;
+    let httpMock: HttpTestingController;
 
     beforeEach(() => {
-        get.mockReset();
-        TestBed.configureTestingModule({ providers: [{ provide: ApiService, useValue: { get } }] });
+        TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
         service = TestBed.inject(UserService);
+        httpMock = TestBed.inject(HttpTestingController);
     });
 
-    afterEach(() => vi.useRealTimers());
+    afterEach(() => {
+        vi.useRealTimers();
+        httpMock.verify();
+    });
+
+    function loadUsers(): Promise<User[]> {
+        const users = firstValueFrom(service.getUsers());
+        httpMock.expectOne('/api/v1/users').flush(apiUsers);
+        return users;
+    }
 
     it('should map users with a roster rank and leave out all others', async () => {
-        get.mockReturnValue(of(apiUsers));
+        const users = await loadUsers();
 
-        const users = await firstValueFrom(service.getUsers());
-
-        expect(get).toHaveBeenCalledWith('/api/v1/users');
         expect(users).toHaveLength(1);
         expect(users[0]).toMatchObject({
             id: 'u1',
@@ -55,9 +63,7 @@ describe('UserService', () => {
     });
 
     it('should split badges into medals and campaign ribbons, highest weight first', async () => {
-        get.mockReturnValue(of(apiUsers));
-
-        const [alpha] = await firstValueFrom(service.getUsers());
+        const [alpha] = await loadUsers();
 
         expect(alpha.medals.map((medal) => [medal.id, medal.isRibbon])).toEqual([
             ['b2', false],
@@ -67,17 +73,21 @@ describe('UserService', () => {
     });
 
     it('should count the roster users', async () => {
-        get.mockReturnValue(of(apiUsers));
+        const count = firstValueFrom(service.getUserCount());
+        httpMock.expectOne('/api/v1/users').flush(apiUsers);
 
-        expect(await firstValueFrom(service.getUserCount())).toBe(1);
+        expect(await count).toBe(1);
     });
 
     it('should report no user count when the backend is unreachable', async () => {
         vi.useFakeTimers();
-        get.mockReturnValue(throwError(() => new Error('down')));
 
         const count = firstValueFrom(service.getUserCount());
-        await vi.advanceTimersByTimeAsync(2000);
+        // The first request and both retries fail
+        for (let attempt = 0; attempt < 3; attempt++) {
+            httpMock.expectOne('/api/v1/users').flush(null, { status: 503, statusText: 'Service Unavailable' });
+            await vi.advanceTimersByTimeAsync(1000);
+        }
 
         expect(await count).toBeNull();
     });

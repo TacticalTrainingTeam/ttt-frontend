@@ -18,6 +18,7 @@ const tsExtends = [
 const htmlExtends = [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility];
 
 module.exports = defineConfig(
+    { ignores: ['src/app/api/'] },
     {
         files: ['**/*.ts'],
         extends: tsExtends,

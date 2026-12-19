@@ -11,13 +11,15 @@ pnpm build          # production build into dist/
 pnpm test           # unit tests (Vitest)
 pnpm lint           # ESLint
 pnpm prettier       # formatting
+pnpm generate:api   # API client from contracts/; start, build and test run it too
 ```
 
 ## Structure
 
 ```
 src/app/
-├── core/        services and HTTP interceptor
+├── api/         generated API client, not committed
+├── core/        services and HTTP interceptors
 ├── shared/      reusable components, directives, types, constants
 └── components/  header, footer, sidebars and the pages under main/
 ```

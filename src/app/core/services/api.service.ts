@@ -1,7 +1,6 @@
-import { Injectable, PLATFORM_ID, inject } from '@angular/core';
-import { isPlatformServer } from '@angular/common';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams, HttpErrorResponse } from '@angular/common/http';
-import { EMPTY, Observable, throwError } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
 export interface ApiRequestOptions {
@@ -15,34 +14,29 @@ export interface ApiRequestOptions {
 @Injectable({ providedIn: 'root' })
 export class ApiService {
     private readonly http = inject(HttpClient);
-    private readonly isServer = isPlatformServer(inject(PLATFORM_ID));
 
     get<T>(url: string, options?: ApiRequestOptions): Observable<T> {
-        return this.send(() => this.http.get<T>(url, options));
+        return this.send(this.http.get<T>(url, options));
     }
 
     post<T>(url: string, body: unknown, options?: ApiRequestOptions): Observable<T> {
-        return this.send(() => this.http.post<T>(url, body, options));
+        return this.send(this.http.post<T>(url, body, options));
     }
 
     put<T>(url: string, body: unknown, options?: ApiRequestOptions): Observable<T> {
-        return this.send(() => this.http.put<T>(url, body, options));
+        return this.send(this.http.put<T>(url, body, options));
     }
 
     patch<T>(url: string, body: unknown, options?: ApiRequestOptions): Observable<T> {
-        return this.send(() => this.http.patch<T>(url, body, options));
+        return this.send(this.http.patch<T>(url, body, options));
     }
 
     delete<T>(url: string, options?: ApiRequestOptions): Observable<T> {
-        return this.send(() => this.http.delete<T>(url, options));
+        return this.send(this.http.delete<T>(url, options));
     }
 
-    // Prerendered pages are static, so live API data is only loaded in the browser
-    private send<T>(request: () => Observable<T>): Observable<T> {
-        if (this.isServer) {
-            return EMPTY;
-        }
-        return request().pipe(catchError((err) => this.handleError(err)));
+    private send<T>(request: Observable<T>): Observable<T> {
+        return request.pipe(catchError((err) => this.handleError(err)));
     }
 
     private handleError(error: HttpErrorResponse): Observable<never> {
@@ -55,7 +49,7 @@ export class ApiService {
         } else {
             // Backend returned an unsuccessful response code
             errorMessage = `Server Error (${error.status}): ${error.message}`;
-            console.error(`Backend returned code ${error.status}, body was:`, error.error);
+            console.error(`Backend returned code ${error.status}`);
 
             // Log specific error details for debugging
             if (error.status === 0) {

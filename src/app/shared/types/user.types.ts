@@ -38,31 +38,3 @@ export interface Abteilung {
     icon: string;
     description: string;
 }
-
-/** GET /users, see contracts/api-v1.openapi.yaml in ttt-backend */
-export interface ApiUser {
-    id: string;
-    name: string;
-    rank?: ApiRole | null;
-    roles: ApiRole[];
-    badges: ApiBadge[];
-    avatarUrl?: string | null;
-    memberSince?: string | null;
-}
-
-export interface ApiRole {
-    id: string;
-    type: 'RANK' | 'DEPARTMENT' | 'FUNCTION' | 'OTHER';
-    name: string;
-    description?: string | null;
-    imageReference?: string | null;
-}
-
-export interface ApiBadge {
-    id: string;
-    type: 'MEDAL' | 'CAMPAIGN' | 'ACHIEVEMENT' | 'OTHER';
-    name: string;
-    weight: number;
-    description?: string | null;
-    imageReference?: string | null;
-}
