@@ -7,10 +7,8 @@ import { Member, MembersByRank, RankInfoMap } from '../../../../../shared/types/
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
 import { AufstellungDienstanzugComponent, UniformBadge } from '../dienstanzug/aufstellung-dienstanzug.component';
 
-/** Merit ribbon or campaign ribbon prepared for display, in both the ribbon bar and the side list */
+/** Merit ribbon or campaign ribbon for the ribbon bar and the side list; label is the badge name in both */
 interface RibbonItem extends UniformBadge {
-    /** Name shown in the side list */
-    caption: string;
     /** Second line in the side list */
     detail: string;
     /** Worn on the ribbon bar; hanging medals (isRibbon: false) are listed but not racked */
@@ -21,9 +19,8 @@ function toRibbonItem(award: Award, isRacked: boolean): RibbonItem {
     return {
         id: award.id,
         image: award.image,
-        caption: award.name,
+        label: award.name,
         detail: award.description,
-        label: award.description || award.name,
         isRacked,
     };
 }

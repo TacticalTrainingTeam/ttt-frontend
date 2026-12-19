@@ -141,7 +141,7 @@ describe('AufstellungRosterComponent', () => {
 
         component.openMemberDetails(member);
 
-        expect([...component.meritItems(), ...component.campaignItems()].map(({ caption, detail }) => [caption, detail])).toEqual([
+        expect([...component.meritItems(), ...component.campaignItems()].map(({ label, detail }) => [label, detail])).toEqual([
             ['Ehrenmedaille', 'Für besondere Verdienste'],
             ['Paradiso', 'Q4 2013'],
         ]);
