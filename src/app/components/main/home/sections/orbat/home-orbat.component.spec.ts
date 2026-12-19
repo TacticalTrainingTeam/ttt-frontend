@@ -20,4 +20,11 @@ describe('HomeOrbatComponent', () => {
     it('should create', () => {
         expect(component).toBeTruthy();
     });
+
+    it('should link to the full aufstellung', () => {
+        const compiled = fixture.nativeElement as HTMLElement;
+        const link = compiled.querySelector<HTMLAnchorElement>('a[href="/aufstellung"]');
+
+        expect(link?.textContent).toContain('Vollständige Aufstellung');
+    });
 });

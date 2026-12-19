@@ -1,30 +1,21 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Select } from '@openng/optimus-ui/select';
 import { PageLayoutComponent } from '../../../shared/components/page-layout/page-layout.component';
-import { Abteilung, Member as BackendMember, RankType } from '../../../shared/types/member.types';
-import { MemberService } from '../../../core/services/member.service';
-import {
-    AufstellungLoadingMessages,
-    AufstellungSections,
-    Member,
-    MembersByRank,
-    MemberStats,
-    RankInfoMap,
-} from '../../../shared/types/aufstellung.types';
+import { Abteilung, RANK_ORDER, RankType, User } from '../../../shared/types/user.types';
+import { UserService } from '../../../core/services/user.service';
+import { AufstellungLoadingMessages, AufstellungSections, RankInfoMap, UsersByRank } from '../../../shared/types/aufstellung.types';
 import { AufstellungLoadingStateComponent } from './sections/loading-state/aufstellung-loading-state.component';
-import { AufstellungOverviewComponent } from './sections/overview/aufstellung-overview.component';
 import { AufstellungRosterComponent } from './sections/roster/aufstellung-roster.component';
 
 // Configuration constants
 const AUFSTELLUNG_CONFIG = {
     PAGE_TITLE: 'Aufstellung',
     PAGE_SUBTITLE: 'Mitglieder und Struktur des Tactical Training Teams',
+    /** ?mitglied= carries the last characters of the user UUID, which stay random in UUID v4 and v7 */
+    USER_LINK_ID_LENGTH: 8,
     SECTIONS: {
-        OVERVIEW: {
-            TITLE: 'Mitgliederübersicht',
-            SUBTITLE: 'Aktuelle Personalstärke nach Rängen',
-        },
         ROSTER: {
             TITLE: 'Personalaufstellung',
             SUBTITLE: 'Unsere Mitglieder',
@@ -52,20 +43,17 @@ const AUFSTELLUNG_CONFIG = {
 @Component({
     selector: 'ttt-aufstellung',
     standalone: true,
-    imports: [
-        FormsModule,
-        Select,
-        PageLayoutComponent,
-        AufstellungLoadingStateComponent,
-        AufstellungOverviewComponent,
-        AufstellungRosterComponent,
-    ],
+    imports: [FormsModule, Select, PageLayoutComponent, AufstellungLoadingStateComponent, AufstellungRosterComponent],
     templateUrl: './aufstellung.component.html',
     styleUrl: './aufstellung.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AufstellungComponent implements OnInit {
-    private readonly memberService = inject(MemberService);
+    private readonly userService = inject(UserService);
+    private readonly router = inject(Router);
+    private readonly activatedRoute = inject(ActivatedRoute);
+
+    readonly mitglied = input<string | null>(null);
 
     readonly pageTitle = AUFSTELLUNG_CONFIG.PAGE_TITLE;
     readonly heroImage = '/img/banner/banner-img4.webp';
@@ -77,7 +65,7 @@ export class AufstellungComponent implements OnInit {
     readonly loadingError = signal<string | null>(null);
 
     ngOnInit(): void {
-        this.loadMembers();
+        this.loadUsers();
     }
 
     readonly rankInfo: RankInfoMap = {
@@ -125,55 +113,54 @@ export class AufstellungComponent implements OnInit {
         },
     } as const;
 
-    readonly rankOrder: RankType[] = ['offizier', 'unteroffizier', 'veteran', 'soldat', 'rekrut', 'gast'] as const;
+    readonly rankOrder = RANK_ORDER;
 
-    readonly members = signal<Member[]>([]);
+    readonly users = signal<User[]>([]);
 
-    /** Selected Abteilung id; null shows all members */
+    /** User matching the ?mitglied= short id, once loaded; drives the roster's deep-linked dialog. An ambiguous short id opens nobody. */
+    readonly deepLinkedUser = computed<User | null>(() => {
+        const query = this.mitglied();
+        if (query?.length !== AUFSTELLUNG_CONFIG.USER_LINK_ID_LENGTH) {
+            return null;
+        }
+        const matches = this.users().filter((user) => user.id.endsWith(query));
+        return matches.length === 1 ? matches[0] : null;
+    });
+
+    /** Selected Abteilung id; null shows all users */
     readonly selectedAbteilungId = signal<string | null>(null);
 
-    /** Unique Abteilungen derived from the loaded members */
+    /** Unique Abteilungen derived from the loaded users */
     readonly abteilungOptions = computed<Abteilung[]>(() => {
         const unique = new Map<string, Abteilung>();
-        for (const member of this.members()) {
-            for (const abteilung of member.abteilungen) {
+        for (const user of this.users()) {
+            for (const abteilung of user.abteilungen) {
                 unique.set(abteilung.id, abteilung);
             }
         }
         return [...unique.values()].sort((a, b) => a.name.localeCompare(b.name));
     });
 
-    private readonly filteredMembers = computed<Member[]>(() => {
+    private readonly filteredUsers = computed<User[]>(() => {
         const abteilungId = this.selectedAbteilungId();
-        const members = this.members();
+        const users = this.users();
         if (!abteilungId) {
-            return members;
+            return users;
         }
-        return members.filter((member) => member.abteilungen.some((abteilung) => abteilung.id === abteilungId));
+        return users.filter((user) => user.abteilungen.some((abteilung) => abteilung.id === abteilungId));
     });
 
     /** Roster grouping honors the Abteilung filter */
-    readonly membersByRank = computed<MembersByRank>(() => {
-        const byRank = this.createEmptyRankRecord<Member[]>(() => []);
-        for (const member of this.filteredMembers()) {
-            byRank[member.rank].push(member);
+    readonly usersByRank = computed<UsersByRank>(() => {
+        const byRank = this.createEmptyRankRecord<User[]>(() => []);
+        for (const user of this.filteredUsers()) {
+            byRank[user.rank].push(user);
         }
         for (const rank of this.rankOrder) {
             byRank[rank].sort((a, b) => a.name.localeCompare(b.name));
         }
         return byRank;
     });
-
-    /** Overview stats always show the full roster, independent of the filter */
-    readonly memberStats = computed<MemberStats>(() => {
-        const stats = this.createEmptyRankRecord<number>(() => 0);
-        for (const member of this.members()) {
-            stats[member.rank]++;
-        }
-        return stats;
-    });
-
-    readonly totalMembers = computed(() => this.members().length);
 
     private createEmptyRankRecord<T>(factory: () => T): Record<RankType, T> {
         return this.rankOrder.reduce(
@@ -186,15 +173,26 @@ export class AufstellungComponent implements OnInit {
     }
 
     retryLoading(): void {
-        this.loadMembers();
+        this.loadUsers();
     }
 
-    private loadMembers(): void {
+    /** Keeps ?mitglied= in sync so the open (or closed) card stays shareable/bookmarkable */
+    onUserOpened(user: User | null): void {
+        void this.router.navigate([], {
+            relativeTo: this.activatedRoute,
+            queryParams: { mitglied: user?.id.slice(-AUFSTELLUNG_CONFIG.USER_LINK_ID_LENGTH) ?? null },
+            queryParamsHandling: 'merge',
+            replaceUrl: true,
+            scroll: 'manual',
+        });
+    }
+
+    private loadUsers(): void {
         this.isLoading.set(true);
         this.loadingError.set(null);
-        this.memberService.getAllMembers().subscribe({
-            next: (members: BackendMember[]) => {
-                this.members.set(members);
+        this.userService.getUsers().subscribe({
+            next: (users) => {
+                this.users.set(users);
                 this.isLoading.set(false);
             },
             error: () => {

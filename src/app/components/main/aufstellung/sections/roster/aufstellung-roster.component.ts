@@ -1,39 +1,99 @@
-import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
 import { Dialog } from '@openng/optimus-ui/dialog';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
-import { ActivableDirective } from '../../../../../shared/directives/activable.directive';
-import { CampaignRibbon, RankType } from '../../../../../shared/types/member.types';
-import { Member, MembersByRank, RankInfoMap } from '../../../../../shared/types/aufstellung.types';
+import { Award, RankType, User } from '../../../../../shared/types/user.types';
+import { RankInfoMap, UsersByRank } from '../../../../../shared/types/aufstellung.types';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
+import { AufstellungDienstanzugComponent, UniformBadge } from '../dienstanzug/aufstellung-dienstanzug.component';
+
+/** Merit ribbon or campaign ribbon for the ribbon bar and the side list; label is the badge name in both */
+interface RibbonItem extends UniformBadge {
+    /** Second line in the side list */
+    detail: string;
+    /** Worn on the ribbon bar; hanging medals (isRibbon: false) are listed but not racked */
+    isRacked: boolean;
+}
+
+function toRibbonItem(award: Award, isRacked: boolean): RibbonItem {
+    return {
+        id: award.id,
+        image: award.image,
+        label: award.name,
+        detail: award.description,
+        isRacked,
+    };
+}
 
 @Component({
     selector: 'ttt-aufstellung-roster',
     standalone: true,
-    imports: [NgClass, Dialog, Tooltip, ActivableDirective, SectionHeaderComponent],
+    imports: [NgClass, NgTemplateOutlet, Dialog, Tooltip, SectionHeaderComponent, AufstellungDienstanzugComponent],
     templateUrl: './aufstellung-roster.component.html',
     styleUrl: './aufstellung-roster.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AufstellungRosterComponent {
-    membersByRank = input.required<MembersByRank>();
-    rankOrder = input.required<RankType[]>();
+    usersByRank = input.required<UsersByRank>();
+    rankOrder = input.required<readonly RankType[]>();
     rankInfo = input.required<RankInfoMap>();
     title = input.required<string>();
     subtitle = input.required<string>();
+    /** User to open on load, e.g. from a ?mitglied= deep link */
+    deepLinkedUser = input<User | null>(null);
 
-    /** Member shown in the details dialog; null while the dialog is closed */
-    readonly selectedMember = signal<Member | null>(null);
+    /** Emits the user whose dialog is now open, or null once it closes; lets the parent sync the URL */
+    readonly userOpened = output<User | null>();
 
-    openMemberDetails(member: Member): void {
-        if (this.hasExpandableContent(member)) {
-            this.selectedMember.set(member);
-        }
+    /** User shown in the details dialog; null while the dialog is closed */
+    readonly selectedUser = signal<User | null>(null);
+
+    constructor() {
+        effect(() => this.selectedUser.set(this.deepLinkedUser()));
+    }
+
+    userCountLabel(count: number): string {
+        return `${count} ${count === 1 ? 'Mitglied' : 'Mitglieder'}`;
+    }
+
+    /** Medals and merit ribbons of the selected user */
+    readonly meritItems = computed<RibbonItem[]>(() =>
+        (this.selectedUser()?.medals ?? []).map((medal) => toRibbonItem(medal, medal.isRibbon !== false))
+    );
+
+    readonly campaignItems = computed<RibbonItem[]>(() =>
+        (this.selectedUser()?.campaignRibbons ?? []).map((ribbon) => toRibbonItem(ribbon, true))
+    );
+
+    /** Ribbon bar on the uniform: merits before campaigns; badges without an image are only listed */
+    readonly rackRibbons = computed<UniformBadge[]>(() =>
+        [...this.meritItems(), ...this.campaignItems()]
+            .filter((item) => item.isRacked && item.image)
+            .map(({ id, image, label }) => ({ id, image, label }))
+    );
+
+    /** Departments hang on the left pocket button; the uniform shows the first three */
+    readonly uniformDepartments = computed<UniformBadge[]>(() =>
+        (this.selectedUser()?.abteilungen ?? [])
+            .filter((abteilung) => abteilung.icon)
+            .map((abteilung) => ({ id: abteilung.id, image: abteilung.icon, label: abteilung.name }))
+    );
+
+    /** Hanging medals are worn on the pocket flap instead of the ribbon bar */
+    readonly uniformMedal = computed<UniformBadge | null>(() => {
+        const medal = this.selectedUser()?.medals.find((candidate) => candidate.isRibbon === false && candidate.image);
+        return medal ? { id: medal.id, image: medal.image, label: medal.name } : null;
+    });
+
+    openUserDetails(user: User): void {
+        this.selectedUser.set(user);
+        this.userOpened.emit(user);
     }
 
     onDetailsVisibleChange(visible: boolean): void {
         if (!visible) {
-            this.selectedMember.set(null);
+            this.selectedUser.set(null);
+            this.userOpened.emit(null);
         }
     }
 
@@ -50,11 +110,8 @@ export class AufstellungRosterComponent {
         });
     }
 
-    hasExpandableContent(member: Member): boolean {
-        return member.medals.length > 0 || member.campaignRibbons.length > 0 || member.abteilungen.length > 0;
-    }
-
-    getSortedCampaignRibbons(ribbons: CampaignRibbon[]): CampaignRibbon[] {
-        return [...ribbons].sort((a, b) => Number.parseInt(b.year, 10) - Number.parseInt(a.year, 10));
+    /** The uniform is always shown; this only decides whether the list beside it has anything to list */
+    hasListedDetails(user: User): boolean {
+        return user.medals.length > 0 || user.campaignRibbons.length > 0 || user.abteilungen.length > 0;
     }
 }

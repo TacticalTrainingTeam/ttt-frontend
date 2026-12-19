@@ -3,10 +3,11 @@
     "version": "0.0.0",
     "scripts": {
         "ng": "ng",
-        "start": "ng serve",
-        "build": "ng build",
-        "watch": "ng build --watch --configuration development",
-        "test": "ng test",
+        "generate:api": "ng-openapi-gen",
+        "start": "ng-openapi-gen && ng serve",
+        "build": "ng-openapi-gen && ng build",
+        "watch": "ng-openapi-gen && ng build --watch --configuration development",
+        "test": "ng-openapi-gen && ng test",
         "lint": "ng lint",
         "prettier": "prettier --write .",
         "prettier:check": "prettier --check ."
@@ -42,6 +43,7 @@
         "eslint": "10.15.0",
         "eslint-config-prettier": "10.1.8",
         "jsdom": "30.1.2",
+        "ng-openapi-gen": "1.1.0",
         "postcss": "8.5.29",
         "prettier": "3.9.9",
         "prettier-plugin-tailwindcss": "0.8.1",

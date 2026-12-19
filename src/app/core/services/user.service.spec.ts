@@ -1,0 +1,94 @@
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { firstValueFrom } from 'rxjs';
+import { UserService } from './user.service';
+import { User } from '../../shared/types/user.types';
+
+// Untyped on purpose: the backend sends null for unset fields, which the contract does not declare
+const apiUsers = [
+    {
+        id: 'u1',
+        name: 'Alpha',
+        rank: { id: 'r1', type: 'RANK', name: 'Offizier' },
+        roles: [
+            { id: 'r1', type: 'RANK', name: 'Offizier' },
+            { id: 'd1', type: 'DEPARTMENT', name: 'Abteilung Technik', description: 'Technik', imageReference: '/technik.svg' },
+            { id: 'f1', type: 'FUNCTION', name: 'Trainer', description: null, imageReference: null },
+        ],
+        badges: [
+            { id: 'b1', type: 'ACHIEVEMENT', name: 'Training Gold', weight: 40, imageReference: '/gold.svg' },
+            { id: 'b2', type: 'MEDAL', name: 'Medal of Honor', weight: 1 },
+            { id: 'b3', type: 'CAMPAIGN', name: 'Paradiso', weight: 101, description: 'Q4 2013' },
+        ],
+        avatarUrl: null,
+        memberSince: null,
+    },
+    { id: 'u2', name: 'Partner', rank: { id: 'r2', type: 'RANK', name: 'Partner' }, roles: [], badges: [] },
+    { id: 'u3', name: 'Nur Funktion', rank: null, roles: [{ id: 'f1', type: 'FUNCTION', name: 'Trainer' }], badges: [] },
+];
+
+describe('UserService', () => {
+    let service: UserService;
+    let httpMock: HttpTestingController;
+
+    beforeEach(() => {
+        TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+        service = TestBed.inject(UserService);
+        httpMock = TestBed.inject(HttpTestingController);
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        httpMock.verify();
+    });
+
+    function loadUsers(): Promise<User[]> {
+        const users = firstValueFrom(service.getUsers());
+        httpMock.expectOne('/api/v1/users').flush(apiUsers);
+        return users;
+    }
+
+    it('should map users with a roster rank and leave out all others', async () => {
+        const users = await loadUsers();
+
+        expect(users).toHaveLength(1);
+        expect(users[0]).toMatchObject({
+            id: 'u1',
+            rank: 'offizier',
+            avatar: '',
+            memberSince: null,
+            abteilungen: [{ id: 'd1', name: 'Abteilung Technik', icon: '/technik.svg', description: 'Technik' }],
+        });
+    });
+
+    it('should split badges into medals and campaign ribbons, lowest weight first', async () => {
+        const [alpha] = await loadUsers();
+
+        expect(alpha.medals.map((medal) => [medal.id, medal.isRibbon])).toEqual([
+            ['b2', false],
+            ['b1', true],
+        ]);
+        expect(alpha.campaignRibbons).toEqual([{ id: 'b3', name: 'Paradiso', image: '', description: 'Q4 2013' }]);
+    });
+
+    it('should count the roster users', async () => {
+        const count = firstValueFrom(service.getUserCount());
+        httpMock.expectOne('/api/v1/users').flush(apiUsers);
+
+        expect(await count).toBe(1);
+    });
+
+    it('should report no user count when the backend is unreachable', async () => {
+        vi.useFakeTimers();
+
+        const count = firstValueFrom(service.getUserCount());
+        // The first request and both retries fail
+        for (let attempt = 0; attempt < 3; attempt++) {
+            httpMock.expectOne('/api/v1/users').flush(null, { status: 503, statusText: 'Service Unavailable' });
+            await vi.advanceTimersByTimeAsync(1000);
+        }
+
+        expect(await count).toBeNull();
+    });
+});

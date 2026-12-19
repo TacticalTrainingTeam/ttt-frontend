@@ -6,6 +6,9 @@
 /out-tsc
 /bazel-out
 
+# API client generated from contracts/ by ng-openapi-gen
+/src/app/api
+
 # Node
 /node_modules
 npm-debug.log

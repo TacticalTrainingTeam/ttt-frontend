@@ -144,4 +144,4 @@ jobs:
             ${{ runner.os }}-angular-cache-
 
       - name: Run unit tests (headless)
-        run: pnpm ng test --watch=false
+        run: pnpm test --watch=false
