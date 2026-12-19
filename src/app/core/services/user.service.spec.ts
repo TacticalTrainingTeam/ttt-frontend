@@ -17,9 +17,9 @@ const apiUsers = [
             { id: 'f1', type: 'FUNCTION', name: 'Trainer', description: null, imageReference: null },
         ],
         badges: [
-            { id: 'b1', type: 'ACHIEVEMENT', name: 'Training Gold', weight: 1, imageReference: '/gold.svg' },
-            { id: 'b2', type: 'MEDAL', name: 'Medal of Honor', weight: 10 },
-            { id: 'b3', type: 'CAMPAIGN', name: 'Paradiso', weight: 5, description: 'Q4 2013' },
+            { id: 'b1', type: 'ACHIEVEMENT', name: 'Training Gold', weight: 40, imageReference: '/gold.svg' },
+            { id: 'b2', type: 'MEDAL', name: 'Medal of Honor', weight: 1 },
+            { id: 'b3', type: 'CAMPAIGN', name: 'Paradiso', weight: 101, description: 'Q4 2013' },
         ],
         avatarUrl: null,
         memberSince: null,
@@ -62,7 +62,7 @@ describe('UserService', () => {
         });
     });
 
-    it('should split badges into medals and campaign ribbons, highest weight first', async () => {
+    it('should split badges into medals and campaign ribbons, lowest weight first', async () => {
         const [alpha] = await loadUsers();
 
         expect(alpha.medals.map((medal) => [medal.id, medal.isRibbon])).toEqual([

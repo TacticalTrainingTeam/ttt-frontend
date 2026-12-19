@@ -45,8 +45,8 @@ function toUser(user: ApiUser): User | null {
     if (!rank || !user.id || !user.name) {
         return null;
     }
-    // A higher weight comes first
-    const badges = [...(user.badges ?? [])].sort((a, b) => b.weight - a.weight);
+    // A lower weight comes first
+    const badges = [...(user.badges ?? [])].sort((a, b) => a.weight - b.weight);
     return {
         id: user.id,
         name: user.name,
