@@ -2,35 +2,35 @@
 
 export type RankType = 'offizier' | 'unteroffizier' | 'veteran' | 'soldat' | 'rekrut' | 'gast';
 
+/** Ranks shown on the roster, highest first */
+export const RANK_ORDER: readonly RankType[] = ['offizier', 'unteroffizier', 'veteran', 'soldat', 'rekrut', 'gast'];
+
+/** Roster member as the pages use it; MemberService maps it from the backend's user */
 export interface Member {
     id: string;
     name: string;
     rank: RankType;
     avatar: string;
-    memberSince: string;
+    memberSince: string | null;
     medals: Medal[];
     campaignRibbons: CampaignRibbon[];
     abteilungen: Abteilung[];
 }
 
-export interface Medal {
+/** Badge as shown on the roster; image is empty while none is set */
+export interface Award {
     id: string;
     name: string;
     image: string;
     description: string;
+}
+
+export interface Medal extends Award {
     /** false for hanging medals, which are not worn on the ribbon bar */
     isRibbon?: boolean;
 }
 
-export interface CampaignRibbon {
-    id: string;
-    name: string;
-    image: string;
-    campaign: string;
-    /** Q1–Q4 */
-    quarter?: string;
-    year: string;
-}
+export type CampaignRibbon = Award;
 
 export interface Abteilung {
     id: string;
@@ -39,14 +39,30 @@ export interface Abteilung {
     description: string;
 }
 
-export interface MemberResponse {
-    members: Member[];
-    total: number;
-    lastUpdated: string;
+/** GET /users, see contracts/api-v1.openapi.yaml in ttt-backend */
+export interface ApiUser {
+    id: string;
+    name: string;
+    rank?: ApiRole | null;
+    roles: ApiRole[];
+    badges: ApiBadge[];
+    avatarUrl?: string | null;
+    memberSince?: string | null;
 }
 
-export interface MemberStatsResponse {
-    stats: Record<RankType, number>;
-    totalMembers: number;
-    activeMembers: number;
+export interface ApiRole {
+    id: string;
+    type: 'RANK' | 'DEPARTMENT' | 'FUNCTION' | 'OTHER';
+    name: string;
+    description?: string | null;
+    imageReference?: string | null;
+}
+
+export interface ApiBadge {
+    id: string;
+    type: 'MEDAL' | 'CAMPAIGN' | 'ACHIEVEMENT' | 'OTHER';
+    name: string;
+    weight: number;
+    description?: string | null;
+    imageReference?: string | null;
 }

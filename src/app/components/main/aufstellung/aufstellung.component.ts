@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Select } from '@openng/optimus-ui/select';
 import { PageLayoutComponent } from '../../../shared/components/page-layout/page-layout.component';
-import { Abteilung, Member as BackendMember, RankType } from '../../../shared/types/member.types';
+import { Abteilung, Member as BackendMember, RANK_ORDER, RankType } from '../../../shared/types/member.types';
 import { MemberService } from '../../../core/services/member.service';
 import {
     AufstellungLoadingMessages,
@@ -119,7 +119,7 @@ export class AufstellungComponent implements OnInit {
         },
     } as const;
 
-    readonly rankOrder: RankType[] = ['offizier', 'unteroffizier', 'veteran', 'soldat', 'rekrut', 'gast'] as const;
+    readonly rankOrder = RANK_ORDER;
 
     readonly members = signal<Member[]>([]);
 

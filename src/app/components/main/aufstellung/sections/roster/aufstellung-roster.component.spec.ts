@@ -118,24 +118,25 @@ describe('AufstellungRosterComponent', () => {
         expect(component.hasListedDetails(createMember())).toBe(false);
     });
 
-    it('should list merits before campaign ribbons sorted by most recent first', () => {
+    it('should rack merits before campaign ribbons and leave badges without an image off the uniform', () => {
         const member = createMember({
-            medals: [{ id: 'm1', name: 'Medien Gold', description: '', image: '' }],
+            medals: [{ id: 'm1', name: 'Medien Gold', description: '', image: '/gold.svg' }],
             campaignRibbons: [
-                { id: 'c1', name: 'Alte Kampagne', image: '', campaign: 'Alt', quarter: 'Q1', year: '2014' },
-                { id: 'c2', name: 'Neue Kampagne', image: '', campaign: 'Neu', quarter: 'Q2', year: '2023' },
+                { id: 'c1', name: 'Paradiso', description: '', image: '/paradiso.png' },
+                { id: 'c2', name: 'Themis', description: '', image: '' },
             ],
         });
 
         component.openMemberDetails(member);
 
-        expect(component.rackRibbons().map((item) => item.id)).toEqual(['m1', 'c2', 'c1']);
+        expect(component.rackRibbons().map((item) => item.id)).toEqual(['m1', 'c1']);
+        expect(component.campaignItems().map((item) => item.id)).toEqual(['c1', 'c2']);
     });
 
-    it('should describe merits by their description and campaigns by their period in the side list', () => {
+    it('should describe merits and campaigns by their description in the side list', () => {
         const member = createMember({
             medals: [{ id: 'm1', name: 'Ehrenmedaille', description: 'Für besondere Verdienste', image: '' }],
-            campaignRibbons: [{ id: 'c1', name: 'Paradiso Kampagne', image: '', campaign: 'Paradiso', quarter: 'Q4', year: '2013' }],
+            campaignRibbons: [{ id: 'c1', name: 'Paradiso', description: 'Q4 2013', image: '' }],
         });
 
         component.openMemberDetails(member);
@@ -149,8 +150,8 @@ describe('AufstellungRosterComponent', () => {
     it('should keep hanging medals out of the ribbon bar but in the side list', () => {
         const member = createMember({
             medals: [
-                { id: 'hanging', name: 'Medal of Honor', description: '', image: '', isRibbon: false },
-                { id: 'racked', name: 'Medien Gold', description: '', image: '' },
+                { id: 'hanging', name: 'Medal of Honor', description: '', image: '/medal-of-honor.svg', isRibbon: false },
+                { id: 'racked', name: 'Medien Gold', description: '', image: '/gold.svg' },
             ],
         });
 

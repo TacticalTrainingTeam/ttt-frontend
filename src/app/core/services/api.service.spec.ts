@@ -16,8 +16,8 @@ describe('ApiService', () => {
         const { api, httpMock } = setup('browser');
         let result: unknown;
 
-        api.get<{ total: number }>('/api/v1/members/stats').subscribe((value) => (result = value));
-        httpMock.expectOne('/api/v1/members/stats').flush({ total: 42 });
+        api.get<{ total: number }>('/api/v1/users').subscribe((value) => (result = value));
+        httpMock.expectOne('/api/v1/users').flush({ total: 42 });
 
         expect(result).toEqual({ total: 42 });
         httpMock.verify();
@@ -28,9 +28,9 @@ describe('ApiService', () => {
         const next = vi.fn();
         let completed = false;
 
-        api.get('/api/v1/members/stats').subscribe({ next, complete: () => (completed = true) });
+        api.get('/api/v1/users').subscribe({ next, complete: () => (completed = true) });
 
-        httpMock.expectNone('/api/v1/members/stats');
+        httpMock.expectNone('/api/v1/users');
         expect(next).not.toHaveBeenCalled();
         expect(completed).toBe(true);
     });

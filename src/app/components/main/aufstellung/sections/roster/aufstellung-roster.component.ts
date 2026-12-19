@@ -2,7 +2,7 @@ import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
 import { Dialog } from '@openng/optimus-ui/dialog';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
-import { CampaignRibbon, RankType } from '../../../../../shared/types/member.types';
+import { Award, RankType } from '../../../../../shared/types/member.types';
 import { Member, MembersByRank, RankInfoMap } from '../../../../../shared/types/aufstellung.types';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
 import { AufstellungDienstanzugComponent, UniformBadge } from '../dienstanzug/aufstellung-dienstanzug.component';
@@ -11,10 +11,21 @@ import { AufstellungDienstanzugComponent, UniformBadge } from '../dienstanzug/au
 interface RibbonItem extends UniformBadge {
     /** Name shown in the side list */
     caption: string;
-    /** Second line in the side list: the medal description or the campaign period */
+    /** Second line in the side list */
     detail: string;
     /** Worn on the ribbon bar; hanging medals (isRibbon: false) are listed but not racked */
     isRacked: boolean;
+}
+
+function toRibbonItem(award: Award, isRacked: boolean): RibbonItem {
+    return {
+        id: award.id,
+        image: award.image,
+        caption: award.name,
+        detail: award.description,
+        label: award.description || award.name,
+        isRacked,
+    };
 }
 
 @Component({
@@ -27,7 +38,7 @@ interface RibbonItem extends UniformBadge {
 })
 export class AufstellungRosterComponent {
     membersByRank = input.required<MembersByRank>();
-    rankOrder = input.required<RankType[]>();
+    rankOrder = input.required<readonly RankType[]>();
     rankInfo = input.required<RankInfoMap>();
     title = input.required<string>();
     subtitle = input.required<string>();
@@ -50,48 +61,30 @@ export class AufstellungRosterComponent {
 
     /** Medals and merit ribbons of the selected member */
     readonly meritItems = computed<RibbonItem[]>(() =>
-        (this.selectedMember()?.medals ?? []).map((medal) => ({
-            id: medal.id,
-            image: medal.image,
-            caption: medal.name,
-            detail: medal.description,
-            label: medal.description || medal.name,
-            isRacked: medal.isRibbon !== false,
-        }))
+        (this.selectedMember()?.medals ?? []).map((medal) => toRibbonItem(medal, medal.isRibbon !== false))
     );
 
-    /** Campaign ribbons of the selected member, most recent first */
     readonly campaignItems = computed<RibbonItem[]>(() =>
-        this.getSortedCampaignRibbons(this.selectedMember()?.campaignRibbons ?? []).map((ribbon) => {
-            const period = [ribbon.quarter, ribbon.year].filter(Boolean).join(' ');
-            return {
-                id: ribbon.id,
-                image: ribbon.image,
-                caption: ribbon.campaign,
-                detail: period,
-                label: `${ribbon.campaign} · ${period}`,
-                isRacked: true,
-            };
-        })
+        (this.selectedMember()?.campaignRibbons ?? []).map((ribbon) => toRibbonItem(ribbon, true))
     );
 
-    /** Ribbon bar on the uniform: merits before campaigns */
+    /** Ribbon bar on the uniform: merits before campaigns; badges without an image are only listed */
     readonly rackRibbons = computed<UniformBadge[]>(() =>
         [...this.meritItems(), ...this.campaignItems()]
-            .filter((item) => item.isRacked)
+            .filter((item) => item.isRacked && item.image)
             .map(({ id, image, label }) => ({ id, image, label }))
     );
 
     /** Departments hang on the left pocket button; the uniform shows the first three */
-    readonly uniformDepartments = computed<UniformBadge[]>(
-        () =>
-            this.selectedMember()?.abteilungen.map((abteilung) => ({ id: abteilung.id, image: abteilung.icon, label: abteilung.name })) ??
-            []
+    readonly uniformDepartments = computed<UniformBadge[]>(() =>
+        (this.selectedMember()?.abteilungen ?? [])
+            .filter((abteilung) => abteilung.icon)
+            .map((abteilung) => ({ id: abteilung.id, image: abteilung.icon, label: abteilung.name }))
     );
 
     /** Hanging medals are worn on the pocket flap instead of the ribbon bar */
     readonly uniformMedal = computed<UniformBadge | null>(() => {
-        const medal = this.selectedMember()?.medals.find((candidate) => candidate.isRibbon === false);
+        const medal = this.selectedMember()?.medals.find((candidate) => candidate.isRibbon === false && candidate.image);
         return medal ? { id: medal.id, image: medal.image, label: medal.name } : null;
     });
 
@@ -123,11 +116,5 @@ export class AufstellungRosterComponent {
     /** The uniform is always shown; this only decides whether the list beside it has anything to list */
     hasListedDetails(member: Member): boolean {
         return member.medals.length > 0 || member.campaignRibbons.length > 0 || member.abteilungen.length > 0;
-    }
-
-    getSortedCampaignRibbons(ribbons: CampaignRibbon[]): CampaignRibbon[] {
-        const sortKey = (ribbon: CampaignRibbon) =>
-            Number.parseInt(ribbon.year, 10) * 10 + Number.parseInt(ribbon.quarter?.replace('Q', '') ?? '0', 10);
-        return [...ribbons].sort((a, b) => sortKey(b) - sortKey(a));
     }
 }
