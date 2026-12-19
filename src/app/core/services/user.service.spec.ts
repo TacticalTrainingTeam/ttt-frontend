@@ -65,8 +65,14 @@ describe('UserService', () => {
             rank: 'offizier',
             avatar: '',
             memberSince: null,
-            abteilungen: [{ id: 'd1', name: 'Abteilung Technik', icon: '/technik.svg', description: 'Technik' }],
+            abteilungen: [{ id: 'd1', name: 'Abteilung Technik', description: 'Technik' }],
         });
+    });
+
+    it('should take the department plaque from the frontend by role code, not from the backend', async () => {
+        const [alpha] = await loadUsers();
+
+        expect(alpha.abteilungen[0].icon).toBe('/img/departments/ttt-abt-technik-plakette.svg');
     });
 
     it('should split badges into medals and campaign ribbons, lowest weight first', async () => {

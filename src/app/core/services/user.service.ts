@@ -3,8 +3,27 @@ import { Observable, of } from 'rxjs';
 import { catchError, map, timeout, retry } from 'rxjs/operators';
 import { Api } from '../../api/api';
 import { getUsers } from '../../api/functions';
-import { ApiBadge, ApiRole, ApiUser } from '../../api/models';
+import { ApiBadge, ApiRole, ApiRoleCode, ApiUser } from '../../api/models';
 import { Abteilung, Award, RANK_ORDER, User } from '../../shared/types/user.types';
+
+type DepartmentCode = Extract<ApiRoleCode, `ABTEILUNG_${string}`>;
+
+const DEPARTMENT_PLAQUE_PATH = '/img/departments/';
+
+/** Department plaques are static assets; satisfies turns a new department in the contract into a compile error until it has one */
+const DEPARTMENT_PLAQUES: Partial<Record<ApiRoleCode, string>> = {
+    ABTEILUNG_E_SPORT: 'ttt-abt-esports-plakette.svg',
+    ABTEILUNG_EVENTS: 'ttt-abt-eventmanagement-plakette.svg',
+    ABTEILUNG_FINANZEN_UND_VERWALTUNG: 'ttt-abt-finanzen-verwaltung-plakette.svg',
+    ABTEILUNG_MISSIONSBAU: 'ttt-abt-missionsbau-plakette.svg',
+    ABTEILUNG_PR: 'ttt-abt-pr-plakette.svg',
+    ABTEILUNG_PERSONAL: 'ttt-abt-personal-plakette.svg',
+    ABTEILUNG_QM: 'ttt-abt-qualitaetsmanagement-plakette.svg',
+    ABTEILUNG_TECHNIK: 'ttt-abt-technik-plakette.svg',
+    ABTEILUNG_TRAININGS: 'ttt-abt-trainings-plakette.svg',
+    ABTEILUNG_VERBINDUNG_EXTERN: 'ttt-abt-verbindung-extern-plakette.svg',
+    ABTEILUNG_VERBINDUNG_INTERN: 'ttt-abt-verbindung-intern-plakette.svg',
+} satisfies Record<DepartmentCode, string>;
 
 /**
  * Service for managing TTT user data
@@ -65,5 +84,6 @@ function toAward(badge: ApiBadge): Award {
 }
 
 function toAbteilung(role: ApiRole): Abteilung {
-    return { id: role.id, name: role.name, icon: role.imageReference ?? '', description: role.description ?? '' };
+    const plaque = DEPARTMENT_PLAQUES[role.code];
+    return { id: role.id, name: role.name, icon: plaque ? DEPARTMENT_PLAQUE_PATH + plaque : '', description: role.description ?? '' };
 }
