@@ -33,6 +33,7 @@ const apiUsers = [
     },
     { id: 'u2', name: 'Partner', rank: { id: 'r2', code: 'PARTNER', type: 'RANK', name: 'Partner' }, roles: [], badges: [] },
     { id: 'u3', name: 'Nur Funktion', rank: null, roles: [{ id: 'f1', code: 'TRAINER', type: 'FUNCTION', name: 'Trainer' }], badges: [] },
+    { id: 'u4', name: 'Gast', rank: { id: 'r3', code: 'GAST', type: 'RANK', name: 'Gast' }, roles: [], badges: [] },
 ];
 
 describe('UserService', () => {
@@ -59,7 +60,7 @@ describe('UserService', () => {
     it('should map users with a roster rank and leave out all others', async () => {
         const users = await loadUsers();
 
-        expect(users).toHaveLength(1);
+        expect(users.map((user) => user.id)).toEqual(['u1', 'u4']);
         expect(users[0]).toMatchObject({
             id: 'u1',
             rank: 'offizier',
@@ -87,7 +88,7 @@ describe('UserService', () => {
         ]);
     });
 
-    it('should count the roster users', async () => {
+    it('should count the roster users without Gäste', async () => {
         const count = firstValueFrom(service.getUserCount());
         httpMock.expectOne('/api/v1/users').flush(apiUsers);
 

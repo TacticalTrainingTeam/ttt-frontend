@@ -93,9 +93,11 @@ describe('AufstellungRosterComponent', () => {
         expect(component.selectedUser()).toBe(user);
     });
 
-    it('should use the singular for a single user', () => {
-        expect(component.userCountLabel(1)).toBe('1 Mitglied');
-        expect(component.userCountLabel(2)).toBe('2 Mitglieder');
+    it('should label the count by rank, in singular or plural', () => {
+        expect(component.userCountLabel('soldat', 1)).toBe('1 Mitglied');
+        expect(component.userCountLabel('soldat', 2)).toBe('2 Mitglieder');
+        expect(component.userCountLabel('gast', 1)).toBe('1 Gast');
+        expect(component.userCountLabel('gast', 2)).toBe('2 Gäste');
     });
 
     it('should open the details dialog for a user with awards', () => {

@@ -45,12 +45,10 @@ export class UserService {
         );
     }
 
-    /**
-     * Get the total user count; null when the backend is unreachable
-     */
+    /** Members, i.e. all users but Gäste; null when the backend is unreachable */
     getUserCount(): Observable<number | null> {
         return this.getUsers().pipe(
-            map((users) => users.length),
+            map((users) => users.filter((user) => user.rank !== 'gast').length),
             catchError(() => of(null))
         );
     }
