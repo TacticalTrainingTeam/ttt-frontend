@@ -1,0 +1,7 @@
+{
+    "/api/**": {
+        "target": "https://backend-staging.tacticalteam.de",
+        "secure": false,
+        "changeOrigin": true
+    }
+}

@@ -1,15 +1,19 @@
 :80 {
-	handle /squadxml/* {
-		reverse_proxy https://squadxml.tacticalteam.de
-	}
+    handle /api/* {
+        reverse_proxy ${BACKEND_URL}
+    }
 
-	handle /squadxml_tvt/* {
-		reverse_proxy https://squadxml.tacticalteam.de
-	}
+    handle /squadxml/* {
+        reverse_proxy ${BACKEND_URL}
+    }
 
-	handle {
-		root * /usr/share/caddy
-		try_files {path} {path}/index.html /index.csr.html
-		file_server
-	}
+    handle /squadxml_tvt/* {
+        reverse_proxy ${BACKEND_URL}
+    }
+
+    handle {
+        root * /usr/share/caddy
+        try_files {path} {path}/index.html /index.csr.html
+        file_server
+    }
 }

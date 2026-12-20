@@ -4,7 +4,9 @@
     "scripts": {
         "ng": "ng",
         "generate:api": "ng-openapi-gen",
-        "start": "ng-openapi-gen && ng serve",
+        "start:local": "ng-openapi-gen && ng serve --proxy-config proxy-local.conf.json",
+        "start:staging": "ng-openapi-gen && ng serve --proxy-config proxy-staging.conf.json",
+        "start:prod": "ng-openapi-gen && ng serve --proxy-config proxy-prod.conf.json",
         "build": "ng-openapi-gen && ng build",
         "watch": "ng-openapi-gen && ng build --watch --configuration development",
         "test": "ng-openapi-gen && ng test",

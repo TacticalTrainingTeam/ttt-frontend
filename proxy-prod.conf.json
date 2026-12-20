@@ -1,0 +1,7 @@
+{
+    "/api/**": {
+        "target": "https://backend.tacticalteam.de",
+        "secure": false,
+        "changeOrigin": true
+    }
+}
