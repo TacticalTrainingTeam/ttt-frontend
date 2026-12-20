@@ -54,12 +54,12 @@ export class HeaderComponent {
             target: '_blank',
             rel: 'noopener noreferrer',
         },
-        // {
-        //     label: 'Aufstellung',
-        //     icon: 'pi pi-sitemap',
-        //     styleClass: 'font-heading',
-        //     routerLink: ['/aufstellung'],
-        // },
+        {
+            label: 'Aufstellung',
+            icon: 'pi pi-sitemap',
+            styleClass: 'font-heading',
+            routerLink: ['/aufstellung'],
+        },
         {
             label: 'Über uns',
             icon: 'pi pi-info-circle',
