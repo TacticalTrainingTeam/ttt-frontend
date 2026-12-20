@@ -17,15 +17,15 @@ const apiUsers = [
             { id: 'f1', code: 'TRAINER', type: 'FUNCTION', name: 'Trainer', description: null },
         ],
         badges: [
-            { id: 'b1', type: 'ACHIEVEMENT', name: 'Training Gold', weight: 40, imageReference: '/badges/training-gold.svg' },
-            { id: 'b2', type: 'MEDAL', name: 'Medal of Honor', weight: 1, imageReference: '/badges/medal-of-honor.svg' },
+            { id: 'b1', type: 'ACHIEVEMENT', name: 'Training Gold', weight: 40, imageUrl: '/badges/training-gold.svg' },
+            { id: 'b2', type: 'MEDAL', name: 'Medal of Honor', weight: 1, imageUrl: '/badges/medal-of-honor.svg' },
             {
                 id: 'b3',
                 type: 'CAMPAIGN',
                 name: 'Paradiso',
                 weight: 101,
                 description: 'Q4 2013',
-                imageReference: '/badges/kampagne-paradiso.png',
+                imageUrl: '/badges/kampagne-paradiso.png',
             },
         ],
         avatarUrl: null,
