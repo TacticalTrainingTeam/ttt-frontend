@@ -42,8 +42,8 @@ importers:
         specifier: 2.2.3
         version: 2.2.3(b278f3a1a20054b18f3b05652ed6ee30)
       '@openng/optimus-ui-themes':
-        specifier: 2.0.2
-        version: 2.0.2
+        specifier: 2.2.3
+        version: 2.2.3
       ngx-matomo-client:
         specifier: 10.0.0
         version: 10.0.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))
@@ -1115,10 +1115,6 @@ packages:
     resolution: {integrity: sha512-usJtu27YIsdzxGsrx4QZSGO1aa0HluU2Cs5maMkk1vekuKsXLNRlz/GzlZd7xBAyck5lUz4/kQuOluU21uosQw==}
     engines: {node: '>=12.11.0'}
 
-  '@openng/optimus-ui-styled@2.0.2':
-    resolution: {integrity: sha512-bCojQR6xzEoLUm2C+WfeG+MPu6XjLkLPmjU5s5DTuXcCA5W97SA0L0XdYtr/XF8G35JNBaEyyis8Fv/PdXELyA==}
-    engines: {node: '>=12.11.0'}
-
   '@openng/optimus-ui-styled@2.2.3':
     resolution: {integrity: sha512-tv8Ouq2zY/C6J0T1EeXTsroS26EH6A3ZS4YoC5U4B6zMvhe8rs3ir/lqMB89Mgnp0QGSI87r1lCy97fr/3o3BQ==}
     engines: {node: '>=12.11.0'}
@@ -1131,12 +1127,8 @@ packages:
     peerDependencies:
       tailwindcss: '>=3.1.0'
 
-  '@openng/optimus-ui-themes@2.0.2':
-    resolution: {integrity: sha512-nEQb83g8pssx5dJM+31sUEKwPjDX9OGZMyRoln2cvPQl7eHbFkafjgDNBL5oMHdnFVRQofmoJXgdC7sWn6XxbA==}
-
-  '@openng/optimus-ui-utils@2.0.2':
-    resolution: {integrity: sha512-RgkiY91+X8h0rHI8UIKT1Pdvr352J/fSvFJ2wETYUGphCBw7j1lubhySn8yFfT6Ng+CVEZnviekvZSaBcUk2JA==}
-    engines: {node: '>=12.11.0'}
+  '@openng/optimus-ui-themes@2.2.3':
+    resolution: {integrity: sha512-iLr6SYkHAuTMTZtbrPFmGp0GT6dhH1RGOFlFWFowWKbiEW4Vi5rQB3fvPAeb0OQez4sgrkB1W1fnQS7PkhDnbw==}
 
   '@openng/optimus-ui-utils@2.2.3':
     resolution: {integrity: sha512-yhSgEw2QOa3aTVoSuivdtdnizU/CdkNdgvnb10aa+TYdslVx7US52jQghfGQo6/W7UMeqI4X+f29q6ix3nL1ww==}
@@ -4183,10 +4175,6 @@ snapshots:
     dependencies:
       '@openng/optimus-ui-utils': 2.2.3
 
-  '@openng/optimus-ui-styled@2.0.2':
-    dependencies:
-      '@openng/optimus-ui-utils': 2.0.2
-
   '@openng/optimus-ui-styled@2.2.3':
     dependencies:
       '@openng/optimus-ui-utils': 2.2.3
@@ -4199,11 +4187,9 @@ snapshots:
     dependencies:
       tailwindcss: 4.3.5
 
-  '@openng/optimus-ui-themes@2.0.2':
+  '@openng/optimus-ui-themes@2.2.3':
     dependencies:
-      '@openng/optimus-ui-styled': 2.0.2
-
-  '@openng/optimus-ui-utils@2.0.2': {}
+      '@openng/optimus-ui-styled': 2.2.3
 
   '@openng/optimus-ui-utils@2.2.3': {}
 
