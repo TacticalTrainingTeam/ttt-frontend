@@ -21,6 +21,7 @@ describe('AufstellungComponent', () => {
             medals: [],
             campaignRibbons: [],
             abteilungen: [],
+            taetigkeiten: [],
         },
         {
             id: 'user-2',
@@ -31,6 +32,7 @@ describe('AufstellungComponent', () => {
             medals: [],
             campaignRibbons: [],
             abteilungen: [{ id: 'missionsbau', name: 'Missionsbau', icon: '', description: '' }],
+            taetigkeiten: [],
         },
         {
             id: 'user-3',
@@ -41,6 +43,7 @@ describe('AufstellungComponent', () => {
             medals: [],
             campaignRibbons: [],
             abteilungen: [],
+            taetigkeiten: [],
         },
     ];
 

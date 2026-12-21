@@ -70,6 +70,18 @@ describe('AufstellungDienstanzugComponent', () => {
         expect(second.strapY).toBeGreaterThan(first.y);
     });
 
+    it('should wear at most two activities, the first one lowest', () => {
+        fixture.componentRef.setInput('activities', [badge('a'), badge('b'), badge('c')]);
+        fixture.detectChanges();
+        const labels = [...fixture.nativeElement.querySelectorAll('[role="button"]')].map((element) => element.getAttribute('aria-label'));
+        const [first, second] = component.placedActivities();
+
+        expect(labels).toEqual(['a', 'b']);
+        expect(first.y).toBeGreaterThan(second.y);
+        expect(second.x).toBe(first.x);
+        expect(component.label()).toContain('2 Tätigkeitsabzeichen');
+    });
+
     it('should resolve the shoulder board of the rank', () => {
         fixture.componentRef.setInput('rank', 'offizier');
         fixture.detectChanges();

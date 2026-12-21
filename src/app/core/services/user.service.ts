@@ -7,11 +7,13 @@ import { ApiBadge, ApiRole, ApiRoleCode, ApiUser } from '../../api/models';
 import { Abteilung, Award, RANK_ORDER, User } from '../../shared/types/user.types';
 
 type DepartmentCode = Extract<ApiRoleCode, `ABTEILUNG_${string}`>;
+type RoleImages = Partial<Record<ApiRoleCode, string>>;
 
 const DEPARTMENT_PLAQUE_PATH = '/img/departments/';
+const ACTIVITY_BADGE_PATH = '/img/taetigkeiten/';
 
 /** Department plaques are static assets; satisfies turns a new department in the contract into a compile error until it has one */
-const DEPARTMENT_PLAQUES: Partial<Record<ApiRoleCode, string>> = {
+const DEPARTMENT_PLAQUES: RoleImages = {
     ABTEILUNG_E_SPORT: 'ttt-abt-esports-plakette.svg',
     ABTEILUNG_EVENTS: 'ttt-abt-eventmanagement-plakette.svg',
     ABTEILUNG_FINANZEN_UND_VERWALTUNG: 'ttt-abt-finanzen-verwaltung-plakette.svg',
@@ -24,6 +26,13 @@ const DEPARTMENT_PLAQUES: Partial<Record<ApiRoleCode, string>> = {
     ABTEILUNG_VERBINDUNG_EXTERN: 'ttt-abt-verbindung-extern-plakette.svg',
     ABTEILUNG_VERBINDUNG_INTERN: 'ttt-abt-verbindung-intern-plakette.svg',
 } satisfies Record<DepartmentCode, string>;
+
+/** Function roles worn as activity badges, in wearing order */
+const ACTIVITY_BADGES: RoleImages = {
+    MISSIONSBAUER: 'ttt-taetigkeit-missionsbau.svg',
+    TRAINER: 'ttt-taetigkeit-trainer.svg',
+    TECHNIK_CHECKER: 'ttt-taetigkeit-technik-checker.svg',
+};
 
 /**
  * Service for managing TTT user data
@@ -63,6 +72,7 @@ function toUser(user: ApiUser): User | null {
     }
     // A lower weight comes first
     const badges = [...(user.badges ?? [])].sort((a, b) => a.weight - b.weight);
+    const roles = user.roles ?? [];
     return {
         id: user.id,
         name: user.name,
@@ -73,7 +83,12 @@ function toUser(user: ApiUser): User | null {
             .filter((badge) => badge.type !== 'CAMPAIGN')
             .map((badge) => ({ ...toAward(badge), isRibbon: badge.type !== 'MEDAL' })),
         campaignRibbons: badges.filter((badge) => badge.type === 'CAMPAIGN').map(toAward),
-        abteilungen: (user.roles ?? []).filter((role) => role.type === 'DEPARTMENT').map(toAbteilung),
+        abteilungen: roles
+            .filter((role) => role.type === 'DEPARTMENT')
+            .map((role) => toRoleEntry(role, DEPARTMENT_PLAQUE_PATH, DEPARTMENT_PLAQUES)),
+        taetigkeiten: Object.keys(ACTIVITY_BADGES)
+            .flatMap((code) => roles.filter((role) => role.code === code))
+            .map((role) => toRoleEntry(role, ACTIVITY_BADGE_PATH, ACTIVITY_BADGES)),
     };
 }
 
@@ -81,7 +96,7 @@ function toAward(badge: ApiBadge): Award {
     return { id: badge.id, name: badge.name, image: badge.imageUrl, description: badge.description ?? '' };
 }
 
-function toAbteilung(role: ApiRole): Abteilung {
-    const plaque = DEPARTMENT_PLAQUES[role.code];
-    return { id: role.id, name: role.name, icon: plaque ? DEPARTMENT_PLAQUE_PATH + plaque : '', description: role.description ?? '' };
+function toRoleEntry(role: ApiRole, path: string, images: RoleImages): Abteilung {
+    const image = images[role.code];
+    return { id: role.id, name: role.name, icon: image ? path + image : '', description: role.description ?? '' };
 }

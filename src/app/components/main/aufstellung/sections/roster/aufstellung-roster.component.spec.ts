@@ -11,6 +11,7 @@ const createUser = (overrides: Partial<User> = {}): User => ({
     medals: [],
     campaignRibbons: [],
     abteilungen: [],
+    taetigkeiten: [],
     ...overrides,
 });
 
@@ -118,6 +119,24 @@ describe('AufstellungRosterComponent', () => {
 
     it('should report that a user without awards has nothing to list', () => {
         expect(component.hasListedDetails(createUser())).toBe(false);
+    });
+
+    it('should wear activities with a badge on the uniform and list all of them', () => {
+        const user = createUser({
+            taetigkeiten: [
+                { id: 't1', name: 'Missionsbauer', icon: '/img/taetigkeiten/missionsbau.svg', description: '' },
+                { id: 't2', name: 'Ohne Bild', icon: '', description: '' },
+            ],
+        });
+
+        component.openUserDetails(user);
+        fixture.detectChanges();
+        const list = [...document.querySelectorAll('h5')].find(
+            (heading) => heading.textContent?.trim() === 'Tätigkeiten'
+        )?.nextElementSibling;
+
+        expect(component.uniformActivities().map((badge) => badge.id)).toEqual(['t1']);
+        expect([...(list?.querySelectorAll('li') ?? [])].map((entry) => entry.textContent?.trim())).toEqual(['Missionsbauer', 'Ohne Bild']);
     });
 
     it('should rack merits before campaign ribbons and leave badges without an image off the uniform', () => {

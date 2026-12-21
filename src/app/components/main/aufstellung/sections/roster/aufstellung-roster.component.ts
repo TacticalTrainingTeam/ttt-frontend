@@ -2,7 +2,7 @@ import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
 import { Dialog } from '@openng/optimus-ui/dialog';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
-import { Award, RankType, User } from '../../../../../shared/types/user.types';
+import { Abteilung, Award, RankType, User } from '../../../../../shared/types/user.types';
 import { RankInfoMap, UsersByRank } from '../../../../../shared/types/aufstellung.types';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
 import { AufstellungDienstanzugComponent, UniformBadge } from '../dienstanzug/aufstellung-dienstanzug.component';
@@ -23,6 +23,11 @@ function toRibbonItem(award: Award, isRacked: boolean): RibbonItem {
         detail: award.description,
         isRacked,
     };
+}
+
+/** Departments and activities without an image are only listed */
+function toUniformBadges(entries: Abteilung[]): UniformBadge[] {
+    return entries.filter((entry) => entry.icon).map((entry) => ({ id: entry.id, image: entry.icon, label: entry.name }));
 }
 
 @Component({
@@ -74,11 +79,10 @@ export class AufstellungRosterComponent {
     );
 
     /** Departments hang on the left pocket button; the uniform shows the first three */
-    readonly uniformDepartments = computed<UniformBadge[]>(() =>
-        (this.selectedUser()?.abteilungen ?? [])
-            .filter((abteilung) => abteilung.icon)
-            .map((abteilung) => ({ id: abteilung.id, image: abteilung.icon, label: abteilung.name }))
-    );
+    readonly uniformDepartments = computed(() => toUniformBadges(this.selectedUser()?.abteilungen ?? []));
+
+    /** Activities are worn above the left pocket; the uniform shows the first two */
+    readonly uniformActivities = computed(() => toUniformBadges(this.selectedUser()?.taetigkeiten ?? []));
 
     /** Hanging medals are worn on the pocket flap instead of the ribbon bar */
     readonly uniformMedal = computed<UniformBadge | null>(() => {
@@ -113,6 +117,6 @@ export class AufstellungRosterComponent {
 
     /** The uniform is always shown; this only decides whether the list beside it has anything to list */
     hasListedDetails(user: User): boolean {
-        return user.medals.length > 0 || user.campaignRibbons.length > 0 || user.abteilungen.length > 0;
+        return user.medals.length > 0 || user.campaignRibbons.length > 0 || user.abteilungen.length > 0 || user.taetigkeiten.length > 0;
     }
 }

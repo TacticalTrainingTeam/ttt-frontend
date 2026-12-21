@@ -42,6 +42,8 @@ const HANGER = {
     strapLift: 5,
     max: 3,
 };
+/** Above the left pocket, the side without ribbons; the first badge takes the lower slot */
+const ACTIVITY = { x: 112.5, width: 56, height: 19.1, slotY: [152.2, 132] };
 /** The rank overlay covers the whole jacket, so only these hit areas make the shoulder boards clickable */
 const SHOULDER = {
     left: { x: 55, y: 46, width: 70, height: 40 },
@@ -81,6 +83,7 @@ const RIGHT_FLAP = {
 export class AufstellungDienstanzugComponent {
     ribbons = input.required<UniformBadge[]>();
     departments = input<UniformBadge[]>([]);
+    activities = input<UniformBadge[]>([]);
     medal = input<UniformBadge | null>(null);
     rank = input<RankType | null>(null);
     rankLabel = input<string | null>(null);
@@ -93,6 +96,7 @@ export class AufstellungDienstanzugComponent {
     protected readonly viewBox = `${VIEW.x} ${VIEW.y} ${VIEW.width} ${VIEW.height}`;
     protected readonly rack = RACK;
     protected readonly hangerGeometry = HANGER;
+    protected readonly activityGeometry = ACTIVITY;
     protected readonly shoulder = SHOULDER;
     protected readonly crestGeometry = CREST;
     protected readonly medalGeometry = MEDAL;
@@ -143,6 +147,16 @@ export class AufstellungDienstanzugComponent {
             })
     );
 
+    /** Further activities stay in the list beside the uniform */
+    readonly placedActivities = computed<PlacedBadge[]>(() =>
+        this.activities()
+            .slice(0, ACTIVITY.slotY.length)
+            .map((activity, index) => {
+                const y = ACTIVITY.slotY[index];
+                return { ...activity, x: ACTIVITY.x, y, anchorX: ACTIVITY.x + ACTIVITY.width / 2, anchorY: y };
+            })
+    );
+
     readonly rankImage = computed(() => (this.rank() ? `/img/ranks/ttt-schulterklappe-${this.rank()}.svg` : null));
 
     protected readonly medalAnchor = { x: MEDAL.x + MEDAL.width / 2, y: MEDAL.y + MEDAL.height / 2 };
@@ -162,6 +176,9 @@ export class AufstellungDienstanzugComponent {
         const medal = this.medal();
         if (medal) {
             parts.push(medal.label);
+        }
+        if (this.placedActivities().length > 0) {
+            parts.push(`${this.placedActivities().length} Tätigkeitsabzeichen`);
         }
         return parts.join(', ');
     });

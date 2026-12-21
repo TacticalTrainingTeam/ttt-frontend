@@ -15,6 +15,7 @@ export interface User {
     medals: Medal[];
     campaignRibbons: CampaignRibbon[];
     abteilungen: Abteilung[];
+    taetigkeiten: Taetigkeit[];
 }
 
 /** Badge as shown on the roster */
@@ -38,3 +39,6 @@ export interface Abteilung {
     icon: string;
     description: string;
 }
+
+/** Activity such as Trainer; an Authentik group with a static image, like a department */
+export type Taetigkeit = Abteilung;
