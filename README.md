@@ -6,12 +6,14 @@ Website of the Tactical Training Team (Angular, Optimus UI, Tailwind CSS).
 
 ```bash
 pnpm install
-pnpm start          # dev server, /api is proxied to localhost:8080
+pnpm start:local    # dev server, /api is proxied to localhost:8080
+pnpm start:staging  # same with backend-staging.tacticalteam.de
+pnpm start:prod     # same with backend.tacticalteam.de
 pnpm build          # production build into dist/
 pnpm test           # unit tests (Vitest)
 pnpm lint           # ESLint
 pnpm prettier       # formatting
-pnpm generate:api   # API client from contracts/; start, build and test run it too
+pnpm generate:api   # API client from contracts/; start:*, build and test run it too
 ```
 
 ## Structure
