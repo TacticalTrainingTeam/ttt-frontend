@@ -246,4 +246,11 @@ describe('AufstellungDienstanzugComponent name tag', () => {
         expect(flap).toBeGreaterThan(-1);
         expect(name).toBeGreaterThan(flap);
     });
+
+    it('should let clicks through the tag to the ribbons and the medal below', async () => {
+        await setName('Mustermann');
+        const tag = fixture.nativeElement.querySelector('image[href="/img/ttt-namensschild.svg"]');
+
+        expect(tag.style.pointerEvents).toBe('none');
+    });
 });

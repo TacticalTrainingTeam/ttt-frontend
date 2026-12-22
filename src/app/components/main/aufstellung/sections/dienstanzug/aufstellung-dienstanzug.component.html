@@ -104,7 +104,8 @@
 
         <!-- after the redrawn flap, which would cover it otherwise -->
         @if (nameTag(); as tag) {
-            <image href="/img/ttt-namensschild.svg" x="0" y="0" width="430" height="600" />
+            <!-- full-size overlay above the ribbons and the medal, so it must not catch their clicks -->
+            <image href="/img/ttt-namensschild.svg" x="0" y="0" width="430" height="600" style="pointer-events: none" />
             <text
                 [attr.transform]="tag.transform"
                 [attr.font-size]="tag.fontSize"
