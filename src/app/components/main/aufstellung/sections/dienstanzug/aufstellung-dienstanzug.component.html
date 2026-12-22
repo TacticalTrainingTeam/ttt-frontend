@@ -102,6 +102,21 @@
             />
         }
 
+        <!-- after the redrawn flap, which would cover it otherwise -->
+        @if (nameTag(); as tag) {
+            <image href="/img/ttt-namensschild.svg" x="0" y="0" width="430" height="600" />
+            <text
+                [attr.transform]="tag.transform"
+                [attr.font-size]="tag.fontSize"
+                [attr.font-family]="nameFont.family"
+                [attr.font-weight]="nameFont.weight"
+                text-anchor="middle"
+                fill="#ffffff"
+            >
+                {{ tag.text }}
+            </text>
+        }
+
         <!-- straps first, then plaques, button last: the first strap has to vanish behind the button -->
         @for (department of placedDepartments(); track department.id) {
             <rect

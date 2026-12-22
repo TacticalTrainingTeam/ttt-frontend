@@ -164,3 +164,86 @@ describe('AufstellungDienstanzugComponent', () => {
         expect(Number.parseFloat(active.top)).toBeLessThan(100);
     });
 });
+
+describe('AufstellungDienstanzugComponent name tag', () => {
+    let component: AufstellungDienstanzugComponent;
+    let fixture: ComponentFixture<AufstellungDienstanzugComponent>;
+
+    /** Every character is 0.6 wide at font size 1 */
+    const textWidth = (text: string) => Array.from(text).length * 0.6;
+
+    const setName = async (name: string | null) => {
+        fixture.componentRef.setInput('name', name);
+        await fixture.whenStable();
+    };
+
+    beforeEach(async () => {
+        Object.defineProperty(document, 'fonts', { configurable: true, value: { load: () => Promise.resolve([]) } });
+        vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+            font: '',
+            measureText: (text: string) => ({ width: textWidth(text) * 100 }),
+        } as unknown as CanvasRenderingContext2D);
+
+        await TestBed.configureTestingModule({
+            imports: [AufstellungDienstanzugComponent],
+        }).compileComponents();
+
+        fixture = TestBed.createComponent(AufstellungDienstanzugComponent);
+        component = fixture.componentInstance;
+        fixture.componentRef.setInput('ribbons', []);
+    });
+
+    afterEach(() => {
+        Reflect.deleteProperty(document, 'fonts');
+        vi.restoreAllMocks();
+    });
+
+    it('should have no tag without a name', async () => {
+        await setName('  ');
+
+        expect(component.nameTag()).toBeNull();
+        expect(fixture.nativeElement.querySelector('text')).toBeNull();
+    });
+
+    it('should write a short name in capitals at full size', async () => {
+        await setName('Mustermann');
+
+        expect(component.nameTag()).toMatchObject({ text: 'MUSTERMANN', fontSize: 7.6 });
+        expect(component.nameTag()?.transform).toContain('scale(1 1)');
+        expect(component.label()).toContain('von Mustermann');
+    });
+
+    it('should keep the ß of a name', async () => {
+        await setName('Straße');
+
+        expect(component.nameTag()?.text).toBe('STRAẞE');
+    });
+
+    it('should shrink a longer name before cutting it', async () => {
+        await setName('Abcdefghijklmn');
+
+        expect(component.nameTag()?.text).toBe('ABCDEFGHIJKLMN');
+        expect(component.nameTag()?.fontSize).toBeLessThan(7.6);
+    });
+
+    it('should cut a very long name off so it still fits the tag', async () => {
+        await setName('Abcdefghijklmnopqrstuvwxyz');
+        const tag = component.nameTag()!;
+        const scaleX = Number(/scale\(([\d.]+) 1\)/.exec(tag.transform)?.[1]);
+
+        expect(tag.text.endsWith('…')).toBe(true);
+        expect(tag.fontSize).toBe(6);
+        expect(textWidth(tag.text) * tag.fontSize * scaleX).toBeCloseTo(58);
+    });
+
+    it('should draw the tag on top of the flap that covers the medal', async () => {
+        fixture.componentRef.setInput('medal', { id: 'moh', image: '/img/moh.svg', label: 'Medal of Honor' });
+        await setName('Mustermann');
+        const elements = [...fixture.nativeElement.querySelector('svg').children];
+        const flap = elements.findIndex((element) => element.querySelector('[fill="url(#tttFlap)"]'));
+        const name = elements.findIndex((element) => element.tagName === 'text');
+
+        expect(flap).toBeGreaterThan(-1);
+        expect(name).toBeGreaterThan(flap);
+    });
+});

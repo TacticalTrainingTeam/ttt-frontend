@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, HostListener, inject, input, signal } from '@angular/core';
+import {
+    afterNextRender,
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    ElementRef,
+    HostListener,
+    inject,
+    input,
+    signal,
+} from '@angular/core';
 import { ActivableDirective } from '../../../../../shared/directives/activable.directive';
 import { RankType } from '../../../../../shared/types/user.types';
 
@@ -19,6 +29,12 @@ interface PlacedBadge extends UniformBadge {
 interface HangerBadge extends PlacedBadge {
     strapY: number;
     strapHeight: number;
+}
+
+interface NameTag {
+    text: string;
+    fontSize: number;
+    transform: string;
 }
 
 interface ActiveLabel {
@@ -52,6 +68,9 @@ const SHOULDER = {
 /** scaleX approximates the CSS perspective(107px) rotateY(22deg) */
 const CREST = { x: 374, y: 121, width: 47, height: 53.9, rotate: -4, scaleX: 0.927 };
 const MEDAL = { x: 277.4, y: 190, width: 50, height: 85.7 };
+/** On the right pocket flap; a long name first gets smaller, then narrower, and is cut off last */
+const NAME_TAG = { x: 271.4, y: 176.1, width: 64, height: 9.6, textWidth: 58, fontSize: 7.6, minFontSize: 6, minScaleX: 0.84 };
+const NAME_FONT = { weight: 600, family: 'Rubik, sans-serif' };
 const RIGHT_FLAP = {
     button: { x: 303.38, y: 192.4, radius: 6.3 },
     path:
@@ -72,6 +91,22 @@ const RIGHT_FLAP = {
     ],
 };
 
+/** measure returns the width at font size 1 */
+function fitName(name: string, measure: (text: string) => number): NameTag {
+    // toUpperCase would turn ß into SS
+    let text = name.replaceAll('ß', 'ẞ').toUpperCase();
+    const fontSize = Math.max(NAME_TAG.minFontSize, Math.min(NAME_TAG.fontSize, NAME_TAG.textWidth / measure(text)));
+    const characters = Array.from(text);
+    while (measure(text) * fontSize * NAME_TAG.minScaleX > NAME_TAG.textWidth && characters.length > 1) {
+        characters.pop();
+        text = `${characters.join('').trimEnd()}…`;
+    }
+    const scaleX = Math.min(1, NAME_TAG.textWidth / (measure(text) * fontSize));
+    // Capitals are about 0.7 of the font size high
+    const baseline = NAME_TAG.y + NAME_TAG.height / 2 + fontSize * 0.35;
+    return { text, fontSize, transform: `translate(${NAME_TAG.x + NAME_TAG.width / 2} ${baseline}) scale(${scaleX} 1)` };
+}
+
 @Component({
     selector: 'ttt-aufstellung-dienstanzug',
     standalone: true,
@@ -87,11 +122,20 @@ export class AufstellungDienstanzugComponent {
     medal = input<UniformBadge | null>(null);
     rank = input<RankType | null>(null);
     rankLabel = input<string | null>(null);
+    name = input<string | null>(null);
 
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+    private readonly nameFontLoaded = signal(false);
+    private nameCanvas?: CanvasRenderingContext2D | null;
 
     /** Label shown after clicking a badge; null while nothing is selected */
     readonly activeLabel = signal<ActiveLabel | null>(null);
+
+    /** Measured in the browser once the font is there, so prerendering leaves the tag out */
+    readonly nameTag = computed(() => {
+        const name = this.name()?.trim();
+        return name && this.nameFontLoaded() ? fitName(name, (text) => this.measureName(text)) : null;
+    });
 
     protected readonly viewBox = `${VIEW.x} ${VIEW.y} ${VIEW.width} ${VIEW.height}`;
     protected readonly rack = RACK;
@@ -101,6 +145,15 @@ export class AufstellungDienstanzugComponent {
     protected readonly crestGeometry = CREST;
     protected readonly medalGeometry = MEDAL;
     protected readonly rightFlap = RIGHT_FLAP;
+    protected readonly nameFont = NAME_FONT;
+
+    constructor() {
+        afterNextRender(() => {
+            const loaded = () => this.nameFontLoaded.set(true);
+            // jsdom has no font loading
+            document.fonts?.load(`${NAME_FONT.weight} 1em ${NAME_FONT.family}`).then(loaded, loaded);
+        });
+    }
 
     protected readonly crestTransform =
         `translate(${CREST.x + CREST.width / 2} ${CREST.y + CREST.height / 2}) ` +
@@ -166,7 +219,8 @@ export class AufstellungDienstanzugComponent {
     };
 
     readonly label = computed(() => {
-        const parts = ['TTT Dienstanzug', `${this.placedRibbons().length} Auszeichnungen`];
+        const name = this.name()?.trim();
+        const parts = [name ? `TTT Dienstanzug von ${name}` : 'TTT Dienstanzug', `${this.placedRibbons().length} Auszeichnungen`];
         if (this.rank()) {
             parts.push(`Rang ${this.rank()}`);
         }
@@ -211,5 +265,15 @@ export class AufstellungDienstanzugComponent {
             return;
         }
         this.activeLabel.set(null);
+    }
+
+    /** Width at font size 1 */
+    private measureName(text: string): number {
+        this.nameCanvas ??= document.createElement('canvas').getContext('2d');
+        if (!this.nameCanvas) {
+            return 0;
+        }
+        this.nameCanvas.font = `${NAME_FONT.weight} 100px ${NAME_FONT.family}`;
+        return this.nameCanvas.measureText(text).width / 100;
     }
 }
