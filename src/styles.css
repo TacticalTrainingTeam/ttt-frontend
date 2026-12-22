@@ -187,6 +187,16 @@
     order: 1;
 }
 
+/* Optimus keeps a clicked item focused for arrow key navigation; highlight it only when the keyboard is used */
+.ttt-header-menubar .p-menubar-root-list:not(:focus-visible) .p-focus > .p-menubar-item-content:not(:hover) {
+    background: transparent;
+
+    .p-menubar-item-icon,
+    .p-menubar-submenu-icon {
+        color: var(--p-menubar-item-icon-color);
+    }
+}
+
 /* Mobile layout before hydration, matches Optimus menubar breakpoint */
 @media (max-width: 960px) {
     .ttt-header-menubar:not(.p-menubar-mobile) .p-menubar-button {
