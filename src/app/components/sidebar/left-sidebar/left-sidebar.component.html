@@ -11,43 +11,37 @@
             <div class="flex flex-row gap-2 overflow-x-auto md:flex-col md:gap-0 md:overflow-visible">
                 @if (events$ | async; as events) {
                     @for (ev of events; track ev.id) {
+                        @let start = ev.startsAt | date: "dd.MM.yyyy • HH:mm";
                         <div class="max-w-[14rem] min-w-[12rem] shrink-0 md:mb-2 md:max-w-none md:min-w-0 md:shrink">
                             <a
-                                [href]="ev.eventUrl"
+                                [href]="ev.url"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="ttt-content-card ttt-card-interactive group relative block px-3 py-2 hover:z-10 focus:outline-none focus-visible:z-10 md:p-3"
+                                class="ttt-content-card ttt-card-interactive group relative block h-full px-3 py-2 hover:z-10 focus:outline-none focus-visible:z-10 md:p-3"
                                 [attr.aria-describedby]="'evt-' + ev.id"
                             >
                                 <div class="truncate">
-                                    <div class="text-tttWhite truncate text-sm font-bold md:text-base" [attr.title]="ev.title">
-                                        {{ ev.title }}
+                                    <div class="text-tttWhite truncate text-sm font-bold md:text-base" [attr.title]="ev.name">
+                                        {{ ev.name }}
                                     </div>
-                                    <div class="text-tttGray-200 text-xs md:text-sm">
-                                        {{ ev.date | date: "dd.MM.yyyy" }} • {{ ev.startTime }}
-                                        @if (ev.durationHours) {
-                                            • {{ ev.durationHours }} h
-                                        }
-                                    </div>
+                                    @if (ev.tags.length > 0) {
+                                        <div class="my-1 flex flex-wrap gap-1">
+                                            @for (tag of ev.tags; track $index) {
+                                                <p-tag [value]="tag" />
+                                            }
+                                        </div>
+                                    }
+                                    <div class="text-tttGray-200 text-xs md:text-sm">{{ start }}</div>
                                 </div>
                                 <div
                                     role="tooltip"
                                     [id]="'evt-' + ev.id"
                                     class="ttt-content-card border-tttRed/50 text-tttWhite absolute top-full left-0 z-50 mt-2 hidden w-[min(20rem,90vw)] max-w-xs rounded-xl border p-4 whitespace-normal shadow-xl group-hover:block group-focus-visible:block"
                                 >
-                                    <div class="text-tttWhite text-base font-bold">{{ ev.title }}</div>
-                                    <div class="text-tttRed-200 mt-1 text-sm font-semibold">
-                                        {{ ev.date | date: "dd.MM.yyyy" }} • {{ ev.startTime }}
-                                        @if (ev.durationHours) {
-                                            • {{ ev.durationHours }} h
-                                        }
-                                    </div>
+                                    <div class="text-tttWhite text-base font-bold">{{ ev.name }}</div>
+                                    <div class="text-tttRed-200 mt-1 text-sm font-semibold">{{ start }}</div>
                                     @if (ev.type) {
-                                        <div class="mt-2">
-                                            <span class="bg-tttRed text-tttWhite inline-block rounded px-2 py-1 text-xs font-bold">{{
-                                                ev.type
-                                            }}</span>
-                                        </div>
+                                        <p-tag class="mt-2" [value]="ev.type" />
                                     }
                                 </div>
                             </a>

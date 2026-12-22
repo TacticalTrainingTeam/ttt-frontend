@@ -70,6 +70,20 @@ export const tttOptimusTheme: ThemeType = {
                     background: 'transparent',
                 },
             },
+            tag: {
+                root: {
+                    fontSize: '0.75rem',
+                    padding: '0.125rem 0.375rem',
+                },
+                colorScheme: {
+                    dark: {
+                        primary: {
+                            background: '{primary.500}',
+                            color: '{surface.0}',
+                        },
+                    },
+                },
+            },
         },
         semantic: {
             primary: {

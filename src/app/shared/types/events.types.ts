@@ -1,11 +1,10 @@
-// Types for events (Slotbot, etc.)
-
+/** Upcoming Slotbot event as the sidebar shows it */
 export interface SlotbotEvent {
-    id: string;
-    title: string;
-    date: string; // ISO date
-    startTime: string; // e.g. '19:00'
-    durationHours: number | null; // duration expressed in hours
+    id: number;
+    name: string;
+    tags: string[];
+    /** ISO date-time */
+    startsAt: string;
     type: string | null;
-    eventUrl: string;
+    url: string;
 }
