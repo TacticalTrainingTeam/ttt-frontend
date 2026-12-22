@@ -19,14 +19,16 @@
         >
             <p-select
                 rosterFilter
-                [options]="abteilungOptions()"
+                [options]="filterGroups()"
+                [group]="true"
+                optionGroupLabel="label"
                 optionLabel="name"
                 optionValue="id"
-                [ngModel]="selectedAbteilungId()"
-                (ngModelChange)="selectedAbteilungId.set($event)"
+                [ngModel]="selectedRoleId()"
+                (ngModelChange)="selectedRoleId.set($event)"
                 [showClear]="true"
-                placeholder="Nach Abteilung filtern"
-                ariaLabel="Roster nach Abteilung filtern"
+                placeholder="Wer, wie, was? Filtern!"
+                ariaLabel="Roster nach Abteilung oder Tätigkeit filtern"
                 styleClass="w-64"
             />
         </ttt-aufstellung-roster>

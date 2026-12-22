@@ -97,6 +97,7 @@
                     class="w-full"
                     [ribbons]="rackRibbons()"
                     [departments]="uniformDepartments()"
+                    [activities]="uniformActivities()"
                     [medal]="uniformMedal()"
                     [rank]="user.rank"
                     [rankLabel]="getRankInfo(user.rank).name"
@@ -108,21 +109,8 @@
                     <p class="text-tttGray-200 text-sm">Noch keine Abteilungen oder Auszeichnungen.</p>
                 }
 
-                @if (user.abteilungen.length > 0) {
-                    <div>
-                        <h5 class="text-tttWhite mb-2 text-sm font-semibold">Abteilungen</h5>
-                        <ul class="space-y-2">
-                            @for (abteilung of user.abteilungen; track abteilung.id) {
-                                <ng-container
-                                    *ngTemplateOutlet="
-                                        detailEntry;
-                                        context: { image: abteilung.icon, title: abteilung.name, detail: abteilung.description }
-                                    "
-                                />
-                            }
-                        </ul>
-                    </div>
-                }
+                <ng-container *ngTemplateOutlet="roleList; context: { title: 'Abteilungen', entries: user.abteilungen }" />
+                <ng-container *ngTemplateOutlet="roleList; context: { title: 'Tätigkeiten', entries: user.taetigkeiten }" />
 
                 @if (meritItems().length > 0) {
                     <div>
@@ -163,6 +151,22 @@
         <span class="bg-tttGray-700 text-tttGray-300 flex h-full w-full items-center justify-center rounded-full" aria-hidden="true">
             <i class="pi pi-user"></i>
         </span>
+    }
+</ng-template>
+
+<!-- Departments or activities beside the uniform -->
+<ng-template #roleList let-title="title" let-entries="entries">
+    @if (entries.length > 0) {
+        <div>
+            <h5 class="text-tttWhite mb-2 text-sm font-semibold">{{ title }}</h5>
+            <ul class="space-y-2">
+                @for (entry of entries; track entry.id) {
+                    <ng-container
+                        *ngTemplateOutlet="detailEntry; context: { image: entry.icon, title: entry.name, detail: entry.description }"
+                    />
+                }
+            </ul>
+        </div>
     }
 </ng-template>
 

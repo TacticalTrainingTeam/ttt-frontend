@@ -21,6 +21,7 @@ describe('AufstellungComponent', () => {
             medals: [],
             campaignRibbons: [],
             abteilungen: [],
+            taetigkeiten: [],
         },
         {
             id: 'user-2',
@@ -31,6 +32,7 @@ describe('AufstellungComponent', () => {
             medals: [],
             campaignRibbons: [],
             abteilungen: [{ id: 'missionsbau', name: 'Missionsbau', icon: '', description: '' }],
+            taetigkeiten: [],
         },
         {
             id: 'user-3',
@@ -41,6 +43,7 @@ describe('AufstellungComponent', () => {
             medals: [],
             campaignRibbons: [],
             abteilungen: [],
+            taetigkeiten: [{ id: 'trainer', name: 'Trainer', icon: '', description: '' }],
         },
     ];
 
@@ -95,17 +98,25 @@ describe('AufstellungComponent', () => {
         expect(component.rankInfo['gast'].shortName).toBe('Gast');
     });
 
-    it('should derive abteilung options from the loaded users', () => {
+    it('should group the filter options into Abteilungen and Tätigkeiten of the loaded users', () => {
         component.ngOnInit();
 
-        expect(component.abteilungOptions()).toHaveLength(1);
-        expect(component.abteilungOptions()[0].name).toBe('Missionsbau');
+        expect(component.filterGroups().map(({ label, items }) => [label, items.map((item) => item.name)])).toEqual([
+            ['Abteilungen', ['Missionsbau']],
+            ['Tätigkeiten', ['Trainer']],
+        ]);
+    });
+
+    it('should leave out a filter group without entries', () => {
+        component.users.set([mockUsers[1]]);
+
+        expect(component.filterGroups().map((group) => group.label)).toEqual(['Abteilungen']);
     });
 
     it('should filter the roster by abteilung without dropping loaded users', () => {
         component.ngOnInit();
 
-        component.selectedAbteilungId.set('missionsbau');
+        component.selectedRoleId.set('missionsbau');
 
         expect(component.usersByRank().soldat).toHaveLength(1);
         expect(component.usersByRank().soldat[0].name).toBe('Bravo');
@@ -113,11 +124,20 @@ describe('AufstellungComponent', () => {
         expect(component.users()).toHaveLength(3);
     });
 
+    it('should filter the roster by tätigkeit', () => {
+        component.ngOnInit();
+
+        component.selectedRoleId.set('trainer');
+
+        expect(component.usersByRank().soldat.map((user) => user.name)).toEqual(['Charlie']);
+        expect(component.usersByRank().offizier).toHaveLength(0);
+    });
+
     it('should show all users again when the filter is cleared', () => {
         component.ngOnInit();
-        component.selectedAbteilungId.set('missionsbau');
+        component.selectedRoleId.set('missionsbau');
 
-        component.selectedAbteilungId.set(null);
+        component.selectedRoleId.set(null);
 
         expect(component.usersByRank().soldat).toHaveLength(2);
         expect(component.usersByRank().offizier).toHaveLength(1);

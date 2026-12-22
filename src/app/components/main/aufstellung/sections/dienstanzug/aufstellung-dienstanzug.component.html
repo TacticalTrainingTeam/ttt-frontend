@@ -140,6 +140,21 @@
             />
         }
 
+        @for (activity of placedActivities(); track activity.id) {
+            <image
+                [attr.href]="activity.image"
+                [attr.x]="activity.x"
+                [attr.y]="activity.y"
+                [attr.width]="activityGeometry.width"
+                [attr.height]="activityGeometry.height"
+                filter="url(#tttDrop)"
+                class="cursor-pointer"
+                [tttActivable]="true"
+                [activableAriaLabel]="activity.label"
+                (activableActivate)="selectBadge(activity.id, activity.label, activity.anchorX, activity.anchorY)"
+            />
+        }
+
         @if (rankImage(); as rankSrc) {
             <!-- full-size overlay, already clipped to the jacket outline; hit areas below make it clickable -->
             <image [attr.href]="rankSrc" x="0" y="0" width="430" height="600" style="pointer-events: none" />

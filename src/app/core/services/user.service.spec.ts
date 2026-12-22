@@ -15,6 +15,8 @@ const apiUsers = [
             { id: 'r1', code: 'OFFIZIER', type: 'RANK', name: 'Offizier' },
             { id: 'd1', code: 'ABTEILUNG_TECHNIK', type: 'DEPARTMENT', name: 'Abteilung Technik', description: 'Technik' },
             { id: 'f1', code: 'TRAINER', type: 'FUNCTION', name: 'Trainer', description: null },
+            { id: 'f2', code: 'MISSIONSBAUER', type: 'FUNCTION', name: 'Missionsbauer', description: null },
+            { id: 'f3', code: 'ADMIN', type: 'FUNCTION', name: 'Admin', description: null },
         ],
         badges: [
             { id: 'b1', type: 'ACHIEVEMENT', name: 'Training Gold', weight: 40, imageUrl: '/badges/training-gold.svg' },
@@ -74,6 +76,15 @@ describe('UserService', () => {
         const [alpha] = await loadUsers();
 
         expect(alpha.abteilungen[0].icon).toBe('/img/departments/ttt-abt-technik-plakette.svg');
+    });
+
+    it('should take the function roles with an activity badge in wearing order', async () => {
+        const [alpha] = await loadUsers();
+
+        expect(alpha.taetigkeiten.map(({ id, icon }) => [id, icon])).toEqual([
+            ['f2', '/img/taetigkeiten/ttt-taetigkeit-missionsbau.svg'],
+            ['f1', '/img/taetigkeiten/ttt-taetigkeit-trainer.svg'],
+        ]);
     });
 
     it('should split badges into medals and campaign ribbons, lowest weight first', async () => {

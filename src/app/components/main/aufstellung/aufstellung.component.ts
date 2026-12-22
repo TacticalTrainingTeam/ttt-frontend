@@ -38,6 +38,16 @@ const AUFSTELLUNG_CONFIG = {
     },
 } as const;
 
+interface RoleFilterGroup {
+    label: string;
+    items: Abteilung[];
+}
+
+/** One entry per role, sorted by name */
+function uniqueRoles(roles: Abteilung[]): Abteilung[] {
+    return [...new Map(roles.map((role) => [role.id, role])).values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
 @Component({
     selector: 'ttt-aufstellung',
     standalone: true,
@@ -118,30 +128,27 @@ export class AufstellungComponent implements OnInit {
     /** User matching the ?mitglied= id, once loaded; drives the roster's deep-linked dialog */
     readonly deepLinkedUser = computed<User | null>(() => this.users().find((user) => user.id === this.mitglied()) ?? null);
 
-    /** Selected Abteilung id; null shows all users */
-    readonly selectedAbteilungId = signal<string | null>(null);
+    /** Selected Abteilung or Tätigkeit id; null shows all users */
+    readonly selectedRoleId = signal<string | null>(null);
 
-    /** Unique Abteilungen derived from the loaded users */
-    readonly abteilungOptions = computed<Abteilung[]>(() => {
-        const unique = new Map<string, Abteilung>();
-        for (const user of this.users()) {
-            for (const abteilung of user.abteilungen) {
-                unique.set(abteilung.id, abteilung);
-            }
-        }
-        return [...unique.values()].sort((a, b) => a.name.localeCompare(b.name));
-    });
+    /** Abteilungen and Tätigkeiten of the loaded users; groups without entries are left out */
+    readonly filterGroups = computed<RoleFilterGroup[]>(() =>
+        [
+            { label: 'Abteilungen', items: uniqueRoles(this.users().flatMap((user) => user.abteilungen)) },
+            { label: 'Tätigkeiten', items: uniqueRoles(this.users().flatMap((user) => user.taetigkeiten)) },
+        ].filter((group) => group.items.length > 0)
+    );
 
     private readonly filteredUsers = computed<User[]>(() => {
-        const abteilungId = this.selectedAbteilungId();
+        const roleId = this.selectedRoleId();
         const users = this.users();
-        if (!abteilungId) {
+        if (!roleId) {
             return users;
         }
-        return users.filter((user) => user.abteilungen.some((abteilung) => abteilung.id === abteilungId));
+        return users.filter((user) => [...user.abteilungen, ...user.taetigkeiten].some((role) => role.id === roleId));
     });
 
-    /** Roster grouping honors the Abteilung filter */
+    /** Roster grouping honors the filter */
     readonly usersByRank = computed<UsersByRank>(() => {
         const byRank = this.createEmptyRankRecord<User[]>(() => []);
         for (const user of this.filteredUsers()) {
