@@ -12,7 +12,6 @@ import { MedienCorporateCtaComponent } from './sections/corporate-cta/medien-cor
 
 @Component({
     selector: 'ttt-medien',
-    standalone: true,
     imports: [PageLayoutComponent, MedienChannelsComponent, MedienSocialPlatformsComponent, MedienCorporateCtaComponent],
     templateUrl: './medien.component.html',
     styleUrl: './medien.component.css',

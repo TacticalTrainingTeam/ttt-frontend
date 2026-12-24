@@ -4,7 +4,6 @@ import { PageLayoutComponent } from '../../../shared/components/page-layout/page
 
 @Component({
     selector: 'ttt-datenschutz',
-    standalone: true,
     imports: [RouterModule, PageLayoutComponent],
     templateUrl: './datenschutz.component.html',
     styleUrl: './datenschutz.component.css',

@@ -8,7 +8,6 @@ import { SectionHeaderComponent } from '../../../shared/components/section-heade
 
 @Component({
     selector: 'ttt-left-sidebar',
-    standalone: true,
     imports: [DatePipe, AsyncPipe, Tag, SectionHeaderComponent],
     templateUrl: './left-sidebar.component.html',
     styleUrl: './left-sidebar.component.css',

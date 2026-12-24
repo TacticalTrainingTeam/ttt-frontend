@@ -6,7 +6,6 @@ import { TTT_LINKS } from '../../../../../shared/constants/external-links';
 
 @Component({
     selector: 'ttt-home-branches',
-    standalone: true,
     imports: [RouterLink, ButtonDirective],
     templateUrl: './home-branches.component.html',
     styleUrl: './home-branches.component.css',

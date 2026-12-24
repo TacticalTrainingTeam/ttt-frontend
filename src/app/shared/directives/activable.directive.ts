@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, Renderer2, effect, inject, input, output } from '@angular/core';
+import { Directive, ElementRef, Renderer2, effect, inject, input, output } from '@angular/core';
 
 /**
  * Applies keyboard-activation semantics (Enter/Space) and a11y attributes
@@ -6,7 +6,10 @@ import { Directive, ElementRef, HostListener, Renderer2, effect, inject, input, 
  */
 @Directive({
     selector: '[tttActivable]',
-    standalone: true,
+    host: {
+        '(keydown)': 'onKeydown($event)',
+        '(click)': 'onClick()',
+    },
 })
 export class ActivableDirective {
     /** Whether the host is interactive. If false, attributes are removed. */
@@ -45,7 +48,6 @@ export class ActivableDirective {
         });
     }
 
-    @HostListener('keydown', ['$event'])
     onKeydown(event: KeyboardEvent): void {
         if (!this.tttActivable()) return;
         if (event.key === 'Enter' || event.key === ' ') {
@@ -54,7 +56,6 @@ export class ActivableDirective {
         }
     }
 
-    @HostListener('click')
     onClick(): void {
         if (!this.tttActivable()) return;
         this.activableActivate.emit();

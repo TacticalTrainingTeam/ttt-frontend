@@ -7,7 +7,6 @@ import { TTT_COMMUNITY_STATS, TTT_STAT_PLACEHOLDER } from '../../../../../shared
 
 @Component({
     selector: 'ttt-mitmachen-entry-cta',
-    standalone: true,
     imports: [ButtonDirective, SectionHeaderComponent],
     templateUrl: './mitmachen-entry-cta.component.html',
     styleUrl: './mitmachen-entry-cta.component.css',

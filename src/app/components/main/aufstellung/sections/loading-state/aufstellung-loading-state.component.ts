@@ -6,7 +6,6 @@ import { AufstellungLoadingMessages } from '../../../../../shared/types/aufstell
 
 @Component({
     selector: 'ttt-aufstellung-loading-state',
-    standalone: true,
     imports: [ButtonDirective, Message, ProgressSpinner],
     templateUrl: './aufstellung-loading-state.component.html',
     styleUrl: './aufstellung-loading-state.component.css',

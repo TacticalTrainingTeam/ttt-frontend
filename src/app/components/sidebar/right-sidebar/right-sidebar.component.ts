@@ -6,7 +6,6 @@ import { TTT_LINKS } from '../../../shared/constants/external-links';
 
 @Component({
     selector: 'ttt-right-sidebar',
-    standalone: true,
     imports: [SectionHeaderComponent, DiscordWidgetComponent],
     templateUrl: './right-sidebar.component.html',
     styleUrl: './right-sidebar.component.css',

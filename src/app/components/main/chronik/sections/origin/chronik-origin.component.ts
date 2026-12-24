@@ -3,7 +3,6 @@ import { SectionHeaderComponent } from '../../../../../shared/components/section
 
 @Component({
     selector: 'ttt-chronik-origin',
-    standalone: true,
     imports: [SectionHeaderComponent],
     styleUrl: './chronik-origin.component.css',
     templateUrl: './chronik-origin.component.html',

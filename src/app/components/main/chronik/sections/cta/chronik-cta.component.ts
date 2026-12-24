@@ -5,7 +5,6 @@ import { TTT_LINKS } from '../../../../../shared/constants/external-links';
 
 @Component({
     selector: 'ttt-chronik-cta',
-    standalone: true,
     imports: [RouterLink, ButtonDirective],
     templateUrl: './chronik-cta.component.html',
     styleUrl: './chronik-cta.component.css',

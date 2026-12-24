@@ -4,7 +4,6 @@ import { TTT_LINKS, TTT_SOCIAL_LINKS } from '../../shared/constants/external-lin
 
 @Component({
     selector: 'ttt-footer',
-    standalone: true,
     imports: [RouterLink],
     templateUrl: './footer.component.html',
     styleUrl: './footer.component.css',

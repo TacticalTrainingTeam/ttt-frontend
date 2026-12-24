@@ -5,7 +5,6 @@ import { SectionHeaderComponent } from '../../../../../shared/components/section
 
 @Component({
     selector: 'ttt-medien-social-platforms',
-    standalone: true,
     imports: [NgClass, SectionHeaderComponent],
     templateUrl: './medien-social-platforms.component.html',
     styleUrl: './medien-social-platforms.component.css',

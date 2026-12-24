@@ -50,7 +50,6 @@ function uniqueRoles(roles: Abteilung[]): Abteilung[] {
 
 @Component({
     selector: 'ttt-aufstellung',
-    standalone: true,
     imports: [FormsModule, Select, PageLayoutComponent, AufstellungLoadingStateComponent, AufstellungRosterComponent],
     templateUrl: './aufstellung.component.html',
     styleUrl: './aufstellung.component.css',

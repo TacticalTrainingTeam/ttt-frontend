@@ -4,7 +4,6 @@ import { ButtonDirective } from '@openng/optimus-ui/button';
 
 @Component({
     selector: 'ttt-home-orbat',
-    standalone: true,
     imports: [RouterLink, ButtonDirective],
     templateUrl: './home-orbat.component.html',
     styleUrl: './home-orbat.component.css',

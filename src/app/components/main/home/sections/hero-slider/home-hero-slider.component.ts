@@ -4,7 +4,6 @@ import { HomeBannerSlide } from '../../../../../shared/types/home.types';
 
 @Component({
     selector: 'ttt-home-hero-slider',
-    standalone: true,
     imports: [GalleriaModule],
     templateUrl: './home-hero-slider.component.html',
     styleUrl: './home-hero-slider.component.css',

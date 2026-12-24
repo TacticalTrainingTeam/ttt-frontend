@@ -7,7 +7,6 @@ import { TTT_LINKS } from '../../../shared/constants/external-links';
 
 @Component({
     selector: 'ttt-mitmachen',
-    standalone: true,
     imports: [PageHeaderComponent, MitmachenJoinPathsComponent, MitmachenRequirementsSetupComponent, MitmachenEntryCtaComponent],
     templateUrl: './mitmachen.component.html',
     styleUrl: './mitmachen.component.css',

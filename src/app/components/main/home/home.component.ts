@@ -11,7 +11,6 @@ import { TTT_COMMUNITY_STATS, TTT_STAT_PLACEHOLDER } from '../../../shared/const
 
 @Component({
     selector: 'ttt-home',
-    standalone: true,
     imports: [HomeHeroSliderComponent, HomeFeaturesJoinComponent, HomeBranchesComponent, HomeGalleryComponent, HomeOrbatComponent],
     templateUrl: './home.component.html',
     styleUrl: './home.component.css',

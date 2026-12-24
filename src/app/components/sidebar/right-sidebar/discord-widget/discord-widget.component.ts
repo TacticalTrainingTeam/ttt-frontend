@@ -6,7 +6,6 @@ import { TTT_LINKS } from '../../../../shared/constants/external-links';
 
 @Component({
     selector: 'ttt-discord-widget',
-    standalone: true,
     templateUrl: './discord-widget.component.html',
     styleUrl: './discord-widget.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,

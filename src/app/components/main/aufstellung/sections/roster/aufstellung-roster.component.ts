@@ -32,7 +32,6 @@ function toUniformBadges(entries: Abteilung[]): UniformBadge[] {
 
 @Component({
     selector: 'ttt-aufstellung-roster',
-    standalone: true,
     imports: [NgClass, NgTemplateOutlet, Dialog, Tooltip, SectionHeaderComponent, AufstellungDienstanzugComponent],
     templateUrl: './aufstellung-roster.component.html',
     styleUrl: './aufstellung-roster.component.css',

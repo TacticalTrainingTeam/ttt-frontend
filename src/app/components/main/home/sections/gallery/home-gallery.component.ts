@@ -4,7 +4,6 @@ import { HomeGalleryImage } from '../../../../../shared/types/home.types';
 
 @Component({
     selector: 'ttt-home-gallery',
-    standalone: true,
     imports: [CarouselModule],
     templateUrl: './home-gallery.component.html',
     styleUrl: './home-gallery.component.css',

@@ -6,7 +6,6 @@ import { ExternalLinkTileComponent } from '../../../../../shared/components/exte
 
 @Component({
     selector: 'ttt-medien-corporate-cta',
-    standalone: true,
     imports: [RouterLink, ButtonDirective, SectionHeaderComponent, ExternalLinkTileComponent],
     templateUrl: './medien-corporate-cta.component.html',
     styleUrl: './medien-corporate-cta.component.css',

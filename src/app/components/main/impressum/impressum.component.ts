@@ -3,7 +3,6 @@ import { PageLayoutComponent } from '../../../shared/components/page-layout/page
 
 @Component({
     selector: 'ttt-impressum',
-    standalone: true,
     imports: [PageLayoutComponent],
     templateUrl: './impressum.component.html',
     styleUrl: './impressum.component.css',

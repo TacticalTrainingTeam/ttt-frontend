@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
     selector: 'ttt-section-header',
-    standalone: true,
     imports: [NgClass],
     templateUrl: './section-header.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,

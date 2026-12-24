@@ -1,14 +1,4 @@
-import {
-    afterNextRender,
-    ChangeDetectionStrategy,
-    Component,
-    computed,
-    ElementRef,
-    HostListener,
-    inject,
-    input,
-    signal,
-} from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, signal } from '@angular/core';
 import { ActivableDirective } from '../../../../../shared/directives/activable.directive';
 import { RankType } from '../../../../../shared/types/user.types';
 
@@ -109,11 +99,14 @@ function fitName(name: string, measure: (text: string) => number): NameTag {
 
 @Component({
     selector: 'ttt-aufstellung-dienstanzug',
-    standalone: true,
     imports: [ActivableDirective],
     templateUrl: './aufstellung-dienstanzug.component.html',
     styleUrl: './aufstellung-dienstanzug.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    host: {
+        '(document:keydown.escape)': 'onEscape()',
+        '(document:click)': 'onDocumentClick($event)',
+    },
 })
 export class AufstellungDienstanzugComponent {
     ribbons = input.required<UniformBadge[]>();
@@ -251,13 +244,11 @@ export class AufstellungDienstanzugComponent {
         });
     }
 
-    @HostListener('document:keydown.escape')
     onEscape(): void {
         this.activeLabel.set(null);
     }
 
     /** Badge clicks bubble up here after selectBadge ran, so only clicks elsewhere clear the label */
-    @HostListener('document:click', ['$event'])
     onDocumentClick(event: Event): void {
         const target = event.target as Element | null;
         const badge = target?.closest('[role="button"]');

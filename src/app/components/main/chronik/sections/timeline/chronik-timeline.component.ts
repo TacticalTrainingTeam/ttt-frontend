@@ -7,7 +7,6 @@ import { SectionHeaderComponent } from '../../../../../shared/components/section
 
 @Component({
     selector: 'ttt-chronik-timeline',
-    standalone: true,
     imports: [NgClass, ButtonDirective, Timeline, SectionHeaderComponent],
     templateUrl: './chronik-timeline.component.html',
     styleUrl: './chronik-timeline.component.css',

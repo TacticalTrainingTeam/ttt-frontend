@@ -7,7 +7,6 @@ import { ExternalLinkTileComponent } from '../../../../../shared/components/exte
 
 @Component({
     selector: 'ttt-medien-channels',
-    standalone: true,
     imports: [AsyncPipe, SectionHeaderComponent, ExternalLinkTileComponent],
     templateUrl: './medien-channels.component.html',
     styleUrl: './medien-channels.component.css',

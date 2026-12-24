@@ -8,7 +8,6 @@ import { RightSidebarComponent } from './components/sidebar/right-sidebar/right-
 
 @Component({
     selector: 'ttt-root',
-    standalone: true,
     imports: [RouterOutlet, ScrollTop, HeaderComponent, FooterComponent, LeftSidebarComponent, RightSidebarComponent],
     templateUrl: './app.component.html',
     styleUrl: './app.component.css',

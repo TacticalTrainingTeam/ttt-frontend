@@ -5,7 +5,6 @@ import { PageLayoutComponent } from '../../../shared/components/page-layout/page
 
 @Component({
     selector: 'ttt-datenschutz-social-media',
-    standalone: true,
     imports: [RouterModule, PageLayoutComponent],
     templateUrl: './datenschutz-social-media.component.html',
     styleUrl: './datenschutz-social-media.component.css',

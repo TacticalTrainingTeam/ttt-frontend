@@ -4,7 +4,6 @@ import { SectionHeaderComponent } from '../../../../../shared/components/section
 
 @Component({
     selector: 'ttt-mitmachen-join-paths',
-    standalone: true,
     imports: [ButtonDirective, SectionHeaderComponent],
     templateUrl: './mitmachen-join-paths.component.html',
     styleUrl: './mitmachen-join-paths.component.css',

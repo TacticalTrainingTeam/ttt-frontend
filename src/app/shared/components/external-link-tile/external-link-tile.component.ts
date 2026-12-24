@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
     selector: 'ttt-external-link-tile',
-    standalone: true,
     imports: [NgClass],
     templateUrl: './external-link-tile.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,

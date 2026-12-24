@@ -8,7 +8,6 @@ import { TTT_LOGOS, isWinterSeason } from '../../shared/constants/logos';
 
 @Component({
     selector: 'ttt-header',
-    standalone: true,
     imports: [RouterLink, Menubar, ButtonDirective],
     templateUrl: './header.component.html',
     styleUrl: './header.component.css',

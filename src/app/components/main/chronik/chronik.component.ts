@@ -9,7 +9,6 @@ import { TTT_LINKS } from '../../../shared/constants/external-links';
 
 @Component({
     selector: 'ttt-chronik',
-    standalone: true,
     imports: [PageLayoutComponent, ChronikOriginComponent, ChronikTimelineComponent, ChronikFictionComponent, ChronikCtaComponent],
     templateUrl: './chronik.component.html',
     styleUrl: './chronik.component.css',
