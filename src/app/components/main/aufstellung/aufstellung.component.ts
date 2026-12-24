@@ -3,40 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Select } from '@openng/optimus-ui/select';
 import { PageLayoutComponent } from '../../../shared/components/page-layout/page-layout.component';
-import { Abteilung, RANK_ORDER, RankType, User } from '../../../shared/types/user.types';
+import { Abteilung, RANK_ORDER, User } from '../../../shared/types/user.types';
+import { RANK_INFO } from '../../../shared/constants/rank-info';
 import { UserService } from '../../../core/services/user.service';
-import { AufstellungLoadingMessages, AufstellungSections, RankInfoMap, UsersByRank } from '../../../shared/types/aufstellung.types';
+import { AufstellungLoadingMessages, AufstellungSections, UsersByRank } from '../../../shared/types/aufstellung.types';
 import { AufstellungLoadingStateComponent } from './sections/loading-state/aufstellung-loading-state.component';
 import { AufstellungRosterComponent } from './sections/roster/aufstellung-roster.component';
-
-// Configuration constants
-const AUFSTELLUNG_CONFIG = {
-    PAGE_TITLE: 'Aufstellung',
-    PAGE_SUBTITLE: 'Mitglieder und Struktur des Tactical Training Teams',
-    SECTIONS: {
-        ROSTER: {
-            TITLE: 'Personalaufstellung',
-            SUBTITLE: 'Unsere Mitglieder',
-        },
-    },
-    LOADING_MESSAGES: {
-        LOADING: 'Mitgliederdaten werden geladen...',
-        ERROR_TITLE: 'Fehler',
-        RETRY_TEXT: 'Erneut versuchen',
-        RETRY_ARIA: 'Mitgliederdaten erneut laden',
-    },
-    ASSETS: {
-        RANKS: {
-            BASE_PATH: '/img/ranks/',
-            OFFIZIER: 'TTT-Icon_Offizier.png',
-            UNTEROFFIZIER: 'TTT-Icon_Unteroffizier.png',
-            VETERAN: 'TTT-Icon_Soldat-Veteran.png',
-            SOLDAT: 'TTT-Icon_Soldat-Veteran.png',
-            REKRUT: 'TTT-Icon_Rekrut.png',
-            GAST: 'TTT-Icon_Gast.png',
-        },
-    },
-} as const;
 
 interface RoleFilterGroup {
     label: string;
@@ -62,11 +34,18 @@ export class AufstellungComponent implements OnInit {
 
     readonly mitglied = input<string | null>(null);
 
-    readonly pageTitle = AUFSTELLUNG_CONFIG.PAGE_TITLE;
+    readonly pageTitle = 'Aufstellung';
     readonly heroImage = '/img/banner/banner-img4.webp';
-    readonly pageSubtitle = AUFSTELLUNG_CONFIG.PAGE_SUBTITLE;
-    readonly sections: AufstellungSections = AUFSTELLUNG_CONFIG.SECTIONS;
-    readonly loadingMessages: AufstellungLoadingMessages = AUFSTELLUNG_CONFIG.LOADING_MESSAGES;
+    readonly pageSubtitle = 'Mitglieder und Struktur des Tactical Training Teams';
+    readonly sections: AufstellungSections = { ROSTER: { TITLE: 'Personalaufstellung', SUBTITLE: 'Unsere Mitglieder' } };
+    readonly loadingMessages: AufstellungLoadingMessages = {
+        LOADING: 'Mitgliederdaten werden geladen...',
+        ERROR_TITLE: 'Fehler',
+        RETRY_TEXT: 'Erneut versuchen',
+        RETRY_ARIA: 'Mitgliederdaten erneut laden',
+    };
+    readonly rankInfo = RANK_INFO;
+    readonly rankOrder = RANK_ORDER;
 
     readonly isLoading = signal(false);
     readonly loadingError = signal<string | null>(null);
@@ -74,53 +53,6 @@ export class AufstellungComponent implements OnInit {
     ngOnInit(): void {
         this.loadUsers();
     }
-
-    readonly rankInfo: RankInfoMap = {
-        offizier: {
-            name: 'Offizier',
-            shortName: 'Off.',
-            icon: `${AUFSTELLUNG_CONFIG.ASSETS.RANKS.BASE_PATH}${AUFSTELLUNG_CONFIG.ASSETS.RANKS.OFFIZIER}`,
-            color: 'text-yellow-400',
-            priority: 1,
-        },
-        unteroffizier: {
-            name: 'Unteroffizier',
-            shortName: 'Uffz.',
-            icon: `${AUFSTELLUNG_CONFIG.ASSETS.RANKS.BASE_PATH}${AUFSTELLUNG_CONFIG.ASSETS.RANKS.UNTEROFFIZIER}`,
-            color: 'text-gray-400',
-            priority: 2,
-        },
-        veteran: {
-            name: 'Veteran',
-            shortName: 'Vet.',
-            icon: `${AUFSTELLUNG_CONFIG.ASSETS.RANKS.BASE_PATH}${AUFSTELLUNG_CONFIG.ASSETS.RANKS.VETERAN}`,
-            color: 'text-green-400',
-            priority: 3,
-        },
-        soldat: {
-            name: 'Soldat',
-            shortName: 'Sdt.',
-            icon: `${AUFSTELLUNG_CONFIG.ASSETS.RANKS.BASE_PATH}${AUFSTELLUNG_CONFIG.ASSETS.RANKS.SOLDAT}`,
-            color: 'text-blue-600',
-            priority: 4,
-        },
-        rekrut: {
-            name: 'Rekrut',
-            shortName: 'Rekr.',
-            icon: `${AUFSTELLUNG_CONFIG.ASSETS.RANKS.BASE_PATH}${AUFSTELLUNG_CONFIG.ASSETS.RANKS.REKRUT}`,
-            color: 'text-blue-300',
-            priority: 5,
-        },
-        gast: {
-            name: 'Gast',
-            shortName: 'Gast',
-            icon: `${AUFSTELLUNG_CONFIG.ASSETS.RANKS.BASE_PATH}${AUFSTELLUNG_CONFIG.ASSETS.RANKS.GAST}`,
-            color: 'text-gray-300',
-            priority: 6,
-        },
-    } as const;
-
-    readonly rankOrder = RANK_ORDER;
 
     readonly users = signal<User[]>([]);
 
@@ -148,26 +80,10 @@ export class AufstellungComponent implements OnInit {
     });
 
     /** Roster grouping honors the filter */
-    readonly usersByRank = computed<UsersByRank>(() => {
-        const byRank = this.createEmptyRankRecord<User[]>(() => []);
-        for (const user of this.filteredUsers()) {
-            byRank[user.rank].push(user);
-        }
-        for (const rank of this.rankOrder) {
-            byRank[rank].sort((a, b) => a.name.localeCompare(b.name));
-        }
-        return byRank;
+    readonly usersByRank = computed(() => {
+        const users = [...this.filteredUsers()].sort((a, b) => a.name.localeCompare(b.name));
+        return Object.fromEntries(RANK_ORDER.map((rank) => [rank, users.filter((user) => user.rank === rank)])) as UsersByRank;
     });
-
-    private createEmptyRankRecord<T>(factory: () => T): Record<RankType, T> {
-        return this.rankOrder.reduce(
-            (acc, rank) => {
-                acc[rank] = factory();
-                return acc;
-            },
-            {} as Record<RankType, T>
-        );
-    }
 
     retryLoading(): void {
         this.loadUsers();
