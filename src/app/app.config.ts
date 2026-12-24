@@ -7,7 +7,6 @@ import { SeoTitleStrategy } from './core/strategies/seo-title.strategy';
 import { provideOptimus } from '@openng/optimus-ui/config';
 import { tttOptimusTheme } from './themes.config';
 import { browserOnlyInterceptor } from './core/interceptors/browser-only.interceptor';
-import { securityInterceptor } from './core/interceptors/security.interceptor';
 import { provideMatomo, withRouter } from 'ngx-matomo-client';
 import { environment } from '../environments/environment';
 
@@ -19,7 +18,7 @@ export const appConfig: ApplicationConfig = {
         provideOptimus({
             theme: tttOptimusTheme,
         }),
-        provideHttpClient(withInterceptors([browserOnlyInterceptor, securityInterceptor])),
+        provideHttpClient(withInterceptors([browserOnlyInterceptor])),
         provideMatomo(
             { trackerUrl: environment.matomoUrl, siteId: environment.matomoSiteId, disabled: !environment.production },
             withRouter()
