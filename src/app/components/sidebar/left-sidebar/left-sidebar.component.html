@@ -17,41 +17,38 @@
                                 [href]="ev.url"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="ttt-content-card ttt-card-interactive group relative block h-full px-3 py-2 hover:z-10 focus:outline-none focus-visible:z-10 lg:p-3"
-                                [attr.aria-describedby]="'evt-' + ev.id"
+                                class="ttt-content-card ttt-card-interactive focus-visible:outline-tttRed-300 block h-full px-3 py-2 focus-visible:outline-2 lg:p-3"
+                                [pTooltip]="details"
+                                (focus)="showOnKeyboardFocus($event, $index)"
+                                (blur)="hideTooltip($index)"
+                                tooltipPosition="bottom"
+                                tooltipStyleClass="max-w-xs!"
                             >
-                                <div class="truncate">
-                                    <div class="text-tttWhite truncate text-sm font-bold lg:text-base" [attr.title]="ev.name">
-                                        {{ ev.name }}
+                                <div class="text-tttWhite truncate text-sm font-bold lg:text-base">{{ ev.name }}</div>
+                                @if (ev.tags.length > 0) {
+                                    <span class="sr-only lg:hidden">{{ ev.tags.join(", ") }}</span>
+                                    <div class="my-1 hidden flex-wrap gap-1 lg:flex">
+                                        @for (tag of ev.tags; track $index) {
+                                            <p-tag [value]="tag" />
+                                        }
                                     </div>
-                                    @if (ev.tags.length > 0) {
-                                        <div class="my-1 hidden flex-wrap gap-1 lg:flex">
-                                            @for (tag of ev.tags; track $index) {
-                                                <p-tag [value]="tag" />
-                                            }
-                                        </div>
-                                    }
-                                    <div class="text-tttGray-200 text-xs lg:text-sm">{{ start }}</div>
-                                </div>
-                                <div
-                                    role="tooltip"
-                                    [id]="'evt-' + ev.id"
-                                    class="ttt-content-card border-tttRed/50 text-tttWhite absolute top-full left-0 z-50 mt-2 hidden w-[min(20rem,90vw)] max-w-xs rounded-xl border p-4 whitespace-normal shadow-xl group-hover:block group-focus-visible:block"
-                                >
-                                    <div class="text-tttWhite text-base font-bold">{{ ev.name }}</div>
-                                    <div class="text-tttRed-200 mt-1 text-sm font-semibold">{{ start }}</div>
-                                    @if (ev.type) {
-                                        <p-tag class="mt-2" [value]="ev.type" />
-                                    }
-                                    @if (ev.tags.length > 0) {
-                                        <div class="mt-2 flex flex-wrap gap-1 lg:hidden">
-                                            @for (tag of ev.tags; track $index) {
-                                                <p-tag [value]="tag" />
-                                            }
-                                        </div>
-                                    }
-                                </div>
+                                }
+                                <div class="text-tttGray-200 text-xs lg:text-sm">{{ start }}</div>
                             </a>
+                            <ng-template #details>
+                                <div class="text-base font-bold">{{ ev.name }}</div>
+                                <div class="text-tttRed-200 mt-1 text-sm font-semibold">{{ start }}</div>
+                                @if (ev.type) {
+                                    <p-tag class="mt-2" [value]="ev.type" />
+                                }
+                                @if (ev.tags.length > 0) {
+                                    <div class="mt-2 flex flex-wrap gap-1 lg:hidden">
+                                        @for (tag of ev.tags; track $index) {
+                                            <p-tag [value]="tag" />
+                                        }
+                                    </div>
+                                }
+                            </ng-template>
                         </div>
                     } @empty {
                         <div class="text-tttGray-200 text-sm">Keine anstehenden Events</div>

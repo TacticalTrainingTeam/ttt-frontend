@@ -63,7 +63,9 @@ describe('LeftSidebarComponent', () => {
         expect(link).toBeTruthy();
         expect(visibleText(link)).toContain('Operation Hill Jumper');
         expect(visibleText(link)).toContain('10.12.2026 • 19:30');
-        const tags = Array.from(link?.querySelectorAll('[role="tooltip"] p-tag') ?? [], (tag) => tag.textContent?.trim());
+
+        link?.dispatchEvent(new MouseEvent('mouseenter'));
+        const tags = Array.from(document.body.querySelectorAll('[role="tooltip"] p-tag'), (tag) => tag.textContent?.trim());
         expect(tags).toEqual(['Arma 3 - Coop', 'Lite']);
     });
 
