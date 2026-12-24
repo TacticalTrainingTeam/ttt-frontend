@@ -111,7 +111,9 @@
                 }
 
                 <ng-container *ngTemplateOutlet="roleList; context: { title: 'Abteilungen', entries: user.abteilungen }" />
-                <ng-container *ngTemplateOutlet="roleList; context: { title: 'Tätigkeiten', entries: user.taetigkeiten }" />
+                <ng-container
+                    *ngTemplateOutlet="roleList; context: { title: 'Tätigkeiten', entries: user.taetigkeiten, listClass: 'sm:grid-cols-2' }"
+                />
 
                 @if (meritItems().length > 0) {
                     <div>
@@ -156,11 +158,11 @@
 </ng-template>
 
 <!-- Departments or activities beside the uniform -->
-<ng-template #roleList let-title="title" let-entries="entries">
+<ng-template #roleList let-title="title" let-entries="entries" let-listClass="listClass">
     @if (entries.length > 0) {
         <div>
             <h5 class="text-tttWhite mb-2 text-sm font-semibold">{{ title }}</h5>
-            <ul class="space-y-2">
+            <ul class="grid gap-2" [class]="listClass">
                 @for (entry of entries; track entry.id) {
                     <ng-container
                         *ngTemplateOutlet="detailEntry; context: { image: entry.icon, title: entry.name, detail: entry.description }"

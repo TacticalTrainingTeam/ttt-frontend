@@ -63,8 +63,8 @@ describe('LeftSidebarComponent', () => {
         expect(link).toBeTruthy();
         expect(visibleText(link)).toContain('Operation Hill Jumper');
         expect(visibleText(link)).toContain('10.12.2026 • 19:30');
-        const tags = Array.from(link?.querySelectorAll('p-tag') ?? [], (tag) => tag.textContent?.trim());
-        expect(tags).toEqual(['Lite', 'Arma 3 - Coop']);
+        const tags = Array.from(link?.querySelectorAll('[role="tooltip"] p-tag') ?? [], (tag) => tag.textContent?.trim());
+        expect(tags).toEqual(['Arma 3 - Coop', 'Lite']);
     });
 
     it('should not claim there are no events while they are still loading', () => {

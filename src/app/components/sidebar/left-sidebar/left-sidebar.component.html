@@ -1,6 +1,6 @@
 <nav class="bg-tttGray-900 border-tttGray-800 relative z-10 border-r lg:w-64">
-    <div class="px-6 py-3 md:py-6">
-        <div class="hidden md:block">
+    <div class="px-6 py-3 lg:py-6">
+        <div class="hidden lg:block">
             <ttt-section-header
                 title="Nächste Events"
                 containerClass="mb-4"
@@ -8,30 +8,30 @@
             ></ttt-section-header>
         </div>
         <div class="space-y-3">
-            <div class="flex flex-row gap-2 overflow-x-auto md:flex-col md:gap-0 md:overflow-visible">
+            <div class="flex flex-row gap-2 overflow-x-auto lg:flex-col lg:gap-0 lg:overflow-visible">
                 @if (events$ | async; as events) {
                     @for (ev of events; track ev.id) {
                         @let start = ev.startsAt | date: "dd.MM.yyyy • HH:mm";
-                        <div class="max-w-[14rem] min-w-[12rem] shrink-0 md:mb-2 md:max-w-none md:min-w-0 md:shrink">
+                        <div class="max-w-[14rem] min-w-[12rem] shrink-0 lg:mb-2 lg:max-w-none lg:min-w-0 lg:shrink">
                             <a
                                 [href]="ev.url"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="ttt-content-card ttt-card-interactive group relative block h-full px-3 py-2 hover:z-10 focus:outline-none focus-visible:z-10 md:p-3"
+                                class="ttt-content-card ttt-card-interactive group relative block h-full px-3 py-2 hover:z-10 focus:outline-none focus-visible:z-10 lg:p-3"
                                 [attr.aria-describedby]="'evt-' + ev.id"
                             >
                                 <div class="truncate">
-                                    <div class="text-tttWhite truncate text-sm font-bold md:text-base" [attr.title]="ev.name">
+                                    <div class="text-tttWhite truncate text-sm font-bold lg:text-base" [attr.title]="ev.name">
                                         {{ ev.name }}
                                     </div>
                                     @if (ev.tags.length > 0) {
-                                        <div class="my-1 flex flex-wrap gap-1">
+                                        <div class="my-1 hidden flex-wrap gap-1 lg:flex">
                                             @for (tag of ev.tags; track $index) {
                                                 <p-tag [value]="tag" />
                                             }
                                         </div>
                                     }
-                                    <div class="text-tttGray-200 text-xs md:text-sm">{{ start }}</div>
+                                    <div class="text-tttGray-200 text-xs lg:text-sm">{{ start }}</div>
                                 </div>
                                 <div
                                     role="tooltip"
@@ -42,6 +42,13 @@
                                     <div class="text-tttRed-200 mt-1 text-sm font-semibold">{{ start }}</div>
                                     @if (ev.type) {
                                         <p-tag class="mt-2" [value]="ev.type" />
+                                    }
+                                    @if (ev.tags.length > 0) {
+                                        <div class="mt-2 flex flex-wrap gap-1 lg:hidden">
+                                            @for (tag of ev.tags; track $index) {
+                                                <p-tag [value]="tag" />
+                                            }
+                                        </div>
                                     }
                                 </div>
                             </a>
