@@ -38,9 +38,5 @@ export class DatenschutzComponent {
             url: 'https://bunny.net/privacy/',
             label: 'https://bunny.net/privacy/',
         },
-        twitch: {
-            url: 'https://www.twitch.tv/p/de-de/legal/privacy-notice/',
-            label: 'https://www.twitch.tv/p/de-de/legal/privacy-notice/',
-        },
     } as const;
 }
