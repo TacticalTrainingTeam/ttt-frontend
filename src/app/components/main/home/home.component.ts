@@ -91,19 +91,19 @@ export class HomeComponent {
         },
         {
             id: 'luftstreitkraefte',
-            name: 'Luftstreitkräfte',
+            name: 'Luftstreit\u00ADkräfte',
             icon: '/img/truppengattungen/icon-luftstreitkraefte.webp',
             description: 'Transport, Aufklärung und Luftnahunterstützung.',
         },
         {
             id: 'kampfunterstuetzung',
-            name: 'Kampfunterstützungskräfte',
+            name: 'Kampf\u00ADunterstützungs\u00ADkräfte',
             icon: '/img/truppengattungen/icon-kampfunterstuetzungskraefte.webp',
             description: 'Artillerie, Mörser, Pioniere und JTAC.',
         },
         {
             id: 'nachschubkraefte',
-            name: 'Nachschubkräfte',
+            name: 'Nachschub\u00ADkräfte',
             icon: '/img/truppengattungen/icon-nachschubkraefte.webp',
             description: 'Logistik und Sanitätsdienst.',
         },
