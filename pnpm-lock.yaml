@@ -91,8 +91,8 @@ importers:
         specifier: 31.3.0
         version: 31.3.0
       ng-openapi-gen:
-        specifier: 1.1.0
-        version: 1.1.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@types/json-schema@7.0.15)(rxjs@7.8.2)
+        specifier: 1.1.1
+        version: 1.1.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@types/json-schema@7.0.15)(rxjs@7.8.2)
       postcss:
         specifier: 8.5.35
         version: 8.5.35
@@ -2477,8 +2477,8 @@ packages:
   neo-async@2.6.2:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
 
-  ng-openapi-gen@1.1.0:
-    resolution: {integrity: sha512-18Nujl6hPuacDfDJlw+II++w9IRrG6aHP90GLzuZOv9yB03yyoC2Dgd8Z5sXqVDRvgQxeWPwdXpsGvxyqhJDfA==}
+  ng-openapi-gen@1.1.1:
+    resolution: {integrity: sha512-HM9Zdb74Mkc1W1VqC1sAGZyYT7E9JDNEt8Pa+FR/k23tpmF0itmFjkpK2rmW3TbHcF+/AA55tKsnkQYIVAlT0A==}
     hasBin: true
     peerDependencies:
       '@angular/core': '>=16.0.0'
@@ -5305,7 +5305,7 @@ snapshots:
 
   neo-async@2.6.2: {}
 
-  ng-openapi-gen@1.1.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@types/json-schema@7.0.15)(rxjs@7.8.2):
+  ng-openapi-gen@1.1.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@types/json-schema@7.0.15)(rxjs@7.8.2):
     dependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       '@apidevtools/json-schema-ref-parser': 14.2.1(@types/json-schema@7.0.15)
