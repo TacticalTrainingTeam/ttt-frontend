@@ -13,7 +13,7 @@
                         <i class="pi pi-graduation-cap text-lg"></i>
                     </div>
                     <div class="min-w-0">
-                        <h3 class="ttt-card-title">Einsteiger Event - Für Jeden</h3>
+                        <h3 class="ttt-card-title">Einsteiger-Event - Für jeden</h3>
                         <p class="text-tttGray-200 text-base">Der Standard-Weg ins TTT</p>
                     </div>
                 </div>
@@ -27,7 +27,7 @@
                     Ohne Teilnahme an einem Einsteiger-Event kannst du nicht an den normalen TTT-Events teilnehmen.
                 </div>
 
-                <div class="mb-6 grow space-y-2">
+                <div class="space-y-2">
                     <div class="flex items-start gap-2">
                         <i class="pi pi-check text-tttRed-300 mt-1 text-xs"></i>
                         <span class="text-tttGray-200 text-base">Für alle Erfahrungsstufen geeignet</span>
@@ -40,22 +40,7 @@
                         <i class="pi pi-check text-tttRed-300 mt-1 text-xs"></i>
                         <span class="text-tttGray-200 text-base">Voraussetzung für normale Events</span>
                     </div>
-                    <div class="flex items-start gap-2">
-                        <i class="pi pi-check text-tttRed-300 mt-1 text-xs"></i>
-                        <span class="text-tttGray-200 text-base">Regelmäßige Termine verfügbar</span>
-                    </div>
                 </div>
-
-                <a
-                    pButton
-                    severity="secondary"
-                    [href]="eventsUrl()"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ttt-btn-secondary mt-auto w-full text-center"
-                >
-                    Nächstes Einsteiger-Event finden
-                </a>
             </div>
 
             <div class="ttt-content-card flex flex-col">
@@ -71,14 +56,11 @@
 
                 <p class="text-tttGray-200 mb-4 text-base leading-relaxed">
                     Du hast bereits Erfahrung im taktischen Spielen von Arma 3 oder Arma Reforger und verstehst den Begriff MilSim. Du
-                    beherrschst Mods wie ACE & ACRE2 (Arma 3) und kennst dich mit taktischen Bewegungen und Angriffsmanövern aus?
+                    beherrschst Mods wie ACE & ACRE2 (Arma 3) und kennst dich mit taktischen Bewegungen und Angriffsmanövern aus? Dann ist
+                    der Fast Path für dich.
                 </p>
 
-                <div class="text-tttGray-200 mb-4 text-base leading-relaxed">
-                    Dann vereinbare einen Termin für einen Fast-Path mit unserer Personal-Abteilung (&#64;Personal) im Discord.
-                </div>
-
-                <div class="mb-6 grow space-y-2">
+                <div class="space-y-2">
                     <div class="flex items-start gap-2">
                         <i class="pi pi-check text-tttRed-300 mt-1 text-xs"></i>
                         <span class="text-tttGray-200 text-base">Erfahrung in Arma 3 (ACE & ACRE2) oder Arma Reforger</span>
@@ -91,30 +73,20 @@
                         <i class="pi pi-check text-tttRed-300 mt-1 text-xs"></i>
                         <span class="text-tttGray-200 text-base">MilSim-Erfahrung vorhanden</span>
                     </div>
-                    <div class="flex items-start gap-2">
-                        <i class="pi pi-check text-tttRed-300 mt-1 text-xs"></i>
-                        <span class="text-tttGray-200 text-base">Termin mit Personal-Abteilung</span>
-                    </div>
                 </div>
-
-                <a
-                    pButton
-                    [href]="discordUrl()"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ttt-btn-primary mt-auto w-full text-center"
-                >
-                    Personal-Abteilung kontaktieren
-                </a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Das nächste Einsteiger Event finden -->
+<!-- Das nächste Einsteiger-Event finden -->
 <section class="bg-tttRed py-16">
     <div class="ttt-hero-container ttt-text-center">
-        <h2 class="ttt-section-title mb-4">Das nächste Einsteiger Event finden</h2>
+        <h2 class="ttt-section-title mb-4">Das nächste Einsteiger-Event finden</h2>
+        <p class="text-tttWhite mx-auto mb-6 max-w-2xl text-base leading-relaxed">
+            Ob Einsteiger-Event oder Fast Path: Schau in den Eventkalender und melde dich dort an oder schreib im Discord einen Personaler
+            (&#64;Personal) an, gern auch beides. Im Kalender ist nicht immer ein Termin eingetragen.
+        </p>
         <ol class="mb-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
             @for (step of entrySteps; track step; let last = $last) {
                 <li class="flex items-center gap-3">
@@ -135,16 +107,16 @@
         </ol>
 
         <div class="mb-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a pButton [href]="eventsUrl()" target="_blank" rel="noopener noreferrer" class="ttt-btn-light ttt-btn-lg">
-                Jetzt nachschauen
+            <a pButton [href]="discordUrl()" target="_blank" rel="noopener noreferrer" class="ttt-btn-light ttt-btn-lg">
+                Discord beitreten
             </a>
 
-            <a pButton [outlined]="true" [href]="discordUrl()" target="_blank" rel="noopener noreferrer" class="ttt-btn-outline ttt-btn-lg">
-                Discord beitreten
+            <a pButton [outlined]="true" [href]="eventsUrl()" target="_blank" rel="noopener noreferrer" class="ttt-btn-outline ttt-btn-lg">
+                Zum Eventkalender
             </a>
         </div>
 
-        <div class="text-tttWhite mb-8 flex flex-wrap items-center justify-center gap-6">
+        <div class="text-tttWhite flex flex-wrap items-center justify-center gap-6">
             <div class="ttt-text-center">
                 <div class="ttt-stat-value">{{ userCount() ?? statPlaceholder }}</div>
                 <div class="text-tttRed-200 text-base">Aktive Mitglieder</div>

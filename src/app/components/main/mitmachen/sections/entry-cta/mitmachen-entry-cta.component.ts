@@ -16,7 +16,7 @@ export class MitmachenEntryCtaComponent {
     eventsUrl = input.required<string>();
     discordUrl = input.required<string>();
 
-    readonly entrySteps = ['Discord beitreten', 'Setup einrichten', 'Einsteiger-Event', "Los geht's"];
+    readonly entrySteps = ['Discord beitreten', 'Setup einrichten', 'Termin finden', 'Einsteiger-Event', "Los geht's"];
     readonly communityStats = TTT_COMMUNITY_STATS;
     readonly statPlaceholder = TTT_STAT_PLACEHOLDER;
     readonly userCount = toSignal(inject(UserService).getUserCount(), { initialValue: null });
