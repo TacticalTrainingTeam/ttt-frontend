@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ButtonDirective } from '@openng/optimus-ui/button';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
 import { ExternalLinkTileComponent } from '../../../../../shared/components/external-link-tile/external-link-tile.component';
+import { TTT_LINKS } from '../../../../../shared/constants/external-links';
 
 @Component({
     selector: 'ttt-medien-corporate-cta',
@@ -13,4 +14,5 @@ import { ExternalLinkTileComponent } from '../../../../../shared/components/exte
 })
 export class MedienCorporateCtaComponent {
     wikiUrl = input.required<string>();
+    readonly discordUrl = TTT_LINKS.discord;
 }

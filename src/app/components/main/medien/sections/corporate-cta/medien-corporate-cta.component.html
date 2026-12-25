@@ -23,6 +23,19 @@
             Folge uns auf deinen bevorzugten Plattformen und bleibe über unsere Aktivitäten, Events und neue Inhalte auf dem Laufenden. Jede
             Interaktion hilft uns dabei, die TTT-Community zu vergrößern!
         </p>
-        <a pButton routerLink="/mitmachen" class="ttt-btn-primary px-6 py-3 text-lg"> Jetzt mitmachen </a>
+        <div class="flex flex-col justify-center gap-3 sm:flex-row">
+            <a pButton routerLink="/mitmachen" class="ttt-btn-primary ttt-btn-lg"> Jetzt mitmachen </a>
+
+            <a
+                pButton
+                severity="secondary"
+                [href]="discordUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ttt-btn-secondary ttt-btn-lg"
+            >
+                Discord beitreten
+            </a>
+        </div>
     </div>
 </div>
