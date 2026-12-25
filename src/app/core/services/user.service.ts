@@ -85,7 +85,8 @@ function toUser(user: ApiUser): User | null {
         campaignRibbons: badges.filter((badge) => badge.type === 'CAMPAIGN').map(toAward),
         abteilungen: roles
             .filter((role) => role.type === 'DEPARTMENT')
-            .map((role) => toRoleEntry(role, DEPARTMENT_PLAQUE_PATH, DEPARTMENT_PLAQUES)),
+            .map((role) => toRoleEntry(role, DEPARTMENT_PLAQUE_PATH, DEPARTMENT_PLAQUES))
+            .sort((a, b) => a.name.localeCompare(b.name)),
         taetigkeiten: Object.keys(ACTIVITY_BADGES)
             .flatMap((code) => roles.filter((role) => role.code === code))
             .map((role) => toRoleEntry(role, ACTIVITY_BADGE_PATH, ACTIVITY_BADGES)),

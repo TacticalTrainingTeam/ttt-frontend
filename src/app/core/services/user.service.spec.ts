@@ -78,6 +78,16 @@ describe('UserService', () => {
         expect(alpha.abteilungen[0].icon).toBe('/img/departments/ttt-abt-technik-plakette.svg');
     });
 
+    it('should list the departments alphabetically, whatever order the backend sends', async () => {
+        const department = (name: string) => ({ id: name, code: name, type: 'DEPARTMENT', name });
+        const users = firstValueFrom(service.getUsers());
+        httpMock.expectOne('/api/v1/users').flush([{ ...apiUsers[0], roles: ['Technik', 'Ausbildung', 'Personal'].map(department) }]);
+
+        const [alpha] = await users;
+
+        expect(alpha.abteilungen.map((abteilung) => abteilung.name)).toEqual(['Ausbildung', 'Personal', 'Technik']);
+    });
+
     it('should take the function roles with an activity badge in wearing order', async () => {
         const [alpha] = await loadUsers();
 
