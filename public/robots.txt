@@ -1,4 +1,6 @@
 User-agent: *
+Disallow: /aufstellung
+Disallow: /api/v1/users
 Allow: /
 
 Sitemap: https://tacticalteam.de/sitemap.xml
