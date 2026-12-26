@@ -56,11 +56,6 @@ export class AufstellungRosterComponent {
         effect(() => this.selectedUser.set(this.deepLinkedUser()));
     }
 
-    userCountLabel(rank: RankType, count: number): string {
-        const [one, many] = rank === 'gast' ? ['Gast', 'Gäste'] : ['Mitglied', 'Mitglieder'];
-        return `${count} ${count === 1 ? one : many}`;
-    }
-
     /** Medals and merit ribbons of the selected user */
     readonly meritItems = computed<RibbonItem[]>(() =>
         (this.selectedUser()?.medals ?? []).map((medal) => toRibbonItem(medal, medal.isRibbon !== false))
