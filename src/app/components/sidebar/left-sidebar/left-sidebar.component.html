@@ -21,8 +21,8 @@
                                 [pTooltip]="details"
                                 (focus)="showOnKeyboardFocus($event, $index)"
                                 (blur)="hideTooltip($index)"
-                                tooltipPosition="bottom"
-                                tooltipStyleClass="min-w-56! max-w-xs! lg:min-w-52!"
+                                tooltipPosition="right"
+                                tooltipStyleClass="min-w-56! max-w-60! lg:min-w-52! lg:max-w-xs!"
                             >
                                 <div class="text-tttWhite truncate text-sm font-bold lg:text-base">{{ ev.name }}</div>
                                 @if (ev.tags.length > 0) {
