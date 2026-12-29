@@ -2,7 +2,7 @@
     <div class="flex min-h-96 items-center justify-center">
         <div class="text-center">
             <p-progress-spinner styleClass="mb-4" strokeWidth="6" [style]="{ width: '3rem', height: '3rem' }" />
-            <p class="text-tttWhite/70">{{ loadingMessages().LOADING }}</p>
+            <p class="text-tttWhite/70">Mitgliederdaten werden geladen …</p>
         </div>
     </div>
 }
@@ -10,11 +10,11 @@
 @if (loadingError() && !isLoading()) {
     <div class="flex min-h-96 items-center justify-center">
         <div class="text-center">
-            <h2 class="text-tttWhite mb-4 text-xl font-bold">{{ loadingMessages().ERROR_TITLE }}</h2>
+            <h2 class="text-tttWhite mb-4 text-xl font-bold">Fehler</h2>
             <p-message severity="error" icon="pi pi-exclamation-triangle" styleClass="mb-4">{{ loadingError() }}</p-message>
             <div>
-                <button pButton type="button" (click)="onRetry()" class="ttt-btn-primary" [attr.aria-label]="loadingMessages().RETRY_ARIA">
-                    <span>{{ loadingMessages().RETRY_TEXT }}</span>
+                <button pButton type="button" (click)="retry.emit()" class="ttt-btn-primary" aria-label="Mitgliederdaten erneut laden">
+                    <span>Erneut versuchen</span>
                 </button>
             </div>
         </div>

@@ -3,20 +3,11 @@
     <ttt-aufstellung-loading-state
         [isLoading]="isLoading()"
         [loadingError]="loadingError()"
-        [loadingMessages]="loadingMessages"
         (retry)="retryLoading()"
     ></ttt-aufstellung-loading-state>
 
     @if (!isLoading() && !loadingError()) {
-        <ttt-aufstellung-roster
-            [usersByRank]="usersByRank()"
-            [rankOrder]="rankOrder"
-            [rankInfo]="rankInfo"
-            [title]="sections.ROSTER.TITLE"
-            [subtitle]="sections.ROSTER.SUBTITLE"
-            [deepLinkedUser]="deepLinkedUser()"
-            (userOpened)="onUserOpened($event)"
-        >
+        <ttt-aufstellung-roster [usersByRank]="usersByRank()" [deepLinkedUser]="deepLinkedUser()" (userOpened)="onUserOpened($event)">
             <p-select
                 rosterFilter
                 [options]="filterGroups()"

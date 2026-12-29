@@ -1,59 +1,62 @@
 <div>
-    <ttt-section-header [title]="title()" [subtitle]="subtitle()"></ttt-section-header>
+    <ttt-section-header title="Personalaufstellung" subtitle="Unsere Mitglieder"></ttt-section-header>
 
     <div class="mb-6 flex justify-end">
         <ng-content select="[rosterFilter]"></ng-content>
     </div>
 
     <div class="space-y-8">
-        @for (rank of rankOrder(); track rank) {
-            <div [class.hidden]="usersByRank()[rank].length === 0">
-                <div class="mb-3 flex items-center gap-3 sm:gap-4">
-                    <img [src]="getRankInfo(rank).icon" alt="" class="h-6 w-6 shrink-0 object-contain" loading="lazy" />
-                    <h3 [id]="'rang-' + rank" class="text-tttWhite text-xl font-bold whitespace-nowrap">
-                        {{ getRankInfo(rank).name }}
-                    </h3>
-                    <div class="bg-tttRed/30 h-px flex-1"></div>
-                    <span class="text-tttWhite/70 text-base font-medium whitespace-nowrap">{{ usersByRank()[rank].length }}</span>
-                </div>
+        @for (rank of rankOrder; track rank) {
+            @let users = usersByRank()[rank];
+            @if (users.length > 0) {
+                <div>
+                    <div class="mb-3 flex items-center gap-3 sm:gap-4">
+                        <img [src]="rankInfo[rank].icon" alt="" class="h-6 w-6 shrink-0 object-contain" loading="lazy" />
+                        <h3 [id]="'rang-' + rank" class="text-tttWhite text-xl font-bold whitespace-nowrap">
+                            {{ rankInfo[rank].name }}
+                        </h3>
+                        <div class="bg-tttRed/30 h-px flex-1"></div>
+                        <span class="text-tttWhite/70 text-base font-medium whitespace-nowrap">{{ users.length }}</span>
+                    </div>
 
-                <!-- 14rem fits the usual display names on one line beside the avatar -->
-                <ul class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-2" [attr.aria-labelledby]="'rang-' + rank">
-                    @for (user of usersByRank()[rank]; track user.id) {
-                        <li>
-                            <button
-                                type="button"
-                                class="ttt-content-tile ttt-card-interactive focus-visible:outline-tttRed-300 flex h-full w-full cursor-pointer items-center gap-3 px-2.5 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
-                                aria-haspopup="dialog"
-                                (click)="openUserDetails(user)"
-                            >
-                                <span class="h-8 w-8 shrink-0 text-sm">
-                                    <ng-container *ngTemplateOutlet="avatar; context: { $implicit: user }" />
-                                </span>
-                                <span class="min-w-0">
-                                    <span class="text-tttWhite block text-sm font-semibold break-words">{{ user.name }}</span>
-                                    @if (user.abteilungen.length > 0) {
-                                        <span class="mt-1 flex gap-1 empty:hidden">
-                                            @for (abteilung of user.abteilungen; track abteilung.id) {
-                                                @if (abteilung.icon) {
-                                                    <img
-                                                        [src]="abteilung.icon"
-                                                        [alt]="abteilung.name"
-                                                        [pTooltip]="abteilung.name"
-                                                        tooltipPosition="top"
-                                                        class="h-5 w-5 object-contain"
-                                                        loading="lazy"
-                                                    />
+                    <!-- 14rem fits the usual display names on one line beside the avatar -->
+                    <ul class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-2" [attr.aria-labelledby]="'rang-' + rank">
+                        @for (user of users; track user.id) {
+                            <li>
+                                <button
+                                    type="button"
+                                    class="ttt-content-tile ttt-card-interactive focus-visible:outline-tttRed-300 flex h-full w-full cursor-pointer items-center gap-3 px-2.5 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
+                                    aria-haspopup="dialog"
+                                    (click)="openUserDetails(user)"
+                                >
+                                    <span class="h-8 w-8 shrink-0 text-sm">
+                                        <ng-container *ngTemplateOutlet="avatar; context: { $implicit: user }" />
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="text-tttWhite block text-sm font-semibold break-words">{{ user.name }}</span>
+                                        @if (user.abteilungen.length > 0) {
+                                            <span class="mt-1 flex gap-1 empty:hidden">
+                                                @for (abteilung of user.abteilungen; track abteilung.id) {
+                                                    @if (abteilung.icon) {
+                                                        <img
+                                                            [src]="abteilung.icon"
+                                                            [alt]="abteilung.name"
+                                                            [pTooltip]="abteilung.name"
+                                                            tooltipPosition="top"
+                                                            class="h-5 w-5 object-contain"
+                                                            loading="lazy"
+                                                        />
+                                                    }
                                                 }
-                                            }
-                                        </span>
-                                    }
-                                </span>
-                            </button>
-                        </li>
-                    }
-                </ul>
-            </div>
+                                            </span>
+                                        }
+                                    </span>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
         }
     </div>
 </div>
@@ -79,7 +82,7 @@
                     <h4 class="text-tttWhite text-xl font-bold">{{ user.name }}</h4>
 
                     <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
-                        <span class="font-medium" [ngClass]="getRankInfo(user.rank).color">{{ getRankInfo(user.rank).name }}</span>
+                        <span class="font-medium" [class]="rankInfo[user.rank].color">{{ rankInfo[user.rank].name }}</span>
                         @if (user.memberSince) {
                             <span class="text-tttGray-400" aria-hidden="true">&middot;</span>
                             <span class="text-tttGray-200">Erster Beitritt am {{ getFormattedMemberSince(user.memberSince) }}</span>
@@ -98,7 +101,7 @@
                     [activities]="uniformActivities()"
                     [medal]="uniformMedal()"
                     [rank]="user.rank"
-                    [rankLabel]="getRankInfo(user.rank).name"
+                    [rankLabel]="rankInfo[user.rank].name"
                     [name]="user.name"
                 />
             </div>

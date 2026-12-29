@@ -1,9 +1,10 @@
-import { NgClass, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from '@angular/core';
 import { Dialog } from '@openng/optimus-ui/dialog';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
-import { Abteilung, Award, RankType, User } from '../../../../../shared/types/user.types';
-import { RankInfoMap, UsersByRank } from '../../../../../shared/types/aufstellung.types';
+import { Abteilung, Award, RANK_ORDER, User } from '../../../../../shared/types/user.types';
+import { UsersByRank } from '../../../../../shared/types/aufstellung.types';
+import { RANK_INFO } from '../../../../../shared/constants/rank-info';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
 import { AufstellungDienstanzugComponent, UniformBadge } from '../dienstanzug/aufstellung-dienstanzug.component';
 
@@ -32,29 +33,24 @@ function toUniformBadges(entries: Abteilung[]): UniformBadge[] {
 
 @Component({
     selector: 'ttt-aufstellung-roster',
-    imports: [NgClass, NgTemplateOutlet, Dialog, Tooltip, SectionHeaderComponent, AufstellungDienstanzugComponent],
+    imports: [NgTemplateOutlet, Dialog, Tooltip, SectionHeaderComponent, AufstellungDienstanzugComponent],
     templateUrl: './aufstellung-roster.component.html',
     styleUrl: './aufstellung-roster.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AufstellungRosterComponent {
     usersByRank = input.required<UsersByRank>();
-    rankOrder = input.required<readonly RankType[]>();
-    rankInfo = input.required<RankInfoMap>();
-    title = input.required<string>();
-    subtitle = input.required<string>();
     /** User to open on load, e.g. from a ?mitglied= deep link */
     deepLinkedUser = input<User | null>(null);
 
     /** Emits the user whose dialog is now open, or null once it closes; lets the parent sync the URL */
     readonly userOpened = output<User | null>();
 
-    /** User shown in the details dialog; null while the dialog is closed */
-    readonly selectedUser = signal<User | null>(null);
+    protected readonly rankOrder = RANK_ORDER;
+    protected readonly rankInfo = RANK_INFO;
 
-    constructor() {
-        effect(() => this.selectedUser.set(this.deepLinkedUser()));
-    }
+    /** User shown in the details dialog; follows the deep link, null while the dialog is closed */
+    readonly selectedUser = linkedSignal(() => this.deepLinkedUser());
 
     /** Medals and merit ribbons of the selected user */
     readonly meritItems = computed<RibbonItem[]>(() =>
@@ -67,9 +63,7 @@ export class AufstellungRosterComponent {
 
     /** Ribbon bar on the uniform: merits before campaigns; badges without an image are only listed */
     readonly rackRibbons = computed<UniformBadge[]>(() =>
-        [...this.meritItems(), ...this.campaignItems()]
-            .filter((item) => item.isRacked && item.image)
-            .map(({ id, image, label }) => ({ id, image, label }))
+        [...this.meritItems(), ...this.campaignItems()].filter((item) => item.isRacked && item.image)
     );
 
     /** Departments hang on the left pocket button; the uniform shows the first three */
@@ -94,10 +88,6 @@ export class AufstellungRosterComponent {
             this.selectedUser.set(null);
             this.userOpened.emit(null);
         }
-    }
-
-    getRankInfo(rank: RankType) {
-        return this.rankInfo()[rank];
     }
 
     getFormattedMemberSince(dateString: string): string {

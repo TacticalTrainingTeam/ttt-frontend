@@ -87,15 +87,6 @@ describe('AufstellungComponent', () => {
     it('should provide expected static configuration', () => {
         expect(component.pageTitle).toBe('Aufstellung');
         expect(component.pageSubtitle).toContain('Mitglieder');
-        expect(component.sections.ROSTER.TITLE).toBeTruthy();
-        expect(component.loadingMessages.LOADING).toBeTruthy();
-    });
-
-    it('should expose rank metadata for all ranks', () => {
-        expect(component.rankOrder).toHaveLength(6);
-        expect(component.rankInfo['offizier'].name).toBe('Offizier');
-        expect(component.rankInfo['rekrut'].priority).toBe(5);
-        expect(component.rankInfo['gast'].shortName).toBe('Gast');
     });
 
     it('should group the filter options into Abteilungen and Tätigkeiten of the loaded users', () => {

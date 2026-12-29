@@ -13,16 +13,21 @@ describe('AufstellungLoadingStateComponent', () => {
         fixture = TestBed.createComponent(AufstellungLoadingStateComponent);
         component = fixture.componentInstance;
         fixture.componentRef.setInput('isLoading', false);
-        fixture.componentRef.setInput('loadingMessages', {
-            LOADING: 'Loading...',
-            ERROR_TITLE: 'Error',
-            RETRY_TEXT: 'Retry',
-            RETRY_ARIA: 'Retry loading data',
-        });
         fixture.detectChanges();
     });
 
     it('should create', () => {
         expect(component).toBeTruthy();
+    });
+
+    it('should emit retry when the button of the error state is clicked', () => {
+        const retried = vi.fn();
+        component.retry.subscribe(retried);
+        fixture.componentRef.setInput('loadingError', 'Fehler beim Laden');
+        fixture.detectChanges();
+
+        fixture.nativeElement.querySelector('button').click();
+
+        expect(retried).toHaveBeenCalledTimes(1);
     });
 });

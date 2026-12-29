@@ -4,9 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Select } from '@openng/optimus-ui/select';
 import { PageLayoutComponent } from '../../../shared/components/page-layout/page-layout.component';
 import { Abteilung, RANK_ORDER, User } from '../../../shared/types/user.types';
-import { RANK_INFO } from '../../../shared/constants/rank-info';
 import { UserService } from '../../../core/services/user.service';
-import { AufstellungLoadingMessages, AufstellungSections, UsersByRank } from '../../../shared/types/aufstellung.types';
+import { UsersByRank } from '../../../shared/types/aufstellung.types';
 import { AufstellungLoadingStateComponent } from './sections/loading-state/aufstellung-loading-state.component';
 import { AufstellungRosterComponent } from './sections/roster/aufstellung-roster.component';
 
@@ -37,15 +36,6 @@ export class AufstellungComponent implements OnInit {
     readonly pageTitle = 'Aufstellung';
     readonly heroImage = '/img/banner/banner-img4.webp';
     readonly pageSubtitle = 'Mitglieder und Struktur des Tactical Training Teams';
-    readonly sections: AufstellungSections = { ROSTER: { TITLE: 'Personalaufstellung', SUBTITLE: 'Unsere Mitglieder' } };
-    readonly loadingMessages: AufstellungLoadingMessages = {
-        LOADING: 'Mitgliederdaten werden geladen …',
-        ERROR_TITLE: 'Fehler',
-        RETRY_TEXT: 'Erneut versuchen',
-        RETRY_ARIA: 'Mitgliederdaten erneut laden',
-    };
-    readonly rankInfo = RANK_INFO;
-    readonly rankOrder = RANK_ORDER;
 
     readonly isLoading = signal(false);
     readonly loadingError = signal<string | null>(null);

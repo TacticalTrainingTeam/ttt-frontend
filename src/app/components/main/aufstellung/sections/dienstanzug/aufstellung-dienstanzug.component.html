@@ -139,30 +139,20 @@
         @if (rankImage(); as rankSrc) {
             <!-- full-size overlay, already clipped to the jacket outline; hit areas below make it clickable -->
             <image [attr.href]="rankSrc" x="0" y="0" width="430" height="600" style="pointer-events: none" />
-            <rect
-                [attr.x]="shoulder.left.x"
-                [attr.y]="shoulder.left.y"
-                [attr.width]="shoulder.left.width"
-                [attr.height]="shoulder.left.height"
-                fill="none"
-                pointer-events="all"
-                class="cursor-pointer"
-                [tttActivable]="true"
-                [activableAriaLabel]="rankLabel()"
-                (activableActivate)="selectBadge('rank-left', rankLabel() ?? '', rankAnchor.left.x, rankAnchor.left.y)"
-            />
-            <rect
-                [attr.x]="shoulder.right.x"
-                [attr.y]="shoulder.right.y"
-                [attr.width]="shoulder.right.width"
-                [attr.height]="shoulder.right.height"
-                fill="none"
-                pointer-events="all"
-                class="cursor-pointer"
-                [tttActivable]="true"
-                [activableAriaLabel]="rankLabel()"
-                (activableActivate)="selectBadge('rank-right', rankLabel() ?? '', rankAnchor.right.x, rankAnchor.right.y)"
-            />
+            @for (shoulder of shoulders; track shoulder.id) {
+                <rect
+                    [attr.x]="shoulder.x"
+                    [attr.y]="shoulder.y"
+                    [attr.width]="shoulder.width"
+                    [attr.height]="shoulder.height"
+                    fill="none"
+                    pointer-events="all"
+                    class="cursor-pointer"
+                    [tttActivable]="true"
+                    [activableAriaLabel]="rankLabel()"
+                    (activableActivate)="selectBadge(shoulder.id, rankLabel() ?? '', shoulder.x + shoulder.width / 2, shoulder.y)"
+                />
+            }
         }
     </svg>
 

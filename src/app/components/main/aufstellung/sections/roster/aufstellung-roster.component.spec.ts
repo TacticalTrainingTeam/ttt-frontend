@@ -26,23 +26,11 @@ describe('AufstellungRosterComponent', () => {
 
         fixture = TestBed.createComponent(AufstellungRosterComponent);
         component = fixture.componentInstance;
-        fixture.componentRef.setInput('rankOrder', []);
-        fixture.componentRef.setInput('rankInfo', {
-            offizier: { name: 'Offizier', shortName: 'Off.', icon: '', color: 'text-yellow-400', priority: 1 },
-            unteroffizier: { name: 'Unteroffizier', shortName: 'Uffz.', icon: '', color: 'text-gray-400', priority: 2 },
-            veteran: { name: 'Veteran', shortName: 'Vet.', icon: '', color: 'text-green-400', priority: 3 },
-            soldat: { name: 'Soldat', shortName: 'Sdt.', icon: '', color: 'text-blue-600', priority: 4 },
-            rekrut: { name: 'Rekrut', shortName: 'Rekr.', icon: '', color: 'text-blue-300', priority: 5 },
-            gast: { name: 'Gast', shortName: 'Gast', icon: '', color: 'text-gray-300', priority: 6 },
-        });
         fixture.componentRef.setInput('usersByRank', { offizier: [], unteroffizier: [], veteran: [], soldat: [], rekrut: [], gast: [] });
-        fixture.componentRef.setInput('title', 'Personalaufstellung');
-        fixture.componentRef.setInput('subtitle', 'Unsere Mitglieder');
         fixture.detectChanges();
     });
 
     const renderSoldiers = (...soldiers: User[]): HTMLElement => {
-        fixture.componentRef.setInput('rankOrder', ['soldat']);
         fixture.componentRef.setInput('usersByRank', {
             offizier: [],
             unteroffizier: [],
@@ -84,6 +72,12 @@ describe('AufstellungRosterComponent', () => {
         const list = renderSoldiers(createUser()).querySelector('ul');
 
         expect(fixture.nativeElement.querySelector(`#${list?.getAttribute('aria-labelledby')}`)?.textContent?.trim()).toBe('Soldat');
+    });
+
+    it('should leave out ranks without users', () => {
+        const headings = [...renderSoldiers(createUser()).querySelectorAll('h3')];
+
+        expect(headings.map((heading) => heading.textContent?.trim())).toEqual(['Soldat']);
     });
 
     it('should open the details dialog when a user entry is clicked', () => {

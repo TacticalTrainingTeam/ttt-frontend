@@ -51,10 +51,10 @@ const HANGER = {
 /** Above the left pocket, the side without ribbons; the first badge takes the lower slot */
 const ACTIVITY = { x: 112.5, width: 56, height: 19.1, slotY: [152.2, 132] };
 /** The rank overlay covers the whole jacket, so only these hit areas make the shoulder boards clickable */
-const SHOULDER = {
-    left: { x: 55, y: 46, width: 70, height: 40 },
-    right: { x: 305, y: 46, width: 70, height: 40 },
-};
+const SHOULDERS = [
+    { id: 'rank-left', x: 55, y: 46, width: 70, height: 40 },
+    { id: 'rank-right', x: 305, y: 46, width: 70, height: 40 },
+];
 /** scaleX approximates the CSS perspective(107px) rotateY(22deg) */
 const CREST = { x: 374, y: 121, width: 47, height: 53.9, rotate: -4, scaleX: 0.927 };
 const MEDAL = { x: 277.4, y: 190, width: 50, height: 85.7 };
@@ -115,7 +115,7 @@ export class AufstellungDienstanzugComponent {
     protected readonly rack = RACK;
     protected readonly hangerGeometry = HANGER;
     protected readonly activityGeometry = ACTIVITY;
-    protected readonly shoulder = SHOULDER;
+    protected readonly shoulders = SHOULDERS;
     protected readonly crestGeometry = CREST;
     protected readonly medalGeometry = MEDAL;
     protected readonly nameFont = NAME_FONT;
@@ -186,10 +186,6 @@ export class AufstellungDienstanzugComponent {
     readonly rankImage = computed(() => (this.rank() ? `/img/ranks/ttt-schulterklappe-${this.rank()}.svg` : null));
 
     protected readonly medalAnchor = { x: MEDAL.x + MEDAL.width / 2, y: MEDAL.y + MEDAL.height / 2 };
-    protected readonly rankAnchor = {
-        left: { x: SHOULDER.left.x + SHOULDER.left.width / 2, y: SHOULDER.left.y },
-        right: { x: SHOULDER.right.x + SHOULDER.right.width / 2, y: SHOULDER.right.y },
-    };
 
     /** Clicking the same badge again hides its label */
     selectBadge(id: string, text: string, anchorX: number, anchorY: number): void {
