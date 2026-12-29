@@ -238,7 +238,7 @@ describe('AufstellungDienstanzugComponent name tag', () => {
         fixture.componentRef.setInput('medal', { id: 'moh', image: '/img/moh.svg', label: 'Medal of Honor' });
         await setName('Mustermann');
         const elements = [...fixture.nativeElement.querySelector('svg').children];
-        const flap = elements.findIndex((element) => element.querySelector('[fill="url(#tttFlap)"]'));
+        const flap = elements.findIndex((element) => element.getAttribute('href') === '/img/ttt-taschenklappe-rechts.svg');
         const name = elements.findIndex((element) => element.tagName === 'text');
 
         expect(flap).toBeGreaterThan(-1);

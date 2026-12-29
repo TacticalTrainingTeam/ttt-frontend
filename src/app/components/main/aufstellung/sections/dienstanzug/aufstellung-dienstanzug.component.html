@@ -6,11 +6,6 @@
                 <stop offset="0.42" stop-color="#e8eef0" />
                 <stop offset="1" stop-color="#8f989f" />
             </linearGradient>
-            <linearGradient id="tttFlap" x1="0" y1="0" x2="0.6" y2="1">
-                <stop offset="0" stop-color="#c4c9cf" />
-                <stop offset="0.55" stop-color="#b1b6bc" />
-                <stop offset="1" stop-color="#9ea3a9" />
-            </linearGradient>
             <radialGradient id="tttBtn" cx="0.34" cy="0.28" r="0.85">
                 <stop offset="0" stop-color="#ffffff" />
                 <stop offset="0.3" stop-color="#eef2f5" />
@@ -21,15 +16,6 @@
             <filter id="tttDrop" x="-40%" y="-40%" width="180%" height="180%">
                 <feDropShadow dx="0" dy="1.6" stdDeviation="1.1" flood-color="#121820" flood-opacity="0.75" />
             </filter>
-            <filter id="tttFlapDrop" x="-25%" y="-30%" width="150%" height="200%">
-                <feDropShadow dx="0.9" dy="2.4" stdDeviation="1.7" flood-color="#141719" flood-opacity="0.62" />
-            </filter>
-            <!-- same 3x3 weave as the jacket, so the redrawn flap does not look glued on -->
-            <pattern id="tttFlapWeave" width="3" height="3" patternUnits="userSpaceOnUse">
-                <rect width="3" height="3" fill="none" />
-                <path d="M0 0 L3 3" stroke="#ffffff" stroke-opacity="0.035" stroke-width="0.6" />
-                <path d="M3 0 L0 3" stroke="#000000" stroke-opacity="0.035" stroke-width="0.6" />
-            </pattern>
         </defs>
 
         <image href="/img/ttt-dienstanzug-brust.svg" x="0" y="14" width="430" height="290" />
@@ -77,32 +63,11 @@
                 (activableActivate)="selectBadge(medalBadge.id, medalBadge.label, medalAnchor.x, medalAnchor.y)"
             />
 
-            <!-- flap drawn again so the medal ribbon disappears underneath it -->
-            <g filter="url(#tttFlapDrop)">
-                <path [attr.d]="rightFlap.path" fill="url(#tttFlap)" stroke="#7c8187" stroke-width="0.8" />
-            </g>
-            <path [attr.d]="rightFlap.path" fill="url(#tttFlapWeave)" />
-            @for (seam of rightFlap.seams; track seam.d) {
-                <path
-                    [attr.d]="seam.d"
-                    fill="none"
-                    [attr.stroke]="seam.stroke"
-                    [attr.stroke-opacity]="seam.opacity"
-                    [attr.stroke-width]="seam.width"
-                />
-            }
-            <circle
-                [attr.cx]="rightFlap.button.x"
-                [attr.cy]="rightFlap.button.y"
-                [attr.r]="rightFlap.button.radius"
-                fill="url(#tttBtn)"
-                stroke="#5c646b"
-                stroke-width="0.35"
-                filter="url(#tttDrop)"
-            />
+            <!-- flap on top of the medal ribbon; a full-size overlay, so it must not catch the clicks on the badges -->
+            <image href="/img/ttt-taschenklappe-rechts.svg" x="0" y="0" width="430" height="600" style="pointer-events: none" />
         }
 
-        <!-- after the redrawn flap, which would cover it otherwise -->
+        <!-- after the flap, which would cover it otherwise -->
         @if (nameTag(); as tag) {
             <!-- full-size overlay above the ribbons and the medal, so it must not catch their clicks -->
             <image href="/img/ttt-namensschild.svg" x="0" y="0" width="430" height="600" style="pointer-events: none" />

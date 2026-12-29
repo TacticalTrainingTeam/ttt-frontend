@@ -61,25 +61,6 @@ const MEDAL = { x: 277.4, y: 190, width: 50, height: 85.7 };
 /** On the right pocket flap; a long name first gets smaller, then narrower, and is cut off last */
 const NAME_TAG = { x: 271.4, y: 176.1, width: 64, height: 9.6, textWidth: 58, fontSize: 7.6, minFontSize: 6, minScaleX: 0.84 };
 const NAME_FONT = { weight: 600, family: 'Rubik, sans-serif' };
-const RIGHT_FLAP = {
-    button: { x: 303.38, y: 192.4, radius: 6.3 },
-    path:
-        'M 265.68,174.87 H 341.08 A 4.5 4.5 0 0 1 345.58,179.37 V 191.87 ' +
-        'C 345.58,198.87 318.38,202.67 303.38,203.87 ' +
-        'C 288.38,202.67 261.18,198.87 261.18,191.87 V 179.37 ' +
-        'A 4.5 4.5 0 0 1 265.68,174.87 Z',
-    seams: [
-        { d: 'M 266.68,176.87 H 340.08', stroke: '#f2f6f9', opacity: 0.38, width: 0.9 },
-        { d: 'M 263.38,182.87 V 191.87', stroke: '#f2f6f9', opacity: 0.24, width: 0.9 },
-        { d: 'M 343.38,182.87 V 191.87', stroke: '#666b71', opacity: 0.36, width: 1 },
-        {
-            d: 'M 264.38,194.47 C 264.38,199.47 289.38,200.47 303.38,201.47 C 317.38,200.47 342.38,199.47 342.38,194.47',
-            stroke: '#eef2f6',
-            opacity: 0.28,
-            width: 0.9,
-        },
-    ],
-};
 
 /** measure returns the width at font size 1 */
 function fitName(name: string, measure: (text: string) => number): NameTag {
@@ -137,7 +118,6 @@ export class AufstellungDienstanzugComponent {
     protected readonly shoulder = SHOULDER;
     protected readonly crestGeometry = CREST;
     protected readonly medalGeometry = MEDAL;
-    protected readonly rightFlap = RIGHT_FLAP;
     protected readonly nameFont = NAME_FONT;
 
     constructor() {
