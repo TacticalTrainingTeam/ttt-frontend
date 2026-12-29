@@ -38,7 +38,7 @@ export class MedienComponent {
             url: this.socialLinks.youtube,
             description: 'Offizielle Videos, Mission-Highlights und Community-Content',
             displayUrl: 'youtube.com/@tacticalteamde',
-            ariaLabel: 'YouTube Kanal öffnen',
+            ariaLabel: 'YouTube-Kanal öffnen',
             iconClass: 'pi pi-youtube text-2xl text-red-400',
         },
         {
@@ -47,7 +47,7 @@ export class MedienComponent {
             url: this.socialLinks.twitch,
             description: 'Live-Streams, Events und Community-Interaktionen',
             displayUrl: 'twitch.tv/tacticaltrainingteam',
-            ariaLabel: 'Twitch Kanal öffnen',
+            ariaLabel: 'Twitch-Kanal öffnen',
             iconClass: 'pi pi-video text-2xl text-purple-400',
         },
     ];
@@ -98,7 +98,7 @@ export class MedienComponent {
             name: 'Steam',
             url: this.socialLinks.steam,
             handle: 'Community-Gruppe',
-            ariaLabel: 'Steam Gruppe öffnen',
+            ariaLabel: 'Steam-Gruppe öffnen',
             iconClass: 'pi pi-users text-xl text-blue-400',
         },
         {
@@ -106,7 +106,7 @@ export class MedienComponent {
             name: 'Reddit',
             url: this.socialLinks.reddit,
             handle: 'u/tacticaltrainingteam',
-            ariaLabel: 'Reddit Subreddit öffnen',
+            ariaLabel: 'Reddit-Subreddit öffnen',
             iconClass: 'pi pi-reddit text-xl text-orange-500',
         },
         {
@@ -114,7 +114,7 @@ export class MedienComponent {
             name: 'GitHub',
             url: this.socialLinks.github,
             handle: 'TacticalTrainingTeam',
-            ariaLabel: 'GitHub Repository öffnen',
+            ariaLabel: 'GitHub-Repository öffnen',
             iconClass: 'pi pi-github text-xl text-gray-400',
         },
     ];

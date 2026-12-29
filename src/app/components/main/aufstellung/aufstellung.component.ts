@@ -39,7 +39,7 @@ export class AufstellungComponent implements OnInit {
     readonly pageSubtitle = 'Mitglieder und Struktur des Tactical Training Teams';
     readonly sections: AufstellungSections = { ROSTER: { TITLE: 'Personalaufstellung', SUBTITLE: 'Unsere Mitglieder' } };
     readonly loadingMessages: AufstellungLoadingMessages = {
-        LOADING: 'Mitgliederdaten werden geladen...',
+        LOADING: 'Mitgliederdaten werden geladen …',
         ERROR_TITLE: 'Fehler',
         RETRY_TEXT: 'Erneut versuchen',
         RETRY_ARIA: 'Mitgliederdaten erneut laden',

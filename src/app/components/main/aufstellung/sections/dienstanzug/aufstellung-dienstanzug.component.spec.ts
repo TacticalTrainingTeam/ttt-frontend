@@ -79,7 +79,6 @@ describe('AufstellungDienstanzugComponent', () => {
         expect(labels).toEqual(['a', 'b']);
         expect(first.y).toBeGreaterThan(second.y);
         expect(second.x).toBe(first.x);
-        expect(component.label()).toContain('2 Tätigkeitsabzeichen');
     });
 
     it('should resolve the shoulder board of the rank', () => {
@@ -210,7 +209,6 @@ describe('AufstellungDienstanzugComponent name tag', () => {
 
         expect(component.nameTag()).toMatchObject({ text: 'MUSTERMANN', fontSize: 7.6 });
         expect(component.nameTag()?.transform).toContain('scale(1 1)');
-        expect(component.label()).toContain('von Mustermann');
     });
 
     it('should keep the ß of a name', async () => {

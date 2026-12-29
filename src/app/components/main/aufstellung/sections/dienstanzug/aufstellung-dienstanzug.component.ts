@@ -211,25 +211,6 @@ export class AufstellungDienstanzugComponent {
         right: { x: SHOULDER.right.x + SHOULDER.right.width / 2, y: SHOULDER.right.y },
     };
 
-    readonly label = computed(() => {
-        const name = this.name()?.trim();
-        const parts = [name ? `TTT Dienstanzug von ${name}` : 'TTT Dienstanzug', `${this.placedRibbons().length} Auszeichnungen`];
-        if (this.rank()) {
-            parts.push(`Rang ${this.rank()}`);
-        }
-        if (this.placedDepartments().length > 0) {
-            parts.push(`${this.placedDepartments().length} Abteilungen`);
-        }
-        const medal = this.medal();
-        if (medal) {
-            parts.push(medal.label);
-        }
-        if (this.placedActivities().length > 0) {
-            parts.push(`${this.placedActivities().length} Tätigkeitsabzeichen`);
-        }
-        return parts.join(', ');
-    });
-
     /** Clicking the same badge again hides its label */
     selectBadge(id: string, text: string, anchorX: number, anchorY: number): void {
         if (this.activeLabel()?.id === id) {

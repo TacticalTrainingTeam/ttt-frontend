@@ -51,7 +51,7 @@ describe('RightSidebarComponent', () => {
         const iframe = compiled.querySelector('iframe');
 
         expect(iframe).toBeTruthy();
-        expect(iframe?.getAttribute('title')).toBe('TTT TeamSpeak Server');
+        expect(iframe?.getAttribute('title')).toBe('TTT-TeamSpeak-Server');
         expect(compiled.querySelector('a[href^="ts3server://"]')).toBeTruthy();
     });
 });

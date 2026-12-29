@@ -29,7 +29,7 @@ export class ChronikComponent {
             description: 'Offizielle Gründung des Tactical Training Teams',
             details: [
                 'Nachfolger des GT-Kommando-Projekts',
-                'Marktanalyse der Arma3-Community durchgeführt',
+                'Marktanalyse der Arma-3-Community durchgeführt',
                 'Kombination aus Training, Teamspiel und offener Community',
             ],
         },
@@ -50,7 +50,7 @@ export class ChronikComponent {
             details: [
                 'Strukturierte Ausbildungsprogramme entwickelt',
                 'Managementposten zur besseren Organisation',
-                'Fokus auf Einsteiger-freundliche Events',
+                'Fokus auf einsteigerfreundliche Events',
             ],
         },
         {
@@ -66,7 +66,7 @@ export class ChronikComponent {
             title: 'Operation Gladiator',
             date: 'September 2018',
             type: 'milestone',
-            description: 'Neue Sparte im TTT: TVT-Team und E-Sport-Ära',
+            description: 'Neue Sparte im TTT: TvT-Team und E-Sport-Ära',
             details: ['Electronic Sports Masters™ (ESM)', 'Wettkampforientierte Missionsformate', 'Professionelle E-Sport-Aktivitäten'],
         },
         {
@@ -74,7 +74,7 @@ export class ChronikComponent {
             title: 'Operation Rebrand',
             date: 'Januar 2019',
             type: 'milestone',
-            description: 'Das neue Corporate-Design wird eingeführt',
+            description: 'Das neue Corporate Design wird eingeführt',
             details: [
                 'Moderne visuelle Identität entwickelt',
                 'Einheitliches Branding für alle Plattformen',
@@ -115,9 +115,9 @@ export class ChronikComponent {
             title: 'Operation Decade',
             date: '11. November 2023',
             type: 'anniversary',
-            description: '10 Jahre TTT - Eine erfolgreiche Dekade der taktischen Exzellenz',
+            description: '10 Jahre TTT – eine erfolgreiche Dekade der taktischen Exzellenz',
             details: [
-                'Eine der ältesten deutschsprachigen Arma3-Communities',
+                'Eine der ältesten deutschsprachigen Arma-3-Communities',
                 'Über 1000 durchgeführte Events und Missionen',
                 'Hunderte ausgebildete Community-Mitglieder',
             ],

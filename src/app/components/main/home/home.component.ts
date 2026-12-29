@@ -38,41 +38,41 @@ export class HomeComponent {
             image: '/img/banner/banner-img3.webp',
             title: 'STARKE',
             titleAccent: 'COMMUNITY',
-            subtitle: `${this.activeUsersPhrase()}, regelmäßige Missionen und eine europaweite vernetzte MilSim-Community erwarten dich.`,
+            subtitle: `${this.activeUsersPhrase()}, regelmäßige Missionen und eine europaweit vernetzte MilSim-Community erwarten dich.`,
         },
     ]);
     readonly galleryImages: HomeGalleryImage[] = [
         {
             itemImageSrc: '/img/gallery/gallery-img1.webp',
-            alt: 'TTT Community Moment 1',
+            alt: 'Bild 1 aus unseren Events',
         },
         {
             itemImageSrc: '/img/gallery/gallery-img2.webp',
-            alt: 'TTT Community Moment 2',
+            alt: 'Bild 2 aus unseren Events',
         },
         {
             itemImageSrc: '/img/gallery/gallery-img3.webp',
-            alt: 'TTT Community Moment 3',
+            alt: 'Bild 3 aus unseren Events',
         },
         {
             itemImageSrc: '/img/gallery/gallery-img4.webp',
-            alt: 'TTT Community Moment 4',
+            alt: 'Bild 4 aus unseren Events',
         },
         {
             itemImageSrc: '/img/gallery/gallery-img5.webp',
-            alt: 'TTT Community Moment 5',
+            alt: 'Bild 5 aus unseren Events',
         },
         {
             itemImageSrc: '/img/gallery/gallery-img6.webp',
-            alt: 'TTT Community Moment 6',
+            alt: 'Bild 6 aus unseren Events',
         },
         {
             itemImageSrc: '/img/gallery/gallery-img7.webp',
-            alt: 'TTT Community Moment 7',
+            alt: 'Bild 7 aus unseren Events',
         },
         {
             itemImageSrc: '/img/gallery/gallery-img8.webp',
-            alt: 'TTT Community Moment 8',
+            alt: 'Bild 8 aus unseren Events',
         },
     ];
 
