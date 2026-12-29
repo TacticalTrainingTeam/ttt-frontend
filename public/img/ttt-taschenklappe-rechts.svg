@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 600" width="430" height="600"><defs>
 <linearGradient id="flapTop" gradientUnits="userSpaceOnUse" x1="90" y1="170" x2="360" y2="230">
-      <stop offset="0" stop-color="#9a9ea2"></stop><stop offset="0.55" stop-color="#8e9296"></stop><stop offset="1" stop-color="#7f8388"></stop>
+      <stop offset="0" stop-color="#c0c5cb"></stop><stop offset="0.55" stop-color="#b1b6bc"></stop><stop offset="1" stop-color="#9fa4aa"></stop>
     </linearGradient>
 <pattern id="flapWeave" width="3" height="3" patternUnits="userSpaceOnUse">
   <path d="M0 0 L3 3" stroke="#ffffff" stroke-opacity="0.035" stroke-width="0.6"></path>
@@ -19,13 +19,13 @@
 <clipPath id="flapClip"><path d="M 265.68,174.87 H 341.08 A 4.5 4.5 0 0 1 345.58,179.37 V 191.87 C 345.58,198.87 318.38,202.67 303.38,203.87 C 288.38,202.67 261.18,198.87 261.18,191.87 V 179.37 A 4.5 4.5 0 0 1 265.68,174.87 Z"></path></clipPath>
 </defs>
           <g filter="url(#flapTopShadow)">
-<path d="M 265.68,174.87 H 341.08 A 4.5 4.5 0 0 1 345.58,179.37 V 191.87 C 345.58,198.87 318.38,202.67 303.38,203.87 C 288.38,202.67 261.18,198.87 261.18,191.87 V 179.37 A 4.5 4.5 0 0 1 265.68,174.87 Z" fill="url(#flapTop)" stroke="#64686d" stroke-width="0.8"></path>
+<path d="M 265.68,174.87 H 341.08 A 4.5 4.5 0 0 1 345.58,179.37 V 191.87 C 345.58,198.87 318.38,202.67 303.38,203.87 C 288.38,202.67 261.18,198.87 261.18,191.87 V 179.37 A 4.5 4.5 0 0 1 265.68,174.87 Z" fill="url(#flapTop)" stroke="#7c8187" stroke-width="0.8"></path>
           </g>
           <path d="M 265.68,174.87 H 341.08 A 4.5 4.5 0 0 1 345.58,179.37 V 191.87 C 345.58,198.87 318.38,202.67 303.38,203.87 C 288.38,202.67 261.18,198.87 261.18,191.87 V 179.37 A 4.5 4.5 0 0 1 265.68,174.87 Z" fill="url(#flapWeave)"></path>
-<g clip-path="url(#flapClip)"><rect x="0" y="0" width="430" height="600" filter="url(#clothNoise)" opacity="0.37"></rect></g>
+<g clip-path="url(#flapClip)"><rect x="0" y="0" width="430" height="600" filter="url(#clothNoise)" opacity="0.5"></rect></g>
           <path d="M 266.68,176.87 H 340.08" fill="none" stroke="#f2f6f9" stroke-opacity="0.38" stroke-width="0.9"></path>
           <path d="M 263.38,182.87 V 191.87" fill="none" stroke="#f2f6f9" stroke-opacity="0.24" stroke-width="0.9"></path>
-          <path d="M 343.38,182.87 V 191.87" fill="none" stroke="#53575c" stroke-opacity="0.36" stroke-width="1"></path>
+          <path d="M 343.38,182.87 V 191.87" fill="none" stroke="#666b71" stroke-opacity="0.36" stroke-width="1"></path>
           <path d="M 264.38,194.47 C 264.38,199.47 289.38,200.47 303.38,201.47 C 317.38,200.47 342.38,199.47 342.38,194.47" fill="none" stroke="#eef2f6" stroke-opacity="0.28" stroke-width="0.9"></path>
           <radialGradient id="flapBtn" cx="0.34" cy="0.28" r="0.85">
 <stop offset="0" stop-color="#ffffff"></stop><stop offset="0.3" stop-color="#eef2f5"></stop>
