@@ -1,8 +1,8 @@
-<a [href]="href()" target="_blank" rel="noopener noreferrer" [class]="cardClass()" [attr.aria-label]="ariaLabel() || title() + ' öffnen'">
+<a [href]="href()" target="_blank" rel="noopener noreferrer" [class]="cardClass()" [attr.aria-label]="title() + ' öffnen'">
     <div class="flex items-start gap-4">
         <div class="shrink-0">
             <div [class]="iconWrapperClass()">
-                <i [ngClass]="iconClass()"></i>
+                <i [class]="iconClass()"></i>
             </div>
         </div>
         <div class="min-w-0 flex-1">

@@ -1,9 +1,7 @@
-import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
     selector: 'ttt-section-header',
-    imports: [NgClass],
     templateUrl: './section-header.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

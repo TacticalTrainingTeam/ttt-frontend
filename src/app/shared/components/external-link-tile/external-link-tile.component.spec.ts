@@ -36,7 +36,7 @@ describe('ExternalLinkTileComponent', () => {
         expect(element.querySelector('p')?.textContent).toContain('Example description');
     });
 
-    it('should fall back to a generated aria-label when none is set', () => {
+    it('should name the link after its title', () => {
         const link: HTMLAnchorElement = fixture.nativeElement.querySelector('a');
         expect(link.getAttribute('aria-label')).toBe('Example öffnen');
     });

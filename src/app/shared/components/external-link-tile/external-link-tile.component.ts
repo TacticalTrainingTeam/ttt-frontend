@@ -1,9 +1,7 @@
-import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
     selector: 'ttt-external-link-tile',
-    imports: [NgClass],
     templateUrl: './external-link-tile.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -13,8 +11,7 @@ export class ExternalLinkTileComponent {
     description = input.required<string>();
     iconClass = input.required<string>();
     displayUrl = input<string>();
-    ariaLabel = input<string>();
-    cardClass = input('ttt-content-card ttt-card-interactive group block text-left');
+    cardClass = input('ttt-content-card ttt-card-interactive block h-full text-left');
     iconWrapperClass = input('ttt-icon-tile');
     descriptionClass = input('text-tttGray-200 mb-2 text-base');
 }

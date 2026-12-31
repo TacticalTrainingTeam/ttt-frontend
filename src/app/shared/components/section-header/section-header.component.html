@@ -1,10 +1,10 @@
-<div [ngClass]="containerClass()">
-    <h2 [ngClass]="titleClass()">
+<div [class]="containerClass()">
+    <h2 [class]="titleClass()">
         {{ title() }}
     </h2>
 
     @if (subtitle()) {
-        <p [ngClass]="subtitleClass()">{{ subtitle() }}</p>
+        <p [class]="subtitleClass()">{{ subtitle() }}</p>
     }
 
     @if (showDivider()) {
