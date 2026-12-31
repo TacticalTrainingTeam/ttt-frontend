@@ -14,13 +14,14 @@ export class DatenschutzSocialMediaComponent {
     readonly externalLinks = {
         google: 'https://policies.google.com/privacy',
         twitch: 'https://www.twitch.tv/p/de-de/legal/privacy-notice/',
-        kick: 'https://kick.com/privacy',
-        trovo: 'https://www.trovo.live/privacy-policy',
+        kick: 'https://kick.com/privacy-policy',
         twitter: 'https://twitter.com/privacy',
         meta: 'https://www.instagram.com/about/legal/privacy/',
-        tiktok: 'https://www.tiktok.com/legal/page/eea/privacy-policy',
-        reddit: 'https://www.reddit.com/privacy-policy',
-        bluesky: 'https://bsky.social/about/privacy',
-        mastodon: 'https://docs.joinmastodon.org/user/privacy/',
+        tiktok: 'https://www.tiktok.com/legal/page/eea/privacy-policy/de',
+        reddit: 'https://www.reddit.com/policies/privacy-policy',
+        steam: 'https://store.steampowered.com/privacy_agreement/?l=german',
+        github: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+        bluesky: 'https://bsky.social/about/support/privacy-policy',
+        mastodon: 'https://mastodon.social/privacy-policy',
     } as const;
 }
