@@ -1,8 +1,5 @@
-<!-- Privacy Policy page -->
-<ttt-page-layout [pageTitle]="pageTitle" pageSubtitle="Informationen zum Datenschutz">
-    <!-- Content -->
+<ttt-page-layout pageTitle="Datenschutzerklärung" pageSubtitle="Informationen zum Datenschutz">
     <div class="space-y-8">
-        <!-- Hinweis -->
         <div class="ttt-content-card">
             <div class="ttt-content-text">
                 <p class="text-tttGray-200">
@@ -12,11 +9,9 @@
             </div>
         </div>
 
-        <!-- Section 1: Datenschutz auf einen Blick -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">1. Datenschutz auf einen Blick</h2>
 
-            <!-- Allgemeine Hinweise -->
             <h3 class="ttt-label mb-2">Allgemeine Hinweise</h3>
             <div class="ttt-content-text">
                 <p>
@@ -27,7 +22,6 @@
                 </p>
             </div>
 
-            <!-- Datenerfassung auf dieser Website -->
             <h3 class="ttt-label mb-2">Datenerfassung auf dieser Website</h3>
 
             <h4 class="text-tttGray-200 mt-4 mb-2 font-semibold">Wer ist verantwortlich für die Datenerfassung auf dieser Website?</h4>
@@ -72,7 +66,6 @@
                 </p>
             </div>
 
-            <!-- Analyse-Tools und Tools von Drittanbietern -->
             <h3 class="ttt-label mb-2">Analyse-Tools und Tools von Drittanbietern</h3>
             <div class="ttt-content-text">
                 <p>
@@ -83,7 +76,6 @@
                 </p>
             </div>
 
-            <!-- Hinweis zur Alterszielgruppe -->
             <h3 class="ttt-label mb-2">Hinweis zur Alterszielgruppe (Ü16)</h3>
             <div class="ttt-content-text">
                 <p>
@@ -95,7 +87,6 @@
             </div>
         </div>
 
-        <!-- Section 2: Hosting -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">2. Hosting</h2>
 
@@ -104,8 +95,8 @@
                 <p>
                     Anbieter ist die Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen (nachfolgend „Hetzner“). Details entnehmen
                     Sie der Datenschutzerklärung von Hetzner:
-                    <a [href]="externalLinks.hetzner.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                        {{ externalLinks.hetzner.label }}
+                    <a [href]="externalLinks.hetzner" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                        {{ externalLinks.hetzner }}
                     </a>
                 </p>
                 <p class="mt-4">
@@ -134,14 +125,13 @@
                 </p>
                 <p class="mt-4">
                     Weitere Informationen zur Datenverarbeitung durch Cloudflare finden Sie in den Datenschutzhinweisen von Cloudflare:
-                    <a [href]="externalLinks.cloudflare.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                        {{ externalLinks.cloudflare.label }}
+                    <a [href]="externalLinks.cloudflare" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                        {{ externalLinks.cloudflare }}
                     </a>
                 </p>
             </div>
         </div>
 
-        <!-- Section 3: Allgemeine Hinweise und Pflichtinformationen -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">3. Allgemeine Hinweise und Pflichtinformationen</h2>
 
@@ -346,7 +336,6 @@
             </div>
         </div>
 
-        <!-- Section 4: Datenerfassung auf dieser Website -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">4. Datenerfassung auf dieser Website</h2>
 
@@ -440,7 +429,6 @@
             </div>
         </div>
 
-        <!-- Section 5: Newsletter -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">5. Newsletter</h2>
 
@@ -487,18 +475,17 @@
                 </p>
                 <p class="mt-4">
                     Weitere Informationen zur Datenverarbeitung durch Mailchimp finden Sie unter:
-                    <a [href]="externalLinks.mailchimp.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                        {{ externalLinks.mailchimp.label }}
+                    <a [href]="externalLinks.mailchimp" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                        {{ externalLinks.mailchimp }}
                     </a>
                     sowie in den Informationen von Mailchimp zum Datenschutz:
-                    <a href="https://www.intuit.com/privacy/statement/" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                        https://www.intuit.com/privacy/statement/
+                    <a [href]="externalLinks.intuit" target="_blank" rel="noopener noreferrer" class="ttt-link"
+                        >{{ externalLinks.intuit }}
                     </a>
                 </p>
             </div>
         </div>
 
-        <!-- Section 6: Analyse-Tools -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">6. Analyse-Tools</h2>
 
@@ -530,7 +517,6 @@
             </div>
         </div>
 
-        <!-- Section 7: Plugins und Tools -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">7. Plugins und Tools</h2>
 
@@ -555,8 +541,8 @@
                 </p>
                 <p class="mt-4">
                     Weitere Informationen zu Bunny Fonts finden Sie unter:
-                    <a [href]="externalLinks.bunny.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                        {{ externalLinks.bunny.label }}
+                    <a [href]="externalLinks.bunny" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                        {{ externalLinks.bunny }}
                     </a>
                 </p>
             </div>
@@ -581,8 +567,8 @@
                 <p class="mt-4">
                     Discord kann Daten auch in den USA verarbeiten. Weitere Informationen zur Datenverarbeitung durch Discord finden Sie in
                     der Datenschutzerklärung von Discord:
-                    <a [href]="externalLinks.discord.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                        {{ externalLinks.discord.label }}
+                    <a [href]="externalLinks.discord" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                        {{ externalLinks.discord }}
                     </a>
                 </p>
             </div>
@@ -601,7 +587,6 @@
             </div>
         </div>
 
-        <!-- Section 8: Geltungsbereich -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">8. Geltungsbereich</h2>
             <div class="ttt-content-text">
@@ -609,8 +594,7 @@
                     Diese Datenschutzerklärung gilt für sämtliche Webangebote des Tactical Training Teams, die unter der Domain
                     *.tacticalteam.de erreichbar sind, mit Ausnahme des Angebots unter events.tacticalteam.de. Für das dort bereitgestellte
                     Angebot gilt die Datenschutzerklärung von
-                    <a [href]="externalLinks.slotbot.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                        {{ externalLinks.slotbot.label }}</a>.
+                    <a [href]="externalLinks.slotbot" target="_blank" rel="noopener noreferrer" class="ttt-link"> slotbot.de</a>.
                 </p>
             </div>
         </div>

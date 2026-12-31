@@ -22,7 +22,7 @@ describe('DatenschutzComponent', () => {
     });
 
     it('should have correct page title', () => {
-        expect(component.pageTitle).toBe('Datenschutzerklärung');
+        expect(fixture.nativeElement.querySelector('h1').textContent).toBe('Datenschutzerklärung');
     });
 
     it('should have external links defined', () => {

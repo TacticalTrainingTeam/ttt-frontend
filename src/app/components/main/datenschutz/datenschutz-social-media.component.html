@@ -1,8 +1,5 @@
-<!-- Social Media Privacy Policy page -->
-<ttt-page-layout [pageTitle]="pageTitle" pageSubtitle="Informationen zur Datenverarbeitung auf Social Media">
-    <!-- Content -->
+<ttt-page-layout pageTitle="Datenschutzerklärung für Social Media" pageSubtitle="Informationen zur Datenverarbeitung auf Social Media">
     <div class="space-y-8">
-        <!-- Section 1: Verantwortlicher und Kontakt -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">1. Verantwortlicher und Kontakt</h2>
             <div class="ttt-content-text">
@@ -16,7 +13,6 @@
             </div>
         </div>
 
-        <!-- Section 2: Allgemeine Informationen zu Social-Media-Profilen -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">2. Allgemeine Informationen zu unseren Social-Media-Profilen</h2>
             <div class="ttt-content-text">
@@ -34,7 +30,6 @@
             </div>
         </div>
 
-        <!-- Section 3: Datenverarbeitung auf Social-Media-Plattformen -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">3. Datenverarbeitung auf Social-Media-Plattformen</h2>
 
@@ -105,11 +100,9 @@
             </div>
         </div>
 
-        <!-- Section 4: Übersicht der genutzten Social-Media-Plattformen -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">4. Übersicht der genutzten Social-Media-Plattformen</h2>
 
-            <!-- YouTube -->
             <h3 class="ttt-label mb-2">YouTube</h3>
             <div class="ttt-content-text">
                 <ul class="mb-4 list-inside list-disc space-y-1">
@@ -123,8 +116,8 @@
                     </li>
                     <li>
                         <strong>Datenschutz:</strong>
-                        <a [href]="externalLinks.google.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                            {{ externalLinks.google.label }}
+                        <a [href]="externalLinks.google" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                            {{ externalLinks.google }}
                         </a>
                     </li>
                 </ul>
@@ -134,7 +127,6 @@
                 </p>
             </div>
 
-            <!-- Twitch -->
             <h3 class="ttt-label mb-2">Twitch</h3>
             <div class="ttt-content-text">
                 <ul class="mb-4 list-inside list-disc space-y-1">
@@ -148,8 +140,8 @@
                     </li>
                     <li>
                         <strong>Datenschutz:</strong>
-                        <a [href]="externalLinks.twitch.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                            {{ externalLinks.twitch.label }}
+                        <a [href]="externalLinks.twitch" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                            {{ externalLinks.twitch }}
                         </a>
                     </li>
                 </ul>
@@ -159,7 +151,6 @@
                 </p>
             </div>
 
-            <!-- Kick -->
             <h3 class="ttt-label mb-2">Kick</h3>
             <div class="ttt-content-text">
                 <ul class="mb-4 list-inside list-disc space-y-1">
@@ -173,15 +164,14 @@
                     </li>
                     <li>
                         <strong>Datenschutz:</strong>
-                        <a [href]="externalLinks.kick.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                            {{ externalLinks.kick.label }}
+                        <a [href]="externalLinks.kick" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                            {{ externalLinks.kick }}
                         </a>
                     </li>
                 </ul>
                 <p>Wie Twitch verarbeitet Kick Ihre Daten zur Bereitstellung von Live-Streaming- und Community-Funktionen.</p>
             </div>
 
-            <!-- Trovo -->
             <h3 class="ttt-label mb-2">Trovo</h3>
             <div class="ttt-content-text">
                 <ul class="mb-4 list-inside list-disc space-y-1">
@@ -195,15 +185,14 @@
                     </li>
                     <li>
                         <strong>Datenschutz:</strong>
-                        <a [href]="externalLinks.trovo.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                            {{ externalLinks.trovo.label }}
+                        <a [href]="externalLinks.trovo" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                            {{ externalLinks.trovo }}
                         </a>
                     </li>
                 </ul>
                 <p>Trovo ist eine Live-Streaming-Plattform, auf der wir Streams und Events bereitstellen.</p>
             </div>
 
-            <!-- X (ehemals Twitter) -->
             <h3 class="ttt-label mb-2">X (ehemals Twitter)</h3>
             <div class="ttt-content-text">
                 <ul class="mb-4 list-inside list-disc space-y-1">
@@ -217,8 +206,8 @@
                     </li>
                     <li>
                         <strong>Datenschutz:</strong>
-                        <a [href]="externalLinks.twitter.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                            {{ externalLinks.twitter.label }}
+                        <a [href]="externalLinks.twitter" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                            {{ externalLinks.twitter }}
                         </a>
                     </li>
                 </ul>
@@ -228,7 +217,6 @@
                 </p>
             </div>
 
-            <!-- Instagram -->
             <h3 class="ttt-label mb-2">Instagram</h3>
             <div class="ttt-content-text">
                 <ul class="mb-4 list-inside list-disc space-y-1">
@@ -242,15 +230,14 @@
                     </li>
                     <li>
                         <strong>Datenschutz:</strong>
-                        <a [href]="externalLinks.meta.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                            {{ externalLinks.meta.label }}
+                        <a [href]="externalLinks.meta" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                            {{ externalLinks.meta }}
                         </a>
                     </li>
                 </ul>
                 <p>Instagram (Meta) verarbeitet Ihre Daten zur Personalisierung von Inhalten, Analytics und Werbung.</p>
             </div>
 
-            <!-- TikTok -->
             <h3 class="ttt-label mb-2">TikTok</h3>
             <div class="ttt-content-text">
                 <ul class="mb-4 list-inside list-disc space-y-1">
@@ -264,8 +251,8 @@
                     </li>
                     <li>
                         <strong>Datenschutz:</strong>
-                        <a [href]="externalLinks.tiktok.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                            {{ externalLinks.tiktok.label }}
+                        <a [href]="externalLinks.tiktok" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                            {{ externalLinks.tiktok }}
                         </a>
                     </li>
                 </ul>
@@ -275,7 +262,6 @@
                 </p>
             </div>
 
-            <!-- Mastodon -->
             <h3 class="ttt-label mb-2">Mastodon</h3>
             <div class="ttt-content-text">
                 <ul class="mb-4 list-inside list-disc space-y-1">
@@ -284,32 +270,30 @@
                     <li><strong>Profil:</strong> &#64;tacticaltrainingteam&#64;mastodon.social</li>
                     <li>
                         <strong>Datenschutz:</strong>
-                        <a href="https://docs.joinmastodon.org/user/privacy/" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                            https://docs.joinmastodon.org/user/privacy/
+                        <a [href]="externalLinks.mastodon" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                            {{ externalLinks.mastodon }}
                         </a>
                     </li>
                 </ul>
                 <p>Mastodon ist ein dezentrales Netzwerk. Daten werden auf dem Server der von Ihnen genutzten Instanz verarbeitet.</p>
             </div>
 
-            <!-- Bluesky -->
             <h3 class="ttt-label mb-2">Bluesky</h3>
             <div class="ttt-content-text">
                 <ul class="mb-4 list-inside list-disc space-y-1">
                     <li><strong>Betreiber:</strong> Bluesky PBC</li>
                     <li><strong>Zweck:</strong> Bildbasierte Inhalte, Ankündigungen und Community-Engagement</li>
-                    <li><strong>Profil:</strong> tacticaltrainingteam</li>
+                    <li><strong>Profil:</strong> tacticalteam.bsky.social</li>
                     <li>
                         <strong>Datenschutz:</strong>
-                        <a [href]="externalLinks.bluesky.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                            {{ externalLinks.bluesky.label }}
+                        <a [href]="externalLinks.bluesky" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                            {{ externalLinks.bluesky }}
                         </a>
                     </li>
                 </ul>
                 <p>Bluesky nutzt ein dezentrales Protokoll (AT Protocol) für die Datenverwaltung.</p>
             </div>
 
-            <!-- Reddit -->
             <h3 class="ttt-label mb-2">Reddit</h3>
             <div class="ttt-content-text">
                 <ul class="mb-4 list-inside list-disc space-y-1">
@@ -328,8 +312,8 @@
                     </li>
                     <li>
                         <strong>Datenschutz:</strong>
-                        <a [href]="externalLinks.reddit.url" target="_blank" rel="noopener noreferrer" class="ttt-link">
-                            {{ externalLinks.reddit.label }}
+                        <a [href]="externalLinks.reddit" target="_blank" rel="noopener noreferrer" class="ttt-link">
+                            {{ externalLinks.reddit }}
                         </a>
                     </li>
                 </ul>
@@ -337,7 +321,6 @@
             </div>
         </div>
 
-        <!-- Section 5: Ihre Rechte -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">5. Ihre Rechte</h2>
             <div class="ttt-content-text">
@@ -376,7 +359,6 @@
             </div>
         </div>
 
-        <!-- Section 6: Sicherheit und internationale Datenübertragung -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">6. Sicherheit und internationale Datenübertragung</h2>
 
@@ -407,7 +389,6 @@
             </div>
         </div>
 
-        <!-- Section 7: Keine automatisierte Entscheidungsfindung -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">7. Keine automatisierte Entscheidungsfindung</h2>
             <div class="ttt-content-text">
@@ -418,7 +399,6 @@
             </div>
         </div>
 
-        <!-- Section 8: Cookies und Tracking auf Social-Media-Plattformen -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">8. Cookies und Tracking auf Social-Media-Plattformen</h2>
             <div class="ttt-content-text">
@@ -430,7 +410,6 @@
             </div>
         </div>
 
-        <!-- Section 9: Dauer der Speicherung -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">9. Dauer der Speicherung</h2>
             <div class="ttt-content-text">
@@ -442,7 +421,6 @@
             </div>
         </div>
 
-        <!-- Section 10: Kontakt zum Datenschutzbeauftragten / Beschwerderecht -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">10. Kontakt zum Datenschutzbeauftragten / Beschwerderecht</h2>
             <div class="ttt-content-text">
@@ -454,7 +432,6 @@
             </div>
         </div>
 
-        <!-- Section 11: Änderungen dieser Datenschutzerklärung -->
         <div class="ttt-content-card">
             <h2 class="ttt-section-badge mb-4">11. Änderungen dieser Datenschutzerklärung</h2>
             <div class="ttt-content-text">

@@ -22,7 +22,7 @@ describe('DatenschutzSocialMediaComponent', () => {
     });
 
     it('should have correct page title', () => {
-        expect(component.pageTitle).toBe('Datenschutzerklärung für Social Media');
+        expect(fixture.nativeElement.querySelector('h1').textContent).toBe('Datenschutzerklärung für Social Media');
     });
 
     it('should have external links for social media platforms', () => {

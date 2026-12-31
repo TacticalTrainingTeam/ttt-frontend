@@ -8,6 +8,4 @@ import { PageLayoutComponent } from '../../../shared/components/page-layout/page
     styleUrl: './impressum.component.css',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ImpressumComponent {
-    readonly pageTitle = 'Impressum';
-}
+export class ImpressumComponent {}
