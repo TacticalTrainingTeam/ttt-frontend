@@ -9,7 +9,7 @@
             @for (rank of rankTiles; track rank.title) {
                 <div class="border-tttWhite/20 bg-tttWhite/10 rounded-lg border p-3">
                     <div class="mb-2 flex items-center gap-3">
-                        <img [src]="rank.icon" [alt]="rank.alt" class="h-8 w-8 shrink-0 object-contain" />
+                        <img [src]="rank.icon" alt="" class="h-8 w-8 shrink-0 object-contain" />
                         <div class="text-left">
                             <h3 class="ttt-label">{{ rank.title }}</h3>
                             <p class="text-base opacity-80">{{ rank.description }}</p>

@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CarouselModule } from '@openng/optimus-ui/carousel';
-import { HomeGalleryImage } from '../../../../../shared/types/home.types';
 
 @Component({
     selector: 'ttt-home-gallery',
@@ -10,7 +9,10 @@ import { HomeGalleryImage } from '../../../../../shared/types/home.types';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeGalleryComponent {
-    galleryImages = input.required<HomeGalleryImage[]>();
+    readonly galleryImages = Array.from({ length: 8 }, (_, index) => ({
+        src: `/img/gallery/gallery-img${index + 1}.webp`,
+        alt: `Bild ${index + 1} aus unseren Events`,
+    }));
 
     readonly responsiveOptions = [
         { breakpoint: '1024px', numVisible: 2, numScroll: 1 },

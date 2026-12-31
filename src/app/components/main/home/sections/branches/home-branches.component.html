@@ -14,7 +14,7 @@
         </div>
 
         <div class="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-4">
-            @for (branch of branches(); track branch.id) {
+            @for (branch of branches; track branch.name) {
                 <div class="ttt-content-card flex flex-col items-center px-3 text-center">
                     <img [src]="branch.icon" alt="" class="mb-3 h-32 w-auto" loading="lazy" />
                     <h3 class="ttt-card-title mb-2 hyphens-manual">{{ branch.name }}</h3>

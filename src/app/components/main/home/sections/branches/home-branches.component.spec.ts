@@ -15,9 +15,6 @@ describe('HomeBranchesComponent', () => {
 
         fixture = TestBed.createComponent(HomeBranchesComponent);
         component = fixture.componentInstance;
-        fixture.componentRef.setInput('branches', [
-            { id: 'infanterie', name: 'Infanterie', icon: '/img/truppengattungen/icon-infanterie.webp', description: 'desc' },
-        ]);
         fixture.componentRef.setInput('communityStats', [{ value: '80+', label: 'Mitglieder', color: 'text-tttGreen' }]);
         fixture.detectChanges();
     });
@@ -28,7 +25,7 @@ describe('HomeBranchesComponent', () => {
 
     it('should render a card per branch', () => {
         const cards = fixture.nativeElement.querySelectorAll('h3');
-        expect(cards.length).toBe(1);
+        expect(cards.length).toBe(5);
         expect(cards[0].textContent).toContain('Infanterie');
     });
 });
