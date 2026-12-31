@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TimelineEvent } from '../../../../../shared/types/chronik.types';
 import { ChronikTimelineComponent } from './chronik-timeline.component';
 
 describe('ChronikTimelineComponent', () => {
@@ -13,16 +12,6 @@ describe('ChronikTimelineComponent', () => {
 
         fixture = TestBed.createComponent(ChronikTimelineComponent);
         component = fixture.componentInstance;
-        fixture.componentRef.setInput('timelineEvents', [
-            {
-                id: 'test',
-                title: 'Test Event',
-                date: '2020',
-                type: 'milestone',
-                description: 'desc',
-                details: ['detail'],
-            } as TimelineEvent,
-        ]);
         fixture.detectChanges();
     });
 
@@ -31,18 +20,18 @@ describe('ChronikTimelineComponent', () => {
     });
 
     it('should toggle event details', () => {
-        const event = component.timelineEvents()[0];
+        const { id } = component.timelineEvents[0];
 
-        component.toggleEventDetails(event);
-        expect(component.expandedId()).toBe(event.id);
+        component.toggleEventDetails(id);
+        expect(component.expandedId()).toBe(id);
 
-        component.toggleEventDetails(event);
+        component.toggleEventDetails(id);
         expect(component.expandedId()).toBeNull();
     });
 
     it('should render event content inside the timeline', () => {
         const element: HTMLElement = fixture.nativeElement;
-        expect(element.textContent).toContain('Test Event');
-        expect(element.textContent).toContain('desc');
+        expect(element.textContent).toContain('Operation Genesis');
+        expect(element.textContent).toContain('Offizielle Gründung des Tactical Training Teams');
     });
 });

@@ -1,7 +1,7 @@
 <div class="mb-8">
     <ttt-section-header title="TTT-Timeline" subtitle="Meilensteine des Tactical Training Teams"></ttt-section-header>
 
-    <p-timeline [value]="timelineEvents()" align="alternate" styleClass="ttt-chronik-timeline">
+    <p-timeline [value]="timelineEvents" align="alternate" styleClass="ttt-chronik-timeline">
         <ng-template #marker>
             <span class="border-tttRed/50 bg-tttGray-800 flex h-4 w-4 items-center justify-center rounded-full border-2" aria-hidden="true">
                 <span class="bg-tttRed h-1.5 w-1.5 rounded-full"></span>
@@ -13,35 +13,34 @@
         </ng-template>
 
         <ng-template #content let-event>
-            <div class="ttt-content-card mb-6 p-3 text-left" [ngClass]="{ 'border-tttRed/50': expandedId() === event.id }">
-                <h3 class="ttt-label mb-1" [title]="event.title">{{ event.title }}</h3>
+            @let expanded = expandedId() === event.id;
+            <div class="ttt-content-card mb-6 p-3 text-left" [class]="{ 'border-tttRed/50': expanded }">
+                <h3 class="ttt-label mb-1">{{ event.title }}</h3>
                 <p class="text-tttGray-200 mb-1 text-sm sm:hidden">{{ event.date }}</p>
                 <p class="text-tttGray-200 text-sm leading-snug">{{ event.description }}</p>
 
-                @if (event.details && event.details.length > 0) {
-                    <button
-                        pButton
-                        type="button"
-                        [text]="true"
-                        size="small"
-                        class="text-tttRed-200 mt-2 px-0"
-                        (click)="toggleEventDetails(event)"
-                        [attr.aria-label]="'Details für ' + event.title + (expandedId() === event.id ? ' ausblenden' : ' anzeigen')"
-                        [attr.aria-expanded]="expandedId() === event.id"
-                    >
-                        <span>{{ expandedId() === event.id ? "Details ausblenden" : "Weitere Details" }}</span>
-                    </button>
+                <button
+                    pButton
+                    type="button"
+                    [text]="true"
+                    size="small"
+                    class="text-tttRed-200 mt-2 px-0"
+                    (click)="toggleEventDetails(event.id)"
+                    [attr.aria-label]="'Details für ' + event.title + (expanded ? ' ausblenden' : ' anzeigen')"
+                    [attr.aria-expanded]="expanded"
+                >
+                    <span>{{ expanded ? "Details ausblenden" : "Weitere Details" }}</span>
+                </button>
 
-                    @if (expandedId() === event.id) {
-                        <ul class="mt-2 space-y-1">
-                            @for (detail of event.details; track detail) {
-                                <li class="text-tttGray-200 flex items-start gap-2 text-sm">
-                                    <i class="pi pi-angle-right text-tttRed-300 mt-0.5 shrink-0 text-sm" aria-hidden="true"></i>
-                                    <span>{{ detail }}</span>
-                                </li>
-                            }
-                        </ul>
-                    }
+                @if (expanded) {
+                    <ul class="mt-2 space-y-1">
+                        @for (detail of event.details; track detail) {
+                            <li class="text-tttGray-200 flex items-start gap-2 text-sm">
+                                <i class="pi pi-angle-right text-tttRed-300 mt-0.5 shrink-0 text-sm" aria-hidden="true"></i>
+                                <span>{{ detail }}</span>
+                            </li>
+                        }
+                    </ul>
                 }
             </div>
         </ng-template>
