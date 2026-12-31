@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ButtonDirective } from '@openng/optimus-ui/button';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
+import { TTT_LINKS } from '../../../../../shared/constants/external-links';
 
 @Component({
     selector: 'ttt-mitmachen-join-paths',
@@ -10,5 +11,5 @@ import { SectionHeaderComponent } from '../../../../../shared/components/section
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MitmachenJoinPathsComponent {
-    discordUrl = input.required<string>();
+    readonly links = TTT_LINKS;
 }

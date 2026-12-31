@@ -13,7 +13,6 @@ describe('MitmachenJoinPathsComponent', () => {
 
         fixture = TestBed.createComponent(MitmachenJoinPathsComponent);
         component = fixture.componentInstance;
-        fixture.componentRef.setInput('discordUrl', 'https://discord.tacticalteam.de');
         fixture.detectChanges();
     });
 

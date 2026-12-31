@@ -10,8 +10,6 @@ describe('MitmachenEntryCtaComponent', () => {
 
     function createComponent(): ComponentFixture<MitmachenEntryCtaComponent> {
         const fixture = TestBed.createComponent(MitmachenEntryCtaComponent);
-        fixture.componentRef.setInput('eventsUrl', 'https://events.tacticalteam.de/events/');
-        fixture.componentRef.setInput('discordUrl', 'https://discord.tacticalteam.de');
         fixture.detectChanges();
         return fixture;
     }

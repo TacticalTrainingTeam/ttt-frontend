@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MitmachenRequirementsSetupComponent } from './mitmachen-requirements-setup.component';
+import { TTT_LINKS } from '../../../../../shared/constants/external-links';
 
 describe('MitmachenRequirementsSetupComponent', () => {
     let component: MitmachenRequirementsSetupComponent;
@@ -13,13 +14,16 @@ describe('MitmachenRequirementsSetupComponent', () => {
 
         fixture = TestBed.createComponent(MitmachenRequirementsSetupComponent);
         component = fixture.componentInstance;
-        fixture.componentRef.setInput('arma3SyncGuideUrl', 'https://example.com/guide');
-        fixture.componentRef.setInput('arma3SyncVideoUrl', 'https://example.com/video');
-        fixture.componentRef.setInput('arma3SyncTipsUrl', 'https://example.com/tips');
         fixture.detectChanges();
     });
 
     it('should create', () => {
         expect(component).toBeTruthy();
+    });
+
+    it('should link to the Arma3Sync guides', () => {
+        const hrefs = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('a'), (link) => link.getAttribute('href'));
+
+        expect(hrefs).toEqual(expect.arrayContaining([TTT_LINKS.wikiArma3Sync, TTT_LINKS.arma3SyncVideo, TTT_LINKS.arma3SyncTips]));
     });
 });

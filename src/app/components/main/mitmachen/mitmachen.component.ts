@@ -3,7 +3,6 @@ import { PageHeaderComponent } from '../../../shared/components/page-header/page
 import { MitmachenJoinPathsComponent } from './sections/join-paths/mitmachen-join-paths.component';
 import { MitmachenRequirementsSetupComponent } from './sections/requirements-setup/mitmachen-requirements-setup.component';
 import { MitmachenEntryCtaComponent } from './sections/entry-cta/mitmachen-entry-cta.component';
-import { TTT_LINKS } from '../../../shared/constants/external-links';
 
 @Component({
     selector: 'ttt-mitmachen',
@@ -17,6 +16,4 @@ export class MitmachenComponent {
     readonly heroImage = '/img/banner/banner-img7.webp';
     readonly pageSubtitle =
         'Wir veranstalten regelmäßig Events für Arma 3 und Arma Reforger – dienstags und freitags von 19:30 bis 23:30 Uhr. Mitmachen kann jeder, egal ob Rekrut oder Gast.';
-
-    readonly externalLinks = TTT_LINKS;
 }

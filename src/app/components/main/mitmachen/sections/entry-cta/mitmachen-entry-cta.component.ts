@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ButtonDirective } from '@openng/optimus-ui/button';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
+import { TTT_LINKS } from '../../../../../shared/constants/external-links';
 import { UserService } from '../../../../../core/services/user.service';
 import { TTT_COMMUNITY_STATS, TTT_STAT_PLACEHOLDER } from '../../../../../shared/constants/community-stats';
 
@@ -13,8 +14,7 @@ import { TTT_COMMUNITY_STATS, TTT_STAT_PLACEHOLDER } from '../../../../../shared
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MitmachenEntryCtaComponent {
-    eventsUrl = input.required<string>();
-    discordUrl = input.required<string>();
+    readonly links = TTT_LINKS;
 
     readonly entrySteps = ['Discord beitreten', 'Setup einrichten', 'Termin finden', 'Einsteiger-Event', 'Los geht’s'];
     readonly communityStats = TTT_COMMUNITY_STATS;
