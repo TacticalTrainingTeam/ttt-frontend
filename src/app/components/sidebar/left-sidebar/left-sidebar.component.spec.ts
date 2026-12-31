@@ -65,8 +65,10 @@ describe('LeftSidebarComponent', () => {
         expect(visibleText(link)).toContain('10.12.2026 • 19:30');
 
         link?.dispatchEvent(new MouseEvent('mouseenter'));
-        const tags = Array.from(document.body.querySelectorAll('[role="tooltip"] p-tag'), (tag) => tag.textContent?.trim());
-        expect(tags).toEqual(['Arma 3 - Coop', 'Lite']);
+        const tooltip = document.body.querySelector('[role="tooltip"]');
+        expect(visibleText(tooltip)).toContain('Arma 3 - Coop');
+        expect(visibleText(tooltip)).toContain('10.12.2026 • 19:30');
+        expect(Array.from(tooltip?.querySelectorAll('p-tag') ?? [], (tag) => tag.textContent?.trim())).toEqual(['Lite']);
     });
 
     it('should not claim there are no events while they are still loading', () => {
