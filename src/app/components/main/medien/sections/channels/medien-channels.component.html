@@ -2,7 +2,7 @@
     <ttt-section-header title="Kanäle & Streams" subtitle="Unsere Videos auf YouTube und Twitch"></ttt-section-header>
 
     <div class="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-        @for (platform of mediaPlatforms(); track platform.id) {
+        @for (platform of mediaPlatforms; track platform.name) {
             <ttt-external-link-tile
                 class="block h-full"
                 [href]="platform.url"
@@ -10,8 +10,6 @@
                 [description]="platform.description"
                 [iconClass]="platform.iconClass"
                 [displayUrl]="platform.displayUrl"
-                [ariaLabel]="platform.ariaLabel"
-                cardClass="ttt-content-card ttt-card-interactive block h-full text-left"
             ></ttt-external-link-tile>
         }
     </div>

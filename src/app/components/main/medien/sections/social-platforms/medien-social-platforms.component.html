@@ -1,19 +1,17 @@
-<!-- Social Media Section -->
 <div class="mb-8">
     <ttt-section-header title="Community & Plattformen" subtitle="Folge uns auf Social Media und anderen Plattformen."></ttt-section-header>
 
     <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-        @for (platform of socialPlatforms(); track platform.id) {
+        @for (platform of socialPlatforms; track platform.name) {
             <a
                 [href]="platform.url"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="ttt-content-card ttt-card-interactive flex h-full cursor-pointer flex-col text-center"
-                [attr.aria-label]="platform.ariaLabel"
             >
                 <div class="mb-3 flex justify-center">
                     <div class="ttt-icon-tile">
-                        <i [ngClass]="platform.iconClass"></i>
+                        <i [class]="platform.iconClass" aria-hidden="true"></i>
                     </div>
                 </div>
                 <div class="flex grow flex-col justify-center">

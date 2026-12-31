@@ -15,7 +15,6 @@ describe('MedienCorporateCtaComponent', () => {
 
         fixture = TestBed.createComponent(MedienCorporateCtaComponent);
         component = fixture.componentInstance;
-        fixture.componentRef.setInput('wikiUrl', 'https://wiki.tacticalteam.de/de/TTT-PR/Corporate-Identity');
         fixture.detectChanges();
     });
 

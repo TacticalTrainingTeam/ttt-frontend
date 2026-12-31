@@ -10,22 +10,3 @@ export interface TwitchStream {
     isLive: boolean;
     url: string;
 }
-
-export interface MediaPlatformCard {
-    id: string;
-    name: string;
-    url: string;
-    description: string;
-    displayUrl: string;
-    ariaLabel: string;
-    iconClass: string;
-}
-
-export interface SocialPlatformCard {
-    id: string;
-    name: string;
-    url: string;
-    handle: string;
-    ariaLabel: string;
-    iconClass: string;
-}

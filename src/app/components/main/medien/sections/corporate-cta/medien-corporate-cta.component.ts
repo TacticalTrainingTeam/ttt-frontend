@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ButtonDirective } from '@openng/optimus-ui/button';
 import { SectionHeaderComponent } from '../../../../../shared/components/section-header/section-header.component';
@@ -13,6 +13,6 @@ import { TTT_LINKS } from '../../../../../shared/constants/external-links';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MedienCorporateCtaComponent {
-    wikiUrl = input.required<string>();
+    readonly wikiUrl = TTT_LINKS.wikiCorporateDesign;
     readonly discordUrl = TTT_LINKS.discord;
 }
