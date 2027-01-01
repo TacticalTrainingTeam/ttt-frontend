@@ -82,7 +82,9 @@
                     <h4 class="text-tttWhite text-xl font-bold">{{ user.name }}</h4>
 
                     <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
-                        <span class="font-medium" [class]="rankInfo[user.rank].color">{{ rankInfo[user.rank].name }}</span>
+                        <span class="font-medium" [class]="rankInfo[user.rank].color">{{
+                            user.offizierTitel || rankInfo[user.rank].name
+                        }}</span>
                         @if (user.memberSince) {
                             <span class="text-tttGray-400" aria-hidden="true">&middot;</span>
                             <span class="text-tttGray-200">Erster Beitritt am {{ getFormattedMemberSince(user.memberSince) }}</span>

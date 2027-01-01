@@ -6,6 +6,7 @@ const createUser = (overrides: Partial<User> = {}): User => ({
     id: '1',
     name: 'Testuser',
     rank: 'soldat',
+    offizierTitel: '',
     avatar: '',
     memberSince: '2020-01-01',
     medals: [],
@@ -86,6 +87,20 @@ describe('AufstellungRosterComponent', () => {
         renderSoldiers(user).querySelector<HTMLButtonElement>('li button')?.click();
 
         expect(component.selectedUser()).toBe(user);
+    });
+
+    it('should show the exact officer title instead of the rank in the dialog header', () => {
+        component.openUserDetails(createUser({ rank: 'offizier', offizierTitel: 'Offizier für Personal, Offizier für Trainings' }));
+        fixture.detectChanges();
+
+        expect(document.querySelector('.p-dialog-header')?.textContent).toContain('Offizier für Personal, Offizier für Trainings');
+    });
+
+    it('should show the rank in the dialog header without an officer title', () => {
+        component.openUserDetails(createUser({ rank: 'offizier' }));
+        fixture.detectChanges();
+
+        expect(document.querySelector('.p-dialog-header .font-medium')?.textContent?.trim()).toBe('Offizier');
     });
 
     it('should open the details dialog for a user with awards', () => {
