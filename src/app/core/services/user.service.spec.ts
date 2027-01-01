@@ -16,6 +16,9 @@ const apiUsers = [
             { id: 'd1', code: 'ABTEILUNG_TECHNIK', type: 'DEPARTMENT', name: 'Abteilung Technik', description: 'Technik' },
             { id: 'f1', code: 'TRAINER', type: 'FUNCTION', name: 'Trainer', description: null },
             { id: 'f2', code: 'MISSIONSBAUER', type: 'FUNCTION', name: 'Missionsbauer', description: null },
+            { id: 'o1', code: 'OFFIZIER_TRAININGS', type: 'FUNCTION', name: 'Offizier Trainings', description: null },
+            { id: 'o2', code: 'OFFIZIER_PERSONAL', type: 'FUNCTION', name: 'Offizier Personal', description: null },
+            { id: 'o3', code: 'OFFIZIER_EVENTS', type: 'FUNCTION', name: 'Offizier Events', description: null },
             { id: 'f3', code: 'ADMIN', type: 'FUNCTION', name: 'Admin', description: null },
         ],
         badges: [
@@ -95,6 +98,13 @@ describe('UserService', () => {
             ['f2', '/img/taetigkeiten/ttt-taetigkeit-missionsbau.svg'],
             ['f1', '/img/taetigkeiten/ttt-taetigkeit-trainer.svg'],
         ]);
+    });
+
+    it('should list the exact officer titles without the plain rank and Offizier Events', async () => {
+        const [alpha, gast] = await loadUsers();
+
+        expect(alpha.offizierTitel).toBe('Offizier für Personal, Offizier für Trainings');
+        expect(gast.offizierTitel).toBe('');
     });
 
     it('should split badges into medals and campaign ribbons, lowest weight first', async () => {

@@ -77,6 +77,11 @@ function toUser(user: ApiUser): User | null {
         id: user.id,
         name: user.name,
         rank,
+        offizierTitel: roles
+            .filter((role) => role.code.startsWith('OFFIZIER_') && role.code !== 'OFFIZIER_EVENTS')
+            .map((role) => role.name.replace('Offizier ', 'Offizier für '))
+            .sort((a, b) => a.localeCompare(b))
+            .join(', '),
         avatar: user.avatarUrl ?? '',
         memberSince: user.memberSince ?? null,
         medals: badges

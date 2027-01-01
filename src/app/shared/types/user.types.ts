@@ -10,6 +10,7 @@ export interface User {
     id: string;
     name: string;
     rank: RankType;
+    offizierTitel: string;
     avatar: string;
     memberSince: string | null;
     medals: Medal[];
